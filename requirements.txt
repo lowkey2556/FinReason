@@ -1,0 +1,2 @@
+# Runtime + dev requirements for local work (CPU). GPU training deps install in the Kaggle notebooks.
+-e .[dev,track,charts]
