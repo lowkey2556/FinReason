@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.2.0 (2026-12-14)
+
+- IndiaFinBench: income-tax items now state the FY 2025-26 slab rules in the question (gold answers unchanged).
+- Agent: one reminder turn when a tool-using reply ends without the `ANSWER:` line; stronger agent system prompt.
+- All Kaggle notebooks re-run on the updated benchmark.
+
 ## v0.1.0 (2026-12-14)
 
 - IndiaFinBench: 440 questions (250/50/100 + 40 handcrafted), rules frozen at 22 Sep 2025, validation script.

@@ -11,7 +11,8 @@ SYSTEM_PROMPT = (
 )
 
 AGENT_SYSTEM_PROMPT = SYSTEM_PROMPT + (
-    " You may call the calculator and gst_split tools for arithmetic; call at most 5 tools, then give the final line."
+    " You may call the calculator and gst_split tools for arithmetic; call at most 5 tools. "
+    "After the tool results, always finish with the 'ANSWER: <number>' line."
 )
 
 

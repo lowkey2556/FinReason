@@ -137,6 +137,40 @@ def template(name: str, category: str, difficulty: str, unit: str, source_key: s
     return wrap
 
 
+def slab_rules(slabs: list[tuple[float, float]]) -> str:
+    """Renders a slab schedule from the rule constants, e.g. 'up to Rs 4,00,000: nil; ...; above Rs 24,00,000: 30%'."""
+    parts, lower = [], 0.0
+    for upper, rate in slabs:
+        rate_s = "nil" if rate == 0 else f"{rate:.0%}"
+        if upper == float("inf"):
+            parts.append(f"above {inr(lower)}: {rate_s}")
+        elif lower == 0:
+            parts.append(f"up to {inr(upper)}: {rate_s}")
+        else:
+            parts.append(f"{inr(lower)} to {inr(upper)}: {rate_s}")
+        lower = upper
+    return "; ".join(parts)
+
+
+def new_regime_rules() -> str:
+    """The FY 2025-26 new-regime rules, stated in the item so it tests applying them, not recalling them."""
+    return (
+        f"New regime rules (FY 2025-26): standard deduction {inr(R.NEW_REGIME_STD_DEDUCTION)}; slabs on taxable income: "
+        f"{slab_rules(R.NEW_REGIME_SLABS)}. Section 87A: if taxable income is at most {inr(R.NEW_REGIME_87A_LIMIT)}, "
+        f"tax is reduced by up to {inr(R.NEW_REGIME_87A_MAX)}; above that, marginal relief caps the tax at the income above "
+        f"{inr(R.NEW_REGIME_87A_LIMIT)}. Then add {R.CESS_RATE:.0%} health and education cess."
+    )
+
+
+def old_regime_rules() -> str:
+    """The FY 2025-26 old-regime rules (individual below 60)."""
+    return (
+        f"Old regime rules (FY 2025-26, below 60): standard deduction {inr(R.OLD_REGIME_STD_DEDUCTION)}; slabs on taxable income: "
+        f"{slab_rules(R.OLD_REGIME_SLABS)}. Section 87A: if taxable income is at most {inr(R.OLD_REGIME_87A_LIMIT)}, "
+        f"tax is reduced by up to {inr(R.OLD_REGIME_87A_MAX)}. Then add {R.CESS_RATE:.0%} health and education cess."
+    )
+
+
 def money(rng: random.Random, lo: int, hi: int, step: int = 100) -> int:
     """Random rupee amount in [lo, hi] rounded to ``step``."""
     return rng.randrange(lo // step, hi // step + 1) * step
@@ -446,7 +480,7 @@ class ItNewRegime:
     def render(p: Params, rng: random.Random) -> tuple[str, str]:
         ctx = (
             f"{p['person']} (resident, age 34) has gross salary of {inr(p['salary'])} for FY 2025-26 and no other income. "
-            "They opt for the new tax regime (section 115BAC)."
+            "They opt for the new tax regime (section 115BAC). " + new_regime_rules()
         )
         return "What is the total income tax payable including 4% health and education cess (ignore rounding)?", ctx
 
@@ -480,7 +514,7 @@ class ItOldRegime:
         ctx = (
             f"{p['person']} (resident, age 41) earns gross salary of {inr(p['salary'])} in FY 2025-26 and opts for the old regime. "
             f"Investments eligible under 80C: {inr(p['c80'])}. Health insurance premium for self (80D): {inr(p['d80'])}. "
-            "Assume standard deduction applies and caps are 80C Rs 1,50,000 and 80D Rs 25,000."
+            "Assume standard deduction applies and caps are 80C Rs 1,50,000 and 80D Rs 25,000. " + old_regime_rules()
         )
         return "What is the total income tax payable including 4% cess (ignore rounding)?", ctx
 
@@ -507,7 +541,10 @@ class ItRegimeCompare:
         ctx = (
             f"{p['person']} has gross salary {inr(p['salary'])} for FY 2025-26, 80C investments {inr(p['c80'])} and "
             f"80D premium {inr(p['d80'])}. Compare the new regime (standard deduction Rs 75,000, no 80C/80D) and the "
-            "old regime (standard deduction Rs 50,000, 80C and 80D allowed). Include 4% cess in both."
+            "old regime (standard deduction Rs 50,000, 80C and 80D allowed). Include 4% cess in both. "
+            + new_regime_rules()
+            + " "
+            + old_regime_rules()
         )
         return "By how many rupees does the cheaper regime reduce total tax compared to the other?", ctx
 

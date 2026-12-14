@@ -85,3 +85,33 @@ def test_agent_end_to_end_over_mcp():
         assert log[0]["name"] == "calculator"
         assert f"ANSWER: {log[0]['result']}" in gen.text
         assert float(log[0]["result"]) == pytest.approx(it["gold_answer"], rel=1e-6)
+
+
+class ProseAfterToolBackend:
+    """Calls a tool, then answers in prose; gives the ANSWER line only when asked."""
+
+    name = "prose"
+
+    def generate(self, conversations, tools=None):
+        out = []
+        for conv in conversations:
+            last = conv[-1]
+            if last["role"] == "user" and "final line" in last["content"]:
+                out.append(Generation("ANSWER: 2", 2, 0.1))
+            elif last["role"] == "tool":
+                out.append(Generation("The result is Rs 2.", 5, 0.1))
+            else:
+                out.append(Generation('<tool_call>{"name": "calculator", "arguments": {"expression": "1+1"}}</tool_call>', 3, 0.1))
+        return out
+
+
+def test_missing_final_line_gets_one_nudge():
+    items = load_split(ROOT / "data", "eval")[:2]
+
+    async def fake(name, args):
+        return "2"
+
+    out = asyncio.run(run_agent(items, ProseAfterToolBackend(), [{"type": "function"}], fake))
+    for gen, log in out:
+        assert gen.text == "ANSWER: 2" and len(log) == 1
+        assert gen.output_tokens == 3 + 5 + 2

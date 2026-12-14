@@ -11,8 +11,10 @@ from typing import Any
 
 from finreason.evals.backends import Backend, Generation
 from finreason.evals.prompts import AGENT_SYSTEM_PROMPT, build_messages
+from finreason.evals.scoring import parse_answer
 
 MAX_TOOL_CALLS = 5
+FINAL_LINE_NUDGE = "Now give the final line exactly as 'ANSWER: <number>' (plain digits, no units or commas)."
 TOOL_CALL_RE = re.compile(r"<tool_call>\s*(\{.*?\})\s*</tool_call>", re.DOTALL)
 ToolCaller = Callable[[str, dict[str, Any]], Awaitable[str]]
 
@@ -55,6 +57,7 @@ async def run_agent(
     tokens = [0] * len(items)
     latency = [0.0] * len(items)
     final: dict[int, str] = {}
+    nudged: set[int] = set()
     active = list(range(len(items)))
     while active:
         gens = backend.generate([convs[i] for i in active], tools=tools)
@@ -66,6 +69,12 @@ async def run_agent(
             convs[i].append({"role": "assistant", "content": g.text})
             budget = max_tool_calls - len(logs[i])
             if not calls or budget <= 0:
+                # After tool use the model often ends with a prose sentence; ask once for the required final line.
+                if logs[i] and i not in nudged and not parse_answer(g.text)[1]:
+                    nudged.add(i)
+                    convs[i].append({"role": "user", "content": FINAL_LINE_NUDGE})
+                    still.append(i)
+                    continue
                 final[i] = g.text
                 continue
             for call in calls[:budget]:
