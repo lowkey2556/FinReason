@@ -1,0 +1,6 @@
+gradio>=5
+torch
+transformers>=5
+peft>=0.22
+jsonschema>=4.20
+mcp>=2.3
