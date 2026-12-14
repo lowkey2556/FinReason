@@ -43,7 +43,7 @@ Big AI models are good at maths but expensive to run. We asked whether a **small
 | Model | What it is | Accuracy (95% CI) | Format valid | Avg tokens | p50 latency | Cost / 1k Q |
 |---|---|---|---|---|---|---|
 | Small model, trained by trial and reward<br><sub>`grpo_small`</sub> | 1.5B + SFT + GRPO | Not run yet | | | | |
-| Small model, taught with examples<br><sub>`sft_small`</sub> | 1.5B + LoRA SFT | Not run yet | | | | |
+| Small model, taught with examples<br><sub>`sft_small`</sub> | 1.5B + LoRA SFT | **34.3%** (26.4%–42.1%) | 95.0% | 363 | 47.2 s | $0.312 |
 | Small model + calculator tool<br><sub>`agent_small_mcp`</sub> | 1.5B + MCP calculator tools | **6.4%** (2.9%–10.7%) | 50.7% | 194 | 31.6 s | $0.273 |
 | Trained model, compressed<br><sub>`grpo_small_int4`</sub> | GRPO model, 4-bit serving | Not run yet | | | | |
 | Trained model, full precision<br><sub>`grpo_small_fp16_serving`</sub> | GRPO model, fp16 serving | Not run yet | | | | |
