@@ -44,11 +44,11 @@ Big AI models are good at maths but expensive to run. We asked whether a **small
 |---|---|---|---|---|---|---|
 | Small model, trained by trial and reward<br><sub>`grpo_small`</sub> | 1.5B + SFT + GRPO | Not run yet | | | | |
 | Small model, taught with examples<br><sub>`sft_small`</sub> | 1.5B + LoRA SFT | Not run yet | | | | |
-| Small model + calculator tool<br><sub>`agent_small_mcp`</sub> | 1.5B + MCP calculator tools | Not run yet | | | | |
+| Small model + calculator tool<br><sub>`agent_small_mcp`</sub> | 1.5B + MCP calculator tools | **6.4%** (2.9%–10.7%) | 50.7% | 194 | 31.6 s | $0.273 |
 | Trained model, compressed<br><sub>`grpo_small_int4`</sub> | GRPO model, 4-bit serving | Not run yet | | | | |
 | Trained model, full precision<br><sub>`grpo_small_fp16_serving`</sub> | GRPO model, fp16 serving | Not run yet | | | | |
-| Small model (untrained)<br><sub>`base_small`</sub> | Qwen2.5-1.5B-Instruct (no tuning) | Not run yet | | | | |
-| Large model (5x bigger)<br><sub>`base_large`</sub> | Qwen2.5-7B-Instruct, 4-bit | Not run yet | | | | |
+| Small model (untrained)<br><sub>`base_small`</sub> | Qwen2.5-1.5B-Instruct (no tuning) | **18.6%** (12.9%–25.0%) | 77.9% | 321 | 28.3 s | $0.191 |
+| Large model (5x bigger)<br><sub>`base_large`</sub> | Qwen2.5-7B-Instruct, 4-bit | **53.6%** (45.0%–61.4%) | 94.3% | 383 | 75.3 s | $0.904 |
 
 <sub>Eval set: 100 templated test questions + 40 handcrafted hard ones. Cost = assumed T4 price x measured wall time (see `pricing_assumption` in each results file). 95% CI: percentile bootstrap over questions, 1,000 resamples, fixed seed 2025.</sub>
 <!-- RESULTS:END -->
@@ -62,7 +62,7 @@ Big AI models are good at maths but expensive to run. We asked whether a **small
 <!-- BULLETS:START -->
 - Built IndiaFinBench, a 440-question Indian tax and finance benchmark (GST, TDS, income tax, Ind AS) with programmatically verified gold answers and rules frozen to official CBIC and Income Tax Department sources.
 - Post-trained Qwen2.5-1.5B with LoRA SFT + GRPO, lifting accuracy from {base_small_acc} to {grpo_small_acc} ({grpo_delta_pts} pts) versus {base_large_acc} for a 7B model. *(pending real results)*
-- Compared post-training with tool use: the same 1.5B model calling an MCP calculator scored {agent_acc}. *(pending real results)*
+- Compared post-training with tool use: the same 1.5B model calling an MCP calculator scored 6.4%.
 - Served the tuned model with 4-bit weights at {int4_acc} accuracy, {int4_p50} p50 latency and an estimated {int4_cost} per 1k questions on a T4. *(pending real results)*
 <!-- BULLETS:END -->
 

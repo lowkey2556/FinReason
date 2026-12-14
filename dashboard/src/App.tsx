@@ -143,8 +143,8 @@ export default function App() {
             <div className="text-sm leading-5">
               <p className="font-medium">{SMOKE_LABEL}</p>
               <p>
-                Some models below only have output from a pipeline test with a fake model. Those cards carry a
-                "Smoke test" badge and their bars are faded. These are not real results.
+                Parts of this page marked "Smoke test" come from a pipeline test with a fake model. They are
+                not real results and disappear as real runs arrive.
               </p>
             </div>
           </div>

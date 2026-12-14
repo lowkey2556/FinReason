@@ -57,6 +57,17 @@ describe("mergeParsed", () => {
     const b = mergeParsed(a, [{ kind: "results", doc: smoke }]);
     expect(b.systems.base_small?.is_smoke).toBe(false);
   });
+
+  it("hides other systems' smoke runs once any real result exists", () => {
+    const real = doc({ is_smoke: false, label: "Real run" });
+    const otherSmoke = doc({ system: "sft_small" });
+    const m = mergeParsed(empty, [
+      { kind: "results", doc: otherSmoke },
+      { kind: "results", doc: real },
+    ]);
+    expect(m.systems.sft_small).toBeUndefined();
+    expect(m.systems.base_small?.is_smoke).toBe(false);
+  });
 });
 
 describe("loadAll", () => {

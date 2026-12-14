@@ -73,7 +73,12 @@ export function mergeParsed(base: DashboardData, parsed: Parsed[]): DashboardDat
     const current = systems[p.doc.system];
     if (!current || current.is_smoke || !p.doc.is_smoke) systems[p.doc.system] = p.doc;
   }
-  return { ...base, systems, curves };
+  // Once any real result exists, smoke runs are hidden so mock numbers never sit beside real ones.
+  const anyReal = Object.values(systems).some((d) => d && !d.is_smoke);
+  const shown = anyReal
+    ? Object.fromEntries(Object.entries(systems).filter(([, d]) => d && !d.is_smoke))
+    : systems;
+  return { ...base, systems: shown, curves };
 }
 
 export function parseJsonl(text: string, split?: string): Item[] {
