@@ -22,6 +22,8 @@
       "properties": {
         "n": {"type": "integer", "minimum": 1},
         "accuracy": {"type": "number", "minimum": 0, "maximum": 1},
+        "accuracy_ci95": {"type": "array", "items": {"type": "number", "minimum": 0, "maximum": 1}, "minItems": 2, "maxItems": 2},
+        "ci_method": {"type": "string"},
         "format_valid_rate": {"type": "number", "minimum": 0, "maximum": 1},
         "by_category": {"type": "object", "additionalProperties": {"type": "object", "required": ["n", "accuracy"]}},
         "by_difficulty": {"type": "object", "additionalProperties": {"type": "object", "required": ["n", "accuracy"]}},

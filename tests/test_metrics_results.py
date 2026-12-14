@@ -49,3 +49,14 @@ def test_smoke_label_cannot_be_dropped():
     doc["label"] = "Real run"
     with pytest.raises(jsonschema.ValidationError):
         validate_result(doc)
+
+
+def test_bootstrap_ci_is_reproducible_and_brackets_accuracy():
+    from finreason.evals.metrics import bootstrap_ci
+
+    flags = [True] * 70 + [False] * 30
+    lo, hi = bootstrap_ci(flags)
+    assert bootstrap_ci(flags) == [lo, hi]
+    assert lo < 0.7 < hi
+    assert 0.05 < hi - lo < 0.25
+    assert bootstrap_ci([True] * 10) == [1.0, 1.0]

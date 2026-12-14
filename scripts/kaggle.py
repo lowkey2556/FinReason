@@ -18,6 +18,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from finreason.evals.metrics import CI_METHOD, bootstrap_ci
 from finreason.evals.results import validate_result
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -89,8 +90,11 @@ def output(key: str) -> None:
     for f in sorted(dest.rglob("results/*.json")):
         doc = json.loads(f.read_text())
         if "metrics" in doc:
+            # runs started before CIs existed: add them from the stored per-question predictions
+            doc["metrics"].setdefault("accuracy_ci95", bootstrap_ci([p["correct"] for p in doc["predictions"]]))
+            doc["metrics"].setdefault("ci_method", CI_METHOD)
             validate_result(doc)
-        shutil.copy(f, ROOT / "results" / f.name)
+        (ROOT / "results" / f.name).write_text(json.dumps(doc, indent=1, ensure_ascii=False))
         print("collected", f.name)
 
 
