@@ -1,114 +1,153 @@
-import {
-  Bar,
-  BarChart,
-  CartesianGrid,
-  Cell,
-  LabelList,
-  ResponsiveContainer,
-  Tooltip,
-  XAxis,
-  YAxis,
-} from "recharts";
-import { NotRunYet, SystemName, TooltipBox } from "../components/common";
-import { axisProps } from "../lib/chart";
+import { NotRunYet, SmokeBadge, SystemName } from "../components/common";
 import { Card, CardBody, CardHeader } from "../components/ui/card";
 import { pct } from "../lib/format";
+import { CI_METHOD_SHORT, ciOf, halfWidth, overlaps } from "../lib/stats";
 import { SYSTEM_META } from "../lib/systems";
 import { SYSTEM_IDS, type DashboardData, type SystemId } from "../lib/types";
 
 interface Row {
   id: SystemId;
-  name: string;
-  accuracy: number;
-  format: number;
+  acc: number;
+  ci: [number, number];
   n: number;
   smoke: boolean;
 }
 
+const TICKS = [0, 0.25, 0.5, 0.75, 1];
+const at = (x: number) => `${Math.max(0, Math.min(1, x)) * 100}%`;
+
 export function AccuracyBySystem({ data }: { data: DashboardData }) {
   const rows: Row[] = SYSTEM_IDS.flatMap((id) => {
     const d = data.systems[id];
-    return d
-      ? [
-          {
-            id,
-            name: SYSTEM_META[id].label + (d.is_smoke ? " (smoke)" : ""),
-            accuracy: d.metrics.accuracy,
-            format: d.metrics.format_valid_rate,
-            n: d.metrics.n,
-            smoke: d.is_smoke,
-          },
-        ]
-      : [];
-  });
+    return d ? [{ id, acc: d.metrics.accuracy, ci: ciOf(d), n: d.metrics.n, smoke: d.is_smoke }] : [];
+  }).sort((a, b) => b.acc - a.acc);
   const missing = SYSTEM_IDS.filter((id) => !data.systems[id]);
+  const base = rows.find((r) => r.id === "base_small");
+  const smoke = rows.some((r) => r.smoke);
 
   return (
-    <Card>
+    <Card className="min-w-0">
       <CardHeader
         id="accuracy"
-        title="Accuracy by system"
-        subtitle="Share of the 140 eval questions answered within tolerance, with a valid ANSWER line."
+        title="How often each model gets the answer right"
+        subtitle={`Accuracy on the held-out questions, best first. Whiskers: ${CI_METHOD_SHORT}.`}
+        actions={smoke ? <SmokeBadge /> : undefined}
       />
       <CardBody>
         {rows.length === 0 ? (
           <NotRunYet what="Run a notebook or drop a results JSON to see accuracy." />
         ) : (
-          <div style={{ height: rows.length * 44 + 40 }}>
-            <ResponsiveContainer>
-              <BarChart data={rows} layout="vertical" margin={{ left: 8, right: 56, top: 4, bottom: 4 }}>
-                <CartesianGrid horizontal={false} stroke="var(--gridline)" />
-                <XAxis
-                  type="number"
-                  domain={[0, 1]}
-                  tickFormatter={(v: number) => pct(v, 0)}
-                  {...axisProps}
+          <>
+            <div className="grid grid-cols-1 gap-x-4 sm:grid-cols-[minmax(0,15rem)_1fr]">
+              <div className="hidden sm:block" />
+              <div className="relative mr-[8.5rem] mb-1 h-4 font-mono text-xs text-muted" aria-hidden>
+                {TICKS.map((t) => (
+                  <span key={t} className="tabular absolute -translate-x-1/2" style={{ left: at(t) }}>
+                    {pct(t, 0)}
+                  </span>
+                ))}
+              </div>
+            </div>
+            <ul className="space-y-3">
+              {rows.map((r) => {
+                const meta = SYSTEM_META[r.id];
+                const ns = base && r.id !== "base_small" && overlaps(r.ci, base.ci);
+                return (
+                  <li
+                    key={r.id}
+                    className="grid grid-cols-1 items-center gap-x-4 gap-y-1 sm:grid-cols-[minmax(0,15rem)_1fr]"
+                  >
+                    <SystemName id={r.id} />
+                    <div className="flex items-center gap-2">
+                      <div className="relative h-7 flex-1">
+                        {TICKS.map((t) => (
+                          <span
+                            key={t}
+                            aria-hidden
+                            className="absolute inset-y-0 w-px bg-gridline"
+                            style={{ left: at(t) }}
+                          />
+                        ))}
+                        <div
+                          className="absolute inset-y-0.5 left-0 rounded-r-[4px]"
+                          title={`${meta.name}: ${pct(r.acc)} (95% CI ${pct(r.ci[0])}–${pct(r.ci[1])}) on ${r.n} questions`}
+                          style={{
+                            width: at(r.acc),
+                            background: meta.color,
+                            opacity: r.smoke ? 0.45 : 1,
+                            // base models dashed, trained models solid
+                            outline: meta.kind === "base" ? "1.5px dashed var(--ink-muted)" : undefined,
+                            outlineOffset: -1.5,
+                          }}
+                        />
+                        {/* 95% CI whisker */}
+                        <span
+                          aria-hidden
+                          className="absolute top-1/2 h-px -translate-y-1/2 bg-ink"
+                          style={{ left: at(r.ci[0]), width: `calc(${at(r.ci[1])} - ${at(r.ci[0])})` }}
+                        />
+                        {r.ci.map((c, i) => (
+                          <span
+                            key={i}
+                            aria-hidden
+                            className="absolute top-1/2 h-3 w-px -translate-y-1/2 bg-ink"
+                            style={{ left: at(c) }}
+                          />
+                        ))}
+                        {base && (
+                          <span
+                            aria-hidden
+                            className="absolute -inset-y-1.5 border-l-[1.5px] border-dashed border-muted"
+                            style={{ left: at(base.acc) }}
+                          />
+                        )}
+                      </div>
+                      <span className="w-32 shrink-0 font-mono text-xs leading-tight whitespace-nowrap text-ink">
+                        <span className="tabular">
+                          {pct(r.acc)} ± {(halfWidth(r.ci) * 100).toFixed(1)}
+                        </span>
+                        {ns && (
+                          <span
+                            className="block text-muted"
+                            title="The 95% intervals overlap with the untrained small model"
+                          >
+                            not significant
+                          </span>
+                        )}
+                      </span>
+                    </div>
+                  </li>
+                );
+              })}
+              {missing.map((id) => (
+                <li
+                  key={id}
+                  className="grid grid-cols-1 items-center gap-x-4 gap-y-1 sm:grid-cols-[minmax(0,15rem)_1fr]"
+                >
+                  <SystemName id={id} />
+                  <div className="mr-[8.5rem] h-7">
+                    <NotRunYet compact />
+                  </div>
+                </li>
+              ))}
+            </ul>
+            <p className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
+              {base && (
+                <span className="inline-flex items-center gap-1.5">
+                  <span aria-hidden className="h-3 border-l-[1.5px] border-dashed border-muted" />
+                  Untrained small model ({pct(base.acc)})
+                </span>
+              )}
+              <span className="inline-flex items-center gap-1.5">
+                <span
+                  aria-hidden
+                  className="h-2.5 w-4 rounded-[2px] outline-[1.5px] outline-muted outline-dashed"
                 />
-                <YAxis type="category" dataKey="name" width={170} {...axisProps} />
-                <Tooltip
-                  cursor={{ fill: "var(--surface-sunken)" }}
-                  content={({ active, payload }) => {
-                    const r = active && (payload?.[0]?.payload as Row | undefined);
-                    return r ? (
-                      <TooltipBox
-                        title={r.name}
-                        rows={[
-                          ["Accuracy", pct(r.accuracy)],
-                          ["Format valid", pct(r.format)],
-                          ["Questions", String(r.n)],
-                        ]}
-                      />
-                    ) : null;
-                  }}
-                />
-                <Bar dataKey="accuracy" radius={[0, 4, 4, 0]} barSize={22} isAnimationActive={false}>
-                  {rows.map((r) => (
-                    <Cell
-                      key={r.id}
-                      fill={SYSTEM_META[r.id].color}
-                      fillOpacity={r.smoke ? 0.45 : 1}
-                      stroke={SYSTEM_META[r.id].color}
-                      strokeDasharray={r.smoke ? "3 2" : undefined}
-                    />
-                  ))}
-                  <LabelList
-                    dataKey="accuracy"
-                    position="right"
-                    formatter={(v) => pct(Number(v))}
-                    style={{ fill: "var(--ink)", fontSize: 12, fontFamily: "var(--font-mono)" }}
-                  />
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        )}
-        {missing.length > 0 && (
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
-            <span>Not run yet:</span>
-            {missing.map((id) => (
-              <SystemName key={id} id={id} />
-            ))}
-          </div>
+                Base model (not trained by us)
+              </span>
+              <span>"Not significant": the 95% intervals overlap with the untrained small model.</span>
+            </p>
+          </>
         )}
       </CardBody>
     </Card>

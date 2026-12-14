@@ -38,7 +38,7 @@ export function EfficiencyFrontier({ data }: { data: DashboardData }) {
     return [
       {
         id,
-        name: SYSTEM_META[id].label + (d.is_smoke ? " (smoke)" : ""),
+        name: SYSTEM_META[id].short,
         x,
         y: d.metrics.accuracy,
         smoke: d.is_smoke,
@@ -51,11 +51,11 @@ export function EfficiencyFrontier({ data }: { data: DashboardData }) {
   const fmtX = xKey === "cost" ? usd : secs;
 
   return (
-    <Card>
+    <Card className="min-w-0">
       <CardHeader
         id="frontier"
-        title="Accuracy vs cost"
-        subtitle="Up and to the left is better. Ringed points are on the efficiency frontier. Cost uses an assumed GPU price × measured wall time."
+        title="Accuracy for the money"
+        subtitle="Efficiency frontier: accuracy vs serving cost or speed. Cost uses an assumed GPU price × measured wall time."
         actions={
           <Tabs value={xKey} onValueChange={(v) => setXKey(v as XKey)}>
             <TabsList aria-label="X axis">
@@ -87,7 +87,7 @@ export function EfficiencyFrontier({ data }: { data: DashboardData }) {
                     const p = active && (payload?.[0]?.payload as Point | undefined);
                     return p ? (
                       <TooltipBox
-                        title={p.name}
+                        title={SYSTEM_META[p.id].name}
                         rows={[
                           ["Accuracy", pct(p.y)],
                           [xKey === "cost" ? "Cost / 1k" : "Latency p50", fmtX(p.x)],
@@ -102,9 +102,16 @@ export function EfficiencyFrontier({ data }: { data: DashboardData }) {
                   <Scatter
                     key={p.id}
                     data={[p]}
-                    fill={SYSTEM_META[p.id].color}
-                    stroke={onFrontier.has(p.id) ? "var(--ink)" : "var(--surface-card)"}
+                    fill={SYSTEM_META[p.id].kind === "base" ? "var(--surface-card)" : SYSTEM_META[p.id].color}
+                    stroke={
+                      SYSTEM_META[p.id].kind === "base"
+                        ? SYSTEM_META[p.id].color
+                        : onFrontier.has(p.id)
+                          ? "var(--ink)"
+                          : "var(--surface-card)"
+                    }
                     strokeWidth={2}
+                    strokeDasharray={SYSTEM_META[p.id].kind === "base" ? "3 2" : undefined}
                     isAnimationActive={false}
                   >
                     <LabelList
@@ -119,6 +126,10 @@ export function EfficiencyFrontier({ data }: { data: DashboardData }) {
             </ResponsiveContainer>
           </div>
         )}
+        <p className="mt-3 text-xs text-muted">
+          How to read: each dot is a model. Higher means more accurate, further left means cheaper (or
+          faster). Up-left is better; ringed dots are the best trade-offs. Hollow dashed dots are base models.
+        </p>
       </CardBody>
     </Card>
   );

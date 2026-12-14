@@ -6,7 +6,7 @@
  "model": "mock",
  "adapter": null,
  "backend": "mock",
- "created_at": "2026-12-14T05:31:31+00:00",
+ "created_at": "2026-12-14T06:27:48+00:00",
  "hardware": "CPU (smoke)",
  "split": "eval",
  "config": {
@@ -32,6 +32,11 @@
  "metrics": {
   "n": 140,
   "accuracy": 0.6,
+  "accuracy_ci95": [
+   0.514286,
+   0.678571
+  ],
+  "ci_method": "percentile bootstrap over questions, 1000 resamples, seed 2025",
   "format_valid_rate": 0.9,
   "by_category": {
    "depreciation": {
@@ -84,9 +89,9 @@
   "avg_output_tokens": 5.621428571428571,
   "latency_p50_s": 0.0,
   "latency_p95_s": 0.0,
-  "wall_time_s": 0.0008539380000911478,
-  "throughput_qps": 163946.32863867944,
-  "cost_per_1k_usd": 5.930125000632971e-07,
+  "wall_time_s": 0.0008453959999314975,
+  "throughput_qps": 165602.8654161413,
+  "cost_per_1k_usd": 5.870805555079844e-07,
   "error_taxonomy": {
    "wrong_extraction": 15,
    "wrong_formula_or_rule": 12,

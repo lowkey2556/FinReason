@@ -30,7 +30,7 @@ format:
 smoke: validate
 	for s in base_small base_large sft_small grpo_small grpo_small_int4; do \
 		$(MOCK) --system $$s --out $(SMOKE)/$$s.json || exit 1; done
-	$(PY) -m finreason.agent.run --backend mock --no-wandb --out $(SMOKE)/agent_small_mcp.json
+	$(PY) -m finreason.agent.run --backend mock --no-wandb --out .cache/agent_smoke.json  # oracle mock: plumbing test only, not shown as a result
 	$(MOCK) --system base_large --split train --out .cache/teacher_train.json
 	$(PY) scripts/make_tiny_model.py --out $(TINY)
 	$(PY) -m finreason.train.sft --model $(TINY) --finqa 0 --teacher .cache/teacher_train.json --max-steps 4 \

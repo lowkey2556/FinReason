@@ -1,17 +1,21 @@
 import { motion } from "framer-motion";
-import { Database, Gauge, Trophy, Wallet } from "lucide-react";
+import { Cpu, Gauge, Trophy, Wallet } from "lucide-react";
 import { SmokeBadge } from "../components/common";
+import { Term } from "../components/Term";
 import { Card } from "../components/ui/card";
 import { pct, usd } from "../lib/format";
+import { ciOf, halfWidth, overlaps } from "../lib/stats";
 import { SYSTEM_META } from "../lib/systems";
 import { SYSTEM_IDS, type DashboardData, type ResultsDoc } from "../lib/types";
 
 interface Kpi {
-  label: string;
+  key: string;
+  label: React.ReactNode;
   value: string | null;
-  note: string;
+  note: React.ReactNode;
   smoke?: boolean;
   icon: React.ReactNode;
+  headline?: boolean;
 }
 
 export function KpiCards({ data }: { data: DashboardData }) {
@@ -19,40 +23,55 @@ export function KpiCards({ data }: { data: DashboardData }) {
   const real = docs.filter((d) => !d.is_smoke);
   const pool = real.length ? real : docs;
   const best = [...pool].sort((a, b) => b.metrics.accuracy - a.metrics.accuracy)[0];
+  const bestCi = best && ciOf(best);
   const priced = real.filter((d) => d.metrics.cost_per_1k_usd > 0);
   const cheapest = [...priced].sort((a, b) => a.metrics.cost_per_1k_usd - b.metrics.cost_per_1k_usd)[0];
   const grpo = data.systems.grpo_small;
   const base = data.systems.base_small;
-  const delta =
-    grpo && base && grpo.is_smoke === base.is_smoke ? grpo.metrics.accuracy - base.metrics.accuracy : null;
-  const evalItems = data.items.filter((i) => i.split === "test" || i.split === "handcrafted").length;
+  const comparable = grpo && base && grpo.is_smoke === base.is_smoke;
+  const delta = comparable ? grpo.metrics.accuracy - base.metrics.accuracy : null;
+  const ns = comparable ? overlaps(ciOf(grpo), ciOf(base)) : false;
 
   const kpis: Kpi[] = [
     {
+      key: "best",
       label: "Best accuracy",
-      value: best ? pct(best.metrics.accuracy) : null,
-      note: best ? SYSTEM_META[best.system].label : "No system has results",
+      value:
+        best && bestCi ? `${pct(best.metrics.accuracy)} ± ${(halfWidth(bestCi) * 100).toFixed(1)}` : null,
+      note: best ? SYSTEM_META[best.system].name : "No system has results",
       smoke: best?.is_smoke,
       icon: <Trophy aria-hidden className="h-4 w-4" />,
     },
     {
-      label: "GRPO vs base_small",
+      key: "gain",
+      label: "Gain from training",
       value: delta === null ? null : `${delta >= 0 ? "+" : ""}${(delta * 100).toFixed(1)} pts`,
-      note: delta === null ? "Needs both systems" : "Accuracy change on the eval set",
+      note:
+        delta === null ? (
+          "Needs the trained and untrained small model"
+        ) : (
+          <>
+            Trial-and-reward vs untrained small model{ns ? " · not significant" : ""} (
+            <Term k="ci">95% CI</Term>)
+          </>
+        ),
       smoke: grpo?.is_smoke,
       icon: <Gauge aria-hidden className="h-4 w-4" />,
+      headline: true,
     },
     {
-      label: "Cheapest per 1k questions",
+      key: "cost",
+      label: "Cost per 1,000 questions",
       value: cheapest ? usd(cheapest.metrics.cost_per_1k_usd) : null,
-      note: cheapest ? `${SYSTEM_META[cheapest.system].label} · assumed GPU price` : "Needs timed GPU runs",
+      note: cheapest ? `${SYSTEM_META[cheapest.system].name} · assumed GPU price` : "Needs timed GPU runs",
       icon: <Wallet aria-hidden className="h-4 w-4" />,
     },
     {
-      label: "IndiaFinBench",
-      value: data.items.length ? String(data.items.length) : null,
-      note: `${evalItems} eval items · ${real.length}/${SYSTEM_IDS.length} systems with real results`,
-      icon: <Database aria-hidden className="h-4 w-4" />,
+      key: "size",
+      label: "Model size",
+      value: "1.5B",
+      note: "parameters in the small model, vs 7.6B in the large one",
+      icon: <Cpu aria-hidden className="h-4 w-4" />,
     },
   ];
 
@@ -60,26 +79,37 @@ export function KpiCards({ data }: { data: DashboardData }) {
     <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
       {kpis.map((k, i) => (
         <motion.div
-          key={k.label}
+          key={k.key}
           initial={{ opacity: 0, y: 6 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * 0.04, duration: 0.25 }}
         >
           {/* gold is reserved for grpo_small and this headline KPI */}
-          <Card
-            className={`h-full p-5 ${k.label === "GRPO vs base_small" ? "border-t-4 border-t-highlight" : ""}`}
-          >
-            <div className="flex items-center justify-between text-sm text-muted">
+          <Card className={`h-full p-5 ${k.headline ? "border-t-4 border-t-highlight" : ""}`}>
+            <div className="flex items-center justify-between gap-2 text-sm text-muted">
               <span className="inline-flex items-center gap-2">
                 {k.icon}
                 {k.label}
               </span>
               {k.smoke && <SmokeBadge />}
             </div>
-            <div className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink tabular">
-              {k.value ?? <span className="font-sans text-lg font-medium text-muted">Not run yet</span>}
+            <div className="tabular mt-3 font-display text-3xl font-semibold tracking-tight text-ink">
+              {k.value ? (
+                <>
+                  {k.value.split(" ± ")[0]}
+                  {k.value.includes(" ± ") && (
+                    <span className="ml-1 font-mono text-base font-normal text-muted">
+                      ± {k.value.split(" ± ")[1]}
+                    </span>
+                  )}
+                </>
+              ) : (
+                <span className="inline-flex items-center rounded-[var(--radius-sm)] border border-dashed border-line px-2 py-0.5 font-sans text-base font-medium text-muted">
+                  Not run yet
+                </span>
+              )}
             </div>
-            <div className="mt-1 truncate text-xs text-muted">{k.note}</div>
+            <div className="mt-1 text-xs leading-5 text-muted">{k.note}</div>
           </Card>
         </motion.div>
       ))}

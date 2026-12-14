@@ -12,15 +12,20 @@ import { ErrorTaxonomy } from "./views/ErrorTaxonomy";
 import { ExampleBrowser } from "./views/ExampleBrowser";
 import { GrpoCurves } from "./views/GrpoCurves";
 import { KpiCards } from "./views/KpiCards";
+import { Glossary } from "./views/Glossary";
+import { Term } from "./components/Term";
+import { Logo } from "./components/Logo";
+import { takeaway } from "./lib/stats";
 
 const NAV = [
   ["accuracy", "Accuracy"],
-  ["heatmap", "Categories"],
-  ["frontier", "Efficiency"],
-  ["grpo", "GRPO"],
-  ["errors", "Errors"],
+  ["heatmap", "Topics"],
+  ["frontier", "Cost"],
+  ["grpo", "Training"],
+  ["errors", "Mistakes"],
   ["examples", "Examples"],
   ["dataset", "Dataset"],
+  ["glossary", "Glossary"],
 ] as const;
 
 const REPO_URL = "https://github.com/lowkey2556/FinReason";
@@ -56,7 +61,7 @@ export default function App() {
             href="#top"
             className="flex items-center gap-2 font-display text-lg font-semibold tracking-tight text-ink"
           >
-            <span aria-hidden className="h-4 w-4 rounded-[4px] bg-brand" />
+            <Logo />
             FinReason
           </a>
           <nav aria-label="Sections" className="hidden gap-1 md:flex">
@@ -87,14 +92,47 @@ export default function App() {
         <section>
           <p className="text-sm font-medium text-link">IndiaFinBench evaluation</p>
           <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight text-ink">
-            Can a post-trained 1.5B model match a 7B model, or a calculator agent, on Indian tax math?
+            Can a small AI model, trained cheaply, do Indian tax maths as well as one 5× its size?
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-[22px] text-muted">
-            Six systems on 140 held-out questions covering GST, TDS, income tax, EMI, depreciation, ratios,
-            Ind AS and GSTR reconciliation. Every number below is read from a results file; systems without
-            one say so.
+            We test language models on 140 held-out questions about <Term k="gst">GST</Term> (Goods and
+            Services Tax), <Term k="tds">TDS</Term> (tax deducted at source), income tax, loan{" "}
+            <Term k="emi">EMIs</Term>, depreciation, financial ratios, accounting standards and GST return
+            checks. Every number below is read from a results file; models without one say "Not run yet".
           </p>
+          {takeaway(data) && (
+            <p className="mt-4 max-w-3xl rounded-[var(--radius-md)] border-l-4 border-highlight bg-card px-4 py-3 text-base text-ink">
+              {takeaway(data)}
+            </p>
+          )}
         </section>
+
+        <ol className="grid gap-3 sm:grid-cols-3" aria-label="How this works">
+          {[
+            [
+              "Ask",
+              "Each model answers 140 Indian tax and finance questions and must end with 'ANSWER: number'.",
+            ],
+            [
+              "Check",
+              "Code computes the correct answer from the official rules and marks each reply right or wrong.",
+            ],
+            ["Compare", "We compare accuracy, the kinds of mistakes, and what each model costs to run."],
+          ].map(([t, d], i) => (
+            <li
+              key={t}
+              className="flex gap-3 rounded-[var(--radius-lg)] border border-line bg-card px-4 py-3"
+            >
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-tint font-display text-sm font-semibold text-link">
+                {i + 1}
+              </span>
+              <span>
+                <span className="block font-display text-sm font-semibold text-ink">{t}</span>
+                <span className="block text-sm leading-5 text-muted">{d}</span>
+              </span>
+            </li>
+          ))}
+        </ol>
 
         {anySmoke && (
           <div
@@ -105,8 +143,8 @@ export default function App() {
             <div className="text-sm leading-5">
               <p className="font-medium">{SMOKE_LABEL}</p>
               <p>
-                Some systems below only have CPU smoke-test output from a mock model. They are marked SMOKE
-                and drawn faded.
+                Some models below only have output from a pipeline test with a fake model. Those cards carry a
+                "Smoke test" badge and their bars are faded. These are not real results.
               </p>
             </div>
           </div>
@@ -137,6 +175,7 @@ export default function App() {
             <GrpoCurves curves={data.curves} />
             <ExampleBrowser data={data} />
             <DatasetExplorer data={data} />
+            <Glossary />
           </>
         )}
       </main>

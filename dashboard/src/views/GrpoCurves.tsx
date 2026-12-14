@@ -34,7 +34,7 @@ function MiniLines({
       <h3 className="mb-2 font-display text-sm font-medium text-ink">{title}</h3>
       <div className="h-60">
         <ResponsiveContainer>
-          <LineChart data={rows} margin={{ left: 0, right: 16, top: 8, bottom: 0 }}>
+          <LineChart data={rows} margin={{ left: 0, right: 96, top: 8, bottom: 0 }}>
             <CartesianGrid stroke="var(--gridline)" vertical={false} />
             <XAxis dataKey="step" type="number" domain={["dataMin", "dataMax"]} {...axisProps} />
             <YAxis tickFormatter={fmt} width={44} {...axisProps} />
@@ -63,6 +63,24 @@ function MiniLines({
                 dot={rows.length < 30 ? { r: 3 } : false}
                 isAnimationActive={false}
                 connectNulls
+                label={(props: { index?: number; x?: number | string; y?: number | string }) => {
+                  // direct label at the series' last point, so identity is never colour alone
+                  const last = rows.findLastIndex((r) => r[s.key] !== undefined && r[s.key] !== null);
+                  return props.index === last ? (
+                    <text
+                      key={s.key}
+                      x={Number(props.x) + 6}
+                      y={Number(props.y)}
+                      dy={4}
+                      fontSize={12}
+                      fill="var(--ink)"
+                    >
+                      {s.label}
+                    </text>
+                  ) : (
+                    <g key={`${s.key}-${props.index}`} />
+                  );
+                }}
               />
             ))}
           </LineChart>
@@ -75,11 +93,11 @@ function MiniLines({
 export function GrpoCurves({ curves }: { curves: CurvesDoc | null }) {
   const last = curves?.probes.at(-1);
   return (
-    <Card>
+    <Card className="min-w-0">
       <CardHeader
         id="grpo"
-        title="GRPO training"
-        subtitle="Reward per step, plus reward-hacking probes on held-out validation questions: falling answer entropy or a rising constant-answer share means collapse."
+        title="How training by trial and reward went"
+        subtitle="GRPO training curves: reward per step, plus checks for reward hacking on held-out questions (falling answer entropy or a rising constant-answer share means the model is gaming the reward)."
         actions={curves?.is_smoke ? <SmokeBadge /> : undefined}
       />
       <CardBody>
@@ -109,7 +127,7 @@ export function GrpoCurves({ curves }: { curves: CurvesDoc | null }) {
                         <span>pred {s.pred ?? "none"}</span>
                         <span>gold {s.gold}</span>
                         <span className={s.correct ? "text-good" : "text-critical"}>
-                          {s.correct ? "✓ correct" : "✗ wrong"}
+                          {s.correct ? "✓ Correct" : "✗ Wrong"}
                         </span>
                       </div>
                       <pre className="max-h-40 overflow-auto whitespace-pre-wrap text-ink">

@@ -4,7 +4,8 @@ import { Badge } from "../components/ui/badge";
 import { Card, CardBody, CardHeader } from "../components/ui/card";
 import { Select } from "../components/ui/select";
 import { formatAnswer } from "../lib/format";
-import { CATEGORY_LABELS } from "../lib/systems";
+import { CATEGORY_LABELS, CATEGORY_META } from "../lib/systems";
+import { WorkedSolution } from "./ExampleBrowser";
 import type { DashboardData, Item } from "../lib/types";
 
 const SPLITS = ["train", "val", "test", "handcrafted"] as const;
@@ -36,11 +37,11 @@ export function DatasetExplorer({ data }: { data: DashboardData }) {
   const current: Item | undefined = filtered.find((i) => i.id === selected) ?? filtered[0];
 
   return (
-    <Card>
+    <Card className="min-w-0">
       <CardHeader
         id="dataset"
-        title="IndiaFinBench explorer"
-        subtitle="440 questions with programmatic gold answers. Rules are frozen for FY 2025-26 and GST rates from 22 Sep 2025, each citing its official source."
+        title="Browse the question set"
+        subtitle="IndiaFinBench: 440 questions whose correct answers are computed by code, not typed by hand. Rules are frozen for FY 2025-26 and GST rates from 22 Sep 2025, each citing its official source."
       />
       <CardBody className="space-y-5">
         <div className="overflow-x-auto">
@@ -63,6 +64,7 @@ export function DatasetExplorer({ data }: { data: DashboardData }) {
                 <tr key={cat} className="border-b border-line last:border-0">
                   <th scope="row" className="py-1.5 pr-4 text-left font-sans font-normal text-ink">
                     {label}
+                    <span className="block text-xs text-muted">{CATEGORY_META[cat]?.plain}</span>
                   </th>
                   {SPLITS.map((s) => (
                     <td key={s} className="py-1.5 pr-4 text-right text-ink">
@@ -134,7 +136,9 @@ export function DatasetExplorer({ data }: { data: DashboardData }) {
           {current && (
             <div className="min-w-0 space-y-3">
               <div className="flex flex-wrap gap-2">
-                <Badge tone="brand">{CATEGORY_LABELS[current.category]}</Badge>
+                <Badge tone="brand" title={CATEGORY_META[current.category]?.plain}>
+                  {CATEGORY_LABELS[current.category]}
+                </Badge>
                 <Badge>{current.difficulty}</Badge>
                 <Badge>{current.split}</Badge>
                 <Badge>{current.template}</Badge>
@@ -169,16 +173,7 @@ export function DatasetExplorer({ data }: { data: DashboardData }) {
                   )}
                 </dd>
               </dl>
-              {current.solution && (
-                <div>
-                  <h3 className="mb-1 font-display text-sm font-medium text-ink">Worked solution</h3>
-                  <ol className="list-decimal space-y-1 pl-5 text-sm text-ink">
-                    {current.solution.map((s, i) => (
-                      <li key={i}>{s}</li>
-                    ))}
-                  </ol>
-                </div>
-              )}
+              <WorkedSolution item={current} pred={null} who="" />
             </div>
           )}
         </div>

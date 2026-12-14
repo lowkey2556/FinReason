@@ -1,7 +1,7 @@
 import { NotRunYet, SmokeBadge } from "../components/common";
 import { Card, CardBody, CardHeader } from "../components/ui/card";
 import { pct } from "../lib/format";
-import { CATEGORY_LABELS, SYSTEM_META } from "../lib/systems";
+import { CATEGORY_LABELS, CATEGORY_META, SYSTEM_META } from "../lib/systems";
 import { SYSTEM_IDS, type DashboardData } from "../lib/types";
 
 /** Sequential single-hue ramp: --seq-100 (0%) -> --seq-400 -> --seq-700 (100%). */
@@ -17,11 +17,12 @@ export function CategoryHeatmap({ data }: { data: DashboardData }) {
   const categories = Object.keys(CATEGORY_LABELS);
 
   return (
-    <Card>
+    <Card className="min-w-0">
       <CardHeader
         id="heatmap"
-        title="Category × system"
-        subtitle="Accuracy per IndiaFinBench category. Darker is better; every cell is labelled."
+        title="Which topics each model handles"
+        subtitle="Accuracy by question category × model. Darker is better; every cell is labelled. Scroll sideways on small screens."
+        actions={systems.some((id) => data.systems[id]?.is_smoke) ? <SmokeBadge /> : undefined}
       />
       <CardBody>
         {systems.length === 0 ? (
@@ -40,12 +41,12 @@ export function CategoryHeatmap({ data }: { data: DashboardData }) {
                   </th>
                   {systems.map((id) => (
                     <th key={id} scope="col" className="px-1 py-1 text-center font-medium whitespace-nowrap">
-                      <span className="font-mono text-xs text-ink">{SYSTEM_META[id].label}</span>
-                      {data.systems[id]?.is_smoke && (
-                        <div className="mt-0.5">
-                          <SmokeBadge />
-                        </div>
-                      )}
+                      <span className="block text-xs text-ink" title={SYSTEM_META[id].name}>
+                        {SYSTEM_META[id].short}
+                      </span>
+                      <span className="block font-mono text-[11px] font-normal text-muted">
+                        {SYSTEM_META[id].code}
+                      </span>
                     </th>
                   ))}
                 </tr>
@@ -57,7 +58,7 @@ export function CategoryHeatmap({ data }: { data: DashboardData }) {
                       scope="row"
                       className="sticky left-0 bg-card px-2 py-1 text-left font-normal whitespace-nowrap text-ink"
                     >
-                      {CATEGORY_LABELS[cat]}
+                      <span title={CATEGORY_META[cat]?.plain}>{CATEGORY_LABELS[cat]}</span>
                     </th>
                     {systems.map((id) => {
                       const g = data.systems[id]?.metrics.by_category[cat];
@@ -71,7 +72,7 @@ export function CategoryHeatmap({ data }: { data: DashboardData }) {
                       return (
                         <td
                           key={id}
-                          title={`${SYSTEM_META[id].label} · ${CATEGORY_LABELS[cat]}: ${pct(g.accuracy)} of ${g.n}`}
+                          title={`${SYSTEM_META[id].name} · ${CATEGORY_LABELS[cat]}: ${pct(g.accuracy)} of ${g.n}`}
                           className="h-10 min-w-16 rounded-[4px] text-center font-mono tabular"
                           style={{
                             background: cellColor(g.accuracy),

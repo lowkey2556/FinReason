@@ -3,7 +3,7 @@
  "system": "grpo_small",
  "is_smoke": true,
  "label": "SMOKE TEST — mock model, not a real result",
- "created_at": "2026-12-14T05:31:46+00:00",
+ "created_at": "2026-12-14T06:28:04+00:00",
  "steps": [
   {
    "step": 1,
@@ -19,7 +19,7 @@
    "reward": 0.0,
    "reward_std": 0.0,
    "frac_reward_zero_std": 1.0,
-   "entropy": 7.436093330383301
+   "entropy": 7.435629844665527
   },
   {
    "step": 2,
@@ -35,7 +35,7 @@
    "reward": 0.0,
    "reward_std": 0.0,
    "frac_reward_zero_std": 1.0,
-   "entropy": 7.436062335968018
+   "entropy": 7.435655117034912
   },
   {
    "step": 3,
@@ -51,7 +51,7 @@
    "reward": 0.0,
    "reward_std": 0.0,
    "frac_reward_zero_std": 1.0,
-   "entropy": 7.436019420623779
+   "entropy": 7.435737133026123
   },
   {
    "step": 4,
@@ -67,7 +67,7 @@
    "reward": 0.0,
    "reward_std": 0.0,
    "frac_reward_zero_std": 1.0,
-   "entropy": 7.4361677169799805
+   "entropy": 7.435795783996582
   },
   {
    "step": 5,
@@ -83,7 +83,7 @@
    "reward": 0.0,
    "reward_std": 0.0,
    "frac_reward_zero_std": 1.0,
-   "entropy": 7.436168193817139
+   "entropy": 7.435664653778076
   },
   {
    "step": 6,
@@ -99,7 +99,7 @@
    "reward": 0.0,
    "reward_std": 0.0,
    "frac_reward_zero_std": 1.0,
-   "entropy": 7.436084270477295
+   "entropy": 7.435642719268799
   }
  ],
  "probes": [

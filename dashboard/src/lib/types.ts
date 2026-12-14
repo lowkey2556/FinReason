@@ -39,6 +39,9 @@ export interface Metrics {
   cost_per_1k_usd: number;
   avg_tool_calls?: number;
   error_taxonomy: Record<string, number>;
+  /** Bootstrap 95% CI for accuracy: [low, high]. */
+  accuracy_ci95?: [number, number];
+  ci_method?: string;
 }
 
 export interface ToolCall {
@@ -115,6 +118,8 @@ export interface Item {
   source_url: string;
   template: string;
   solution?: string[];
+  /** Worked solution generated from the template's own computation. */
+  steps?: { text: string; value: number }[];
   split?: string;
 }
 
