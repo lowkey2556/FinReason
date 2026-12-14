@@ -77,7 +77,8 @@ def push(key: str) -> None:
         "competition_sources": [],
     }
     (out / "kernel-metadata.json").write_text(json.dumps(meta, indent=1))
-    print(kaggle("kernels", "push", "-p", str(out), "--accelerator", "NvidiaTeslaT4").stdout.strip())
+    # no --accelerator: the default GPU is T4 x2, and the single-T4 queue never started our runs
+    print(kaggle("kernels", "push", "-p", str(out)).stdout.strip())
 
 
 def output(key: str) -> None:
