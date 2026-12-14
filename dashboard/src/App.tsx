@@ -55,7 +55,7 @@ export default function App() {
 
   return (
     <div className="min-h-screen">
-      <header className="sticky top-0 z-40 border-b border-line bg-[color-mix(in_oklab,var(--surface-page)_88%,transparent)] backdrop-blur">
+      <header className="sticky top-0 z-40 border-b border-line bg-page">
         <div className="mx-auto flex max-w-7xl items-center gap-6 px-4 py-3 sm:px-6">
           <a
             href="#top"
@@ -69,7 +69,7 @@ export default function App() {
               <a
                 key={id}
                 href={`#${id}`}
-                className="rounded-[var(--radius-sm)] px-2.5 py-1 font-display text-sm font-medium text-muted hover:bg-sunken hover:text-ink"
+                className="rounded-[var(--radius-sm)] px-2.5 py-1 font-display text-sm font-medium text-muted border-b-2 border-transparent hover:border-brand hover:text-ink"
               >
                 {label}
               </a>
@@ -100,9 +100,10 @@ export default function App() {
             <Term k="emi">EMIs</Term>, depreciation, financial ratios, accounting standards and GST return
             checks. Every number below is read from a results file; models without one say "Not run yet".
           </p>
-          {takeaway(data) && (
-            <p className="mt-4 max-w-3xl rounded-[var(--radius-md)] border-l-4 border-highlight bg-card px-4 py-3 text-base text-ink">
-              {takeaway(data)}
+          {!loading && (
+            // real results only; never a smoke number
+            <p className="mt-4 max-w-3xl rounded-[var(--radius-md)] border border-line border-l-[3px] border-l-highlight bg-card px-4 py-3 text-base text-ink">
+              {takeaway(data) ?? "Results pending: training runs in progress."}
             </p>
           )}
         </section>
@@ -123,7 +124,7 @@ export default function App() {
               key={t}
               className="flex gap-3 rounded-[var(--radius-lg)] border border-line bg-card px-4 py-3"
             >
-              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-brand-tint font-display text-sm font-semibold text-link">
+              <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-sunken font-display text-sm font-semibold text-link">
                 {i + 1}
               </span>
               <span>
@@ -137,9 +138,9 @@ export default function App() {
         {anySmoke && (
           <div
             role="status"
-            className="flex items-start gap-3 rounded-[var(--radius-lg)] bg-smoke-bg px-5 py-3 text-smoke-ink"
+            className="flex items-start gap-3 rounded-[var(--radius-lg)] border border-line border-l-[3px] border-l-highlight bg-card px-5 py-3 text-ink"
           >
-            <FlaskConical aria-hidden className="mt-0.5 h-5 w-5 shrink-0" />
+            <FlaskConical aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-highlight-ink" />
             <div className="text-sm leading-5">
               <p className="font-medium">{SMOKE_LABEL}</p>
               <p>

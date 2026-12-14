@@ -21,16 +21,18 @@ interface Kpi {
 export function KpiCards({ data }: { data: DashboardData }) {
   const docs = SYSTEM_IDS.map((id) => data.systems[id]).filter((d): d is ResultsDoc => !!d);
   const real = docs.filter((d) => !d.is_smoke);
-  const pool = real.length ? real : docs;
-  const best = [...pool].sort((a, b) => b.metrics.accuracy - a.metrics.accuracy)[0];
+  // KPIs use real results only: a smoke (mock) number is never shown here
+  const best = [...real].sort((a, b) => b.metrics.accuracy - a.metrics.accuracy)[0];
   const bestCi = best && ciOf(best);
   const priced = real.filter((d) => d.metrics.cost_per_1k_usd > 0);
   const cheapest = [...priced].sort((a, b) => a.metrics.cost_per_1k_usd - b.metrics.cost_per_1k_usd)[0];
-  const grpo = data.systems.grpo_small;
-  const base = data.systems.base_small;
-  const comparable = grpo && base && grpo.is_smoke === base.is_smoke;
-  const delta = comparable ? grpo.metrics.accuracy - base.metrics.accuracy : null;
-  const ns = comparable ? overlaps(ciOf(grpo), ciOf(base)) : false;
+  const isReal = (d?: ResultsDoc): d is ResultsDoc => !!d && !d.is_smoke;
+  // the trial-and-reward model once it exists, else the example-taught one
+  const trained = [data.systems.grpo_small, data.systems.sft_small].find(isReal);
+  const base = isReal(data.systems.base_small) ? data.systems.base_small : undefined;
+  const comparable = trained && base;
+  const delta = comparable ? trained.metrics.accuracy - base.metrics.accuracy : null;
+  const ns = comparable ? overlaps(ciOf(trained), ciOf(base)) : false;
 
   const kpis: Kpi[] = [
     {
@@ -39,7 +41,6 @@ export function KpiCards({ data }: { data: DashboardData }) {
       value:
         best && bestCi ? `${pct(best.metrics.accuracy)} ± ${(halfWidth(bestCi) * 100).toFixed(1)}` : null,
       note: best ? SYSTEM_META[best.system].name : "No system has results",
-      smoke: best?.is_smoke,
       icon: <Trophy aria-hidden className="h-4 w-4" />,
     },
     {
@@ -51,11 +52,11 @@ export function KpiCards({ data }: { data: DashboardData }) {
           "Needs the trained and untrained small model"
         ) : (
           <>
-            Trial-and-reward vs untrained small model{ns ? " · not significant" : ""} (
-            <Term k="ci">95% CI</Term>)
+            {trained?.system === "grpo_small" ? "Trial-and-reward" : "Taught-with-examples"} vs untrained
+            small model
+            {ns ? " · not significant" : ""} (<Term k="ci">95% CI</Term>)
           </>
         ),
-      smoke: grpo?.is_smoke,
       icon: <Gauge aria-hidden className="h-4 w-4" />,
       headline: true,
     },

@@ -116,9 +116,22 @@ export function EfficiencyFrontier({ data }: { data: DashboardData }) {
                   >
                     <LabelList
                       dataKey="name"
-                      position="top"
-                      offset={10}
-                      style={{ fill: "var(--ink)", fontSize: 12, fontFamily: "var(--font-mono)" }}
+                      content={(l: {
+                        x?: number | string | null;
+                        y?: number | string | null;
+                        value?: unknown;
+                      }) => (
+                        // own <text> so recharts does not wrap the name word by word
+                        <text
+                          x={Number(l.x) + 8}
+                          y={Number(l.y) - 6}
+                          textAnchor="middle"
+                          fontSize={12}
+                          fill="var(--ink)"
+                        >
+                          {String(l.value ?? "")}
+                        </text>
+                      )}
                     />
                   </Scatter>
                 ))}

@@ -18,7 +18,7 @@ SYSTEMS = [
 ]
 # Validated categorical palette (light mode) from the FinReason design system.
 # FinReason series (light), validated with the dataviz palette checker; gold is reserved for grpo_small.
-COLORS = ["#f0cd6e", "#467750", "#1898b7", "#89c07e", "#008877", "#6d8bcc", "#8c4971"]
+COLORS = ["#f0cd6e", "#467750", "#1898b7", "#89c07e", "#008877", "#a3b0a9", "#6f7d77"]
 
 
 # Plain-language names, shared by the README table and the charts (same as dashboard/src/lib/systems.ts).

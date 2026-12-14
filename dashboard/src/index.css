@@ -1,37 +1,37 @@
 @import "tailwindcss";
 
-/* Design tokens from the FinReason Design System (light first, dark as its own validated steps). */
+/* Design tokens from the FinReason Design System: neutral charcoal surfaces; greens and gold are accents only. Dark is the default. */
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 :root {
   color-scheme: light;
-  --surface-page: #e0e8e2;
+  --surface-page: #fafaf8;
   --surface-card: #ffffff;
-  --surface-sunken: #eef3ef;
+  --surface-sunken: #f0f2ef;
   --ink: #2a3f3f;
   --ink-muted: #5f6b66;
-  --border: #c9d6cd;
-  --gridline: #e3eae5;
+  --border: #e6e8e4;
+  --gridline: #eceeea;
   --logo-outline: #2a3f3f;
   --brand: #467750;
   --link: #3a6644;
   --highlight: #f0cd6e;
   --highlight-ink: #8a6a14;
-  --brand-tint: #edf5ee;
+  --brand-tint: #f0f2ef;
   --accent: #3d7a80;
   --series-1: #f0cd6e;
   --series-2: #467750;
   --series-3: #1898b7;
   --series-4: #89c07e;
   --series-5: #008877;
-  --series-6: #6d8bcc;
-  --series-7: #8c4971;
+  --series-6: #a3b0a9;
+  --series-7: #6f7d77;
   --good: #3a6644;
   --warning: #8a6a14;
   --critical: #a8533a;
-  --smoke-bg: #f4eedf;
-  --smoke-ink: #6a5220;
-  --seq-100: #eef5ec;
+  --smoke-bg: #f0f2ef;
+  --smoke-ink: #8a6a14;
+  --seq-100: #f0f4ef;
   --seq-400: #7fae7a;
   --seq-700: #234a2c;
   --err-1: #e3a084;
@@ -44,33 +44,33 @@
 
 [data-theme="dark"] {
   color-scheme: dark;
-  --surface-page: #172323;
-  --surface-card: #2a3f3f;
-  --surface-sunken: #223434;
-  --ink: #e0e8e2;
-  --ink-muted: #a9bab3;
-  --border: #3a5252;
-  --gridline: #35494a;
+  --surface-page: #131615;
+  --surface-card: #1b1f1e;
+  --surface-sunken: #222725;
+  --ink: #e6ebe8;
+  --ink-muted: #a3aca8;
+  --border: #262b29;
+  --gridline: #262b29;
   --logo-outline: #3a5050;
   --brand: #89c07e;
   --link: #89c07e;
   --highlight: #f0cd6e;
   --highlight-ink: #f0cd6e;
-  --brand-tint: #2f4b3b;
+  --brand-tint: #222725;
   --accent: #7fb8bd;
   --series-1: #f0cd6e;
   --series-2: #467750;
   --series-3: #0aa0d2;
   --series-4: #89c07e;
   --series-5: #008f7d;
-  --series-6: #7f99ef;
-  --series-7: #c4759c;
+  --series-6: #6f7d77;
+  --series-7: #a3b0a9;
   --good: #89c07e;
   --warning: #f0cd6e;
   --critical: #e08a6e;
-  --smoke-bg: #33352a;
-  --smoke-ink: #e6d6a6;
-  --seq-100: #243838;
+  --smoke-bg: #222725;
+  --smoke-ink: #f0cd6e;
+  --seq-100: #232a27;
   --seq-400: #4f8a57;
   --seq-700: #cfe8c8;
   --err-1: #e9a185;

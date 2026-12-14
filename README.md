@@ -11,7 +11,10 @@
 
 **[Live dashboard](https://lowkey2556.github.io/FinReason/)** · **Demo: HF Space (link added once deployed, see [`demo/`](demo/README.md))** · [Decisions](DECISIONS.md) · [Dataset card](DATASET_CARD.md) · [Model card](MODEL_CARD.md)
 
-<img src="assets/dashboard.png" alt="FinReason results dashboard" width="90%">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/dashboard-dark.png">
+  <img src="assets/dashboard.png" alt="FinReason results dashboard" width="90%">
+</picture>
 
 </div>
 
