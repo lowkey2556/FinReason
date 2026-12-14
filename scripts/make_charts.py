@@ -11,11 +11,14 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib import font_manager  # noqa: E402
-from results_io import COLORS, ROOT, SYSTEMS, load_results  # noqa: E402
+from results_io import COLORS, FRIENDLY, ROOT, SYSTEMS, load_results  # noqa: E402
 
 INK, MUTED, GRID = "#2a3f3f", "#5f6b66", "#e3eae5"
 SMOKE = "SMOKE TEST — mock model, not a real result"
 DISPLAY, MONO = "Space Grotesk", "JetBrains Mono"  # titles; numbers and ticks (body text is Inter)
+
+
+BASE_MODELS = {"base_small", "base_large", "agent_small_mcp"}
 
 
 def register_fonts() -> None:
@@ -43,16 +46,40 @@ def main() -> None:
     out = ROOT / "assets"
     out.mkdir(exist_ok=True)
 
-    systems = [s for s in SYSTEMS if s in res]
-    fig, ax = plt.subplots(figsize=(8, 0.5 * len(systems) + 1.2), dpi=200)
+    # best first, friendly names with the code name beneath, 95% CI whiskers, dashed line at the untrained small model
+    systems = sorted((s for s in SYSTEMS if s in res), key=lambda s: -res[s]["metrics"]["accuracy"])
+    fig, ax = plt.subplots(figsize=(8, 0.6 * len(systems) + 1.4), dpi=200)
     accs = [res[s]["metrics"]["accuracy"] for s in systems]
-    ax.barh(systems[::-1], accs[::-1], color=[COLORS[SYSTEMS.index(s)] for s in systems][::-1], height=0.6)
-    for y, a in enumerate(accs[::-1]):
-        ax.text(a + 0.01, y, f"{a:.1%}", va="center", fontsize=9, color=INK, fontfamily=MONO)
-    ax.set_xlim(0, 1.1)
-    ax.set_xlabel("Accuracy on the 140-question eval set", color=MUTED, fontsize=9)
+    cis = [res[s]["metrics"].get("accuracy_ci95") or [a, a] for s, a in zip(systems, accs, strict=True)]
+    ys = list(range(len(systems)))[::-1]
+    for y, s, a, (lo, hi) in zip(ys, systems, accs, cis, strict=True):
+        base = s in BASE_MODELS
+        ax.barh(
+            y,
+            a,
+            height=0.6,
+            color=COLORS[SYSTEMS.index(s)],
+            alpha=0.5 if smoke else 1,
+            edgecolor=MUTED if base else "none",
+            linestyle="--" if base else "-",
+            linewidth=1 if base else 0,
+        )
+        ax.errorbar(a, y, xerr=[[a - lo], [hi - a]], fmt="none", ecolor=INK, elinewidth=1, capsize=4)
+        ax.text(hi + 0.015, y, f"{a:.1%} ± {(hi - lo) / 2 * 100:.1f}", va="center", fontsize=9, color=INK, fontfamily=MONO)
+    if "base_small" in res:
+        ax.axvline(res["base_small"]["metrics"]["accuracy"], color=MUTED, linestyle="--", linewidth=1, zorder=0)
+    ax.set_yticks(ys, [f"{FRIENDLY[s]}\n{s}" for s in systems])
+    ax.set_xlim(0, 1.15)
+    ax.xaxis.set_major_formatter(lambda v, _: f"{v:.0%}")
+    ax.set_xticks([0, 0.2, 0.4, 0.6, 0.8, 1.0])
+    ax.set_xlabel(
+        "Accuracy on the 140-question eval set\nWhiskers: 95% bootstrap CI · dashed line: untrained small model", color=MUTED, fontsize=8
+    )
     style(ax)
     ax.grid(axis="y", visible=False)
+    for t in ax.get_yticklabels():
+        t.set_fontfamily("Inter")
+        t.set_fontsize(9)
     if smoke:
         ax.set_title(SMOKE, color="#8a6a14", fontsize=10, fontfamily=DISPLAY, fontweight="semibold", loc="left")
     fig.tight_layout()
@@ -67,7 +94,9 @@ def main() -> None:
             ax.scatter(
                 m["cost_per_1k_usd"], m["accuracy"], s=90, color=COLORS[SYSTEMS.index(s)], edgecolor="white", linewidth=1.5, zorder=3
             )
-            ax.annotate(s, (m["cost_per_1k_usd"], m["accuracy"]), textcoords="offset points", xytext=(6, 6), fontsize=8, color=INK)
+            ax.annotate(
+                FRIENDLY[s], (m["cost_per_1k_usd"], m["accuracy"]), textcoords="offset points", xytext=(6, 6), fontsize=8, color=INK
+            )
         ax.set_xlabel("Estimated cost per 1k questions (USD, assumed T4 price)", color=MUTED, fontsize=9)
         ax.set_ylabel("Accuracy", color=MUTED, fontsize=9)
         ax.set_ylim(0, 1)

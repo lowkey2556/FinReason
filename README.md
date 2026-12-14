@@ -17,27 +17,43 @@
 
 ## TL;DR
 
+Big AI models are good at maths but expensive to run. We asked whether a **small, cheap model**, after some extra training, can answer **Indian tax and finance questions** (GST, TDS, income tax, loan EMIs and more) as accurately as a model **5× its size**, or as well as the same small model handed a calculator. We built a 440-question test set with answers computed by code, trained the small model two ways, and measured accuracy, mistakes and running cost. Every number on this page comes from a results file; anything not yet run says **Not run yet**.
+
+## What is this?
+
+- **A question set (IndiaFinBench).** 440 word problems like "an invoice of ₹1,18,000 includes 18% GST: how much is CGST?". The correct answer to each one is calculated by a program from the official rules, so nobody types answers by hand.
+- **A small model, trained two ways.** Qwen2.5-1.5B is first *taught with worked examples*, then *trained by trial and reward*: it tries several answers and is nudged toward the ones that are right.
+- **Fair comparisons.** The same questions go to the untrained small model, a 5× larger model, and the small model with a calculator tool. Each result has a 95% confidence interval, so small differences are not over-read.
+- **A dashboard** that shows all of this in plain language, with a [glossary](https://lowkey2556.github.io/FinReason/#glossary) for every tax and machine-learning term.
+
+<details>
+<summary>The same thing, in technical terms</summary>
+
 - **IndiaFinBench**: 440 Indian tax and finance word problems (GST, TDS, income tax old vs new regime, EMI and annuities, depreciation, ratio analysis, Ind AS, GSTR reconciliation). Every gold answer is computed by code from rules frozen to official sources as of 22 Sep 2025.
-- **FinReason**: Qwen2.5-1.5B-Instruct post-trained with LoRA SFT, then GRPO with a verifiable correctness reward. Compared against a 7B model and against the same 1.5B model calling an MCP calculator tool.
+- **FinReason**: Qwen2.5-1.5B-Instruct post-trained with LoRA SFT, then GRPO with a verifiable correctness reward. Compared against Qwen2.5-7B-Instruct and against the same 1.5B model calling an MCP calculator tool.
 - **Serving**: the best model is benchmarked in fp16 and 4-bit on a Kaggle T4, with accuracy, latency and cost per 1k questions side by side.
-- All numbers below are filled in by `scripts/fill_readme.py` from `results/*.json`. A system with no real results file shows **Not run yet**. Nothing here is typed by hand.
+- **Statistics**: accuracy carries a 95% percentile-bootstrap confidence interval (1,000 resamples over questions, fixed seed 2025), stored in each results file as `accuracy_ci95`. Differences whose intervals overlap are marked "not significant".
+- All numbers below are filled in by `scripts/fill_readme.py` from `results/*.json`. Nothing here is typed by hand.
+
+</details>
 
 ## Key results
 
 <!-- RESULTS:START -->
-| System | Model | Accuracy | Format valid | Avg tokens | p50 latency | Cost / 1k Q |
+| Model | What it is | Accuracy (95% CI) | Format valid | Avg tokens | p50 latency | Cost / 1k Q |
 |---|---|---|---|---|---|---|
-| `grpo_small` | 1.5B + SFT + GRPO | Not run yet | | | | |
-| `sft_small` | 1.5B + LoRA SFT | Not run yet | | | | |
-| `agent_small_mcp` | 1.5B + MCP calculator tools | Not run yet | | | | |
-| `grpo_small_int4` | GRPO model, 4-bit serving | Not run yet | | | | |
-| `grpo_small_fp16_serving` | GRPO model, fp16 serving | Not run yet | | | | |
-| `base_small` | Qwen2.5-1.5B-Instruct (no tuning) | Not run yet | | | | |
-| `base_large` | Qwen2.5-7B-Instruct, 4-bit | Not run yet | | | | |
+| Small model, trained by trial and reward<br><sub>`grpo_small`</sub> | 1.5B + SFT + GRPO | Not run yet | | | | |
+| Small model, taught with examples<br><sub>`sft_small`</sub> | 1.5B + LoRA SFT | Not run yet | | | | |
+| Small model + calculator tool<br><sub>`agent_small_mcp`</sub> | 1.5B + MCP calculator tools | Not run yet | | | | |
+| Trained model, compressed<br><sub>`grpo_small_int4`</sub> | GRPO model, 4-bit serving | Not run yet | | | | |
+| Trained model, full precision<br><sub>`grpo_small_fp16_serving`</sub> | GRPO model, fp16 serving | Not run yet | | | | |
+| Small model (untrained)<br><sub>`base_small`</sub> | Qwen2.5-1.5B-Instruct (no tuning) | Not run yet | | | | |
+| Large model (5x bigger)<br><sub>`base_large`</sub> | Qwen2.5-7B-Instruct, 4-bit | Not run yet | | | | |
 
-<sub>Eval set: 100 templated test questions + 40 handcrafted hard ones. Cost = assumed T4 price x measured wall time (see `pricing_assumption` in each results file).</sub>
+<sub>Eval set: 100 templated test questions + 40 handcrafted hard ones. Cost = assumed T4 price x measured wall time (see `pricing_assumption` in each results file). 95% CI: percentile bootstrap over questions, 1,000 resamples, fixed seed 2025.</sub>
 <!-- RESULTS:END -->
 
+<p align="center"><img src="assets/accuracy_by_system.png" alt="Accuracy by model, best first, with 95% confidence intervals" width="80%"></p>
 <p align="center"><img src="assets/efficiency_frontier.png" alt="Accuracy vs cost per 1k questions" width="70%"></p>
 
 <details>
@@ -54,11 +70,23 @@
 
 ## Research question
 
+Can a small model that has been trained a little more match a model five times bigger, or the small model with a calculator, on Indian tax maths? And which option is cheapest to run?
+
+<details>
+<summary>Technical framing</summary>
+
 Can a 1.5B model, post-trained with LoRA SFT and GRPO, match or beat **(a)** a ~7B base model and **(b)** the same small model given an exact calculator through MCP, on Indian financial and tax numerical reasoning? And what does each option cost to serve?
 
 The bet is that most errors on this kind of task are rule errors (wrong slab, wrong threshold, intra- vs inter-state GST), not arithmetic errors. A tool fixes arithmetic; training can fix rules. The error taxonomy in the dashboard tests that directly.
 
+</details>
+
 ## Architecture
+
+Questions are generated and checked by code, sent to each model on free Kaggle GPUs, scored, and written to results files that feed this README and the dashboard.
+
+<details>
+<summary>Pipeline diagram</summary>
 
 ```mermaid
 flowchart LR
@@ -81,7 +109,14 @@ flowchart LR
 
 Training and evaluation run on Kaggle (T4 x2) as four chained notebooks pushed by `scripts/kaggle.py`. Everything else, including a mock-model smoke run of the whole pipeline, runs on a laptop CPU.
 
+</details>
+
 ## IndiaFinBench overview
+
+Eight kinds of question, from everyday GST bills to accounting standards. Each one has a step-by-step worked solution generated from the same code that computes its answer; the dashboard shows them.
+
+<details>
+<summary>Categories, sources and splits</summary>
 
 | Category | What it tests | Source |
 |---|---|---|
@@ -95,6 +130,8 @@ Training and evaluation run on Kaggle (T4 x2) as four chained notebooks pushed b
 | GSTR recon | GSTR-2B vs books, GSTR-1 vs 3B, late-payment interest | CGST Act s.50 |
 
 Splits: train 250 / val 50 / test 100 (stratified, seed 2025) plus 40 handcrafted hard questions with worked solutions, all in test. `scripts/validate_dataset.py` recomputes every gold answer and checks schema, duplicates and train/test context leakage. Details in [DATASET_CARD.md](DATASET_CARD.md).
+
+</details>
 
 ## Quickstart
 

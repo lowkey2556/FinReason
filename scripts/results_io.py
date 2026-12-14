@@ -21,6 +21,18 @@ SYSTEMS = [
 COLORS = ["#f0cd6e", "#467750", "#1898b7", "#89c07e", "#008877", "#6d8bcc", "#8c4971"]
 
 
+# Plain-language names, shared by the README table and the charts (same as dashboard/src/lib/systems.ts).
+FRIENDLY = {
+    "grpo_small": "Small model, trained by trial and reward",
+    "sft_small": "Small model, taught with examples",
+    "agent_small_mcp": "Small model + calculator tool",
+    "grpo_small_int4": "Trained model, compressed",
+    "grpo_small_fp16_serving": "Trained model, full precision",
+    "base_small": "Small model (untrained)",
+    "base_large": "Large model (5x bigger)",
+}
+
+
 def load_results(include_smoke: bool) -> dict[str, dict[str, Any]]:
     """Maps system -> results doc; real runs in results/ win over results/smoke/."""
     out: dict[str, dict[str, Any]] = {}

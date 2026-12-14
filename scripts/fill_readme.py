@@ -12,7 +12,7 @@ import re
 import string
 import sys
 
-from results_io import ROOT, SYSTEMS, load_results
+from results_io import FRIENDLY, ROOT, SYSTEMS, load_results
 
 README = ROOT / "README.md"
 LABELS = {
@@ -61,19 +61,25 @@ def values(res: dict) -> dict[str, str]:
 
 
 def table(res: dict) -> str:
-    rows = ["| System | Model | Accuracy | Format valid | Avg tokens | p50 latency | Cost / 1k Q |", "|---|---|---|---|---|---|---|"]
+    rows = [
+        "| Model | What it is | Accuracy (95% CI) | Format valid | Avg tokens | p50 latency | Cost / 1k Q |",
+        "|---|---|---|---|---|---|---|",
+    ]
     for s in SYSTEMS:
         if s in res:
             m = res[s]["metrics"]
+            lo, hi = m.get("accuracy_ci95") or (m["accuracy"], m["accuracy"])
             rows.append(
-                f"| `{s}` | {LABELS[s]} | **{m['accuracy']:.1%}** | {m['format_valid_rate']:.1%} | {m['avg_output_tokens']:.0f} "
+                f"| {FRIENDLY[s]}<br><sub>`{s}`</sub> | {LABELS[s]} | **{m['accuracy']:.1%}** ({lo:.1%}–{hi:.1%}) "
+                f"| {m['format_valid_rate']:.1%} | {m['avg_output_tokens']:.0f} "
                 f"| {m['latency_p50_s']:.1f} s | ${m['cost_per_1k_usd']:.3f} |"
             )
         else:
-            rows.append(f"| `{s}` | {LABELS[s]} | Not run yet | | | | |")
+            rows.append(f"| {FRIENDLY[s]}<br><sub>`{s}`</sub> | {LABELS[s]} | Not run yet | | | | |")
     note = (
         "<sub>Eval set: 100 templated test questions + 40 handcrafted hard ones. Cost = assumed T4 price x "
-        "measured wall time (see `pricing_assumption` in each results file).</sub>"
+        "measured wall time (see `pricing_assumption` in each results file). 95% CI: percentile bootstrap over questions, "
+        "1,000 resamples, fixed seed 2025.</sub>"
     )
     return "\n".join(rows) + "\n\n" + note
 
