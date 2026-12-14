@@ -105,7 +105,7 @@ export async function loadAll(
   const items: Item[] = [];
   for (const f of manifest.dataset) {
     const r = await fetcher(`${base}data/${f}`);
-    items.push(...parseJsonl(await r.text(), f.replace(".jsonl", "")));
+    items.push(...parseJsonl(await r.text(), f.split(".")[0] ?? f));
   }
   return { data: mergeParsed({ systems: {}, curves: null, items }, parsed), errors };
 }

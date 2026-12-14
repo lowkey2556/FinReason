@@ -16,8 +16,10 @@ const results = jsonIn(join(root, "results"));
 results.forEach((f) => copy(join(root, "results", f), f));
 const smoke = jsonIn(join(root, "results", "smoke"));
 smoke.forEach((f) => copy(join(root, "results", "smoke", f), join("smoke", f)));
-const dataset = ["train", "val", "test", "handcrafted"].map((s) => `${s}.jsonl`);
-dataset.forEach((f) => copy(join(root, "data", f), f));
+// .txt because static hosts (and the artifact viewer) refuse unknown types such as .jsonl
+const splits = ["train", "val", "test", "handcrafted"];
+splits.forEach((s) => copy(join(root, "data", `${s}.jsonl`), `${s}.jsonl.txt`));
+const dataset = splits.map((s) => `${s}.jsonl.txt`);
 
 const manifest = { results, smoke: smoke.map((f) => `smoke/${f}`), dataset };
 writeFileSync(join(out, "manifest.json"), JSON.stringify(manifest, null, 1));
