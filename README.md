@@ -212,6 +212,9 @@ FinReason/
 - Rules are frozen at 22 Sep 2025. Rules that could not be verified verbatim against an official source (for example the 2% TDS rate on technical services under 194J) were left out; see [DECISIONS.md](DECISIONS.md).
 - Cost per 1k questions is an estimate: an assumed T4 hourly price times measured wall time, not a cloud bill.
 - One run per system, no seeds sweep, so small differences between systems are within noise.
+- Every model, including the 7B, scores 0% on income tax. Their answers apply older slab rates instead of the frozen FY 2025-26 new-regime slabs; the gold answers are checked by `validate_dataset`. Training on FinQA traces and the reward alone did not teach the new slabs.
+- The calculator agent (6.4%) does worse than the plain small model. After tool calls it often never writes the final `ANSWER:` line (only 50.7% of replies are format-valid), so most misses are protocol failures, not wrong maths.
+- Kaggle runs pushed from the CLI sometimes sat queued for hours; notebook 02 was started from the Kaggle web UI instead. Notebook 04 (serving) was still queued on Kaggle at release, so the compressed vs full-precision serving comparison shows "Not run yet". The first 02 run failed on Kaggle's preinstalled torchao, which the notebooks now uninstall.
 - What failed or was skipped during the reference runs is recorded in [DECISIONS.md](DECISIONS.md) and [CHANGELOG.md](CHANGELOG.md).
 
 ## Citation
