@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "FinReason results file",
+  "type": "object",
+  "required": ["schema_version", "system", "is_smoke", "label", "model", "created_at", "hardware", "split", "metrics", "predictions"],
+  "properties": {
+    "schema_version": {"const": "1.0"},
+    "system": {"enum": ["base_small", "base_large", "sft_small", "grpo_small", "agent_small_mcp", "grpo_small_int4", "grpo_small_fp16_serving"]},
+    "is_smoke": {"type": "boolean"},
+    "label": {"type": "string"},
+    "model": {"type": "string"},
+    "adapter": {"type": ["string", "null"]},
+    "backend": {"type": "string"},
+    "created_at": {"type": "string"},
+    "hardware": {"type": "string"},
+    "split": {"type": "string"},
+    "config": {"type": "object"},
+    "pricing_assumption": {"type": "string"},
+    "metrics": {
+      "type": "object",
+      "required": ["n", "accuracy", "format_valid_rate", "by_category", "by_difficulty", "avg_output_tokens", "latency_p50_s", "latency_p95_s", "cost_per_1k_usd", "error_taxonomy"],
+      "properties": {
+        "n": {"type": "integer", "minimum": 1},
+        "accuracy": {"type": "number", "minimum": 0, "maximum": 1},
+        "format_valid_rate": {"type": "number", "minimum": 0, "maximum": 1},
+        "by_category": {"type": "object", "additionalProperties": {"type": "object", "required": ["n", "accuracy"]}},
+        "by_difficulty": {"type": "object", "additionalProperties": {"type": "object", "required": ["n", "accuracy"]}},
+        "avg_output_tokens": {"type": "number", "minimum": 0},
+        "latency_p50_s": {"type": "number", "minimum": 0},
+        "latency_p95_s": {"type": "number", "minimum": 0},
+        "wall_time_s": {"type": "number", "minimum": 0},
+        "throughput_qps": {"type": "number", "minimum": 0},
+        "cost_per_1k_usd": {"type": "number", "minimum": 0},
+        "avg_tool_calls": {"type": "number", "minimum": 0},
+        "error_taxonomy": {"type": "object", "additionalProperties": {"type": "integer", "minimum": 0}}
+      }
+    },
+    "predictions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "output", "pred", "correct", "format_valid", "error_type", "output_tokens", "latency_s"],
+        "properties": {
+          "id": {"type": "string"},
+          "output": {"type": "string"},
+          "pred": {"type": ["number", "null"]},
+          "correct": {"type": "boolean"},
+          "format_valid": {"type": "boolean"},
+          "error_type": {"type": ["string", "null"]},
+          "output_tokens": {"type": "integer", "minimum": 0},
+          "latency_s": {"type": "number", "minimum": 0},
+          "tool_calls": {"type": "array"}
+        }
+      }
+    }
+  }
+}
