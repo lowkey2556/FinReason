@@ -66,17 +66,17 @@ export function KpiCards({ data }: { data: DashboardData }) {
           transition={{ delay: i * 0.04, duration: 0.25 }}
         >
           <Card className="h-full p-5">
-            <div className="flex items-center justify-between text-[13px] text-muted">
+            <div className="flex items-center justify-between text-sm text-muted">
               <span className="inline-flex items-center gap-2">
                 {k.icon}
                 {k.label}
               </span>
               {k.smoke && <SmokeBadge />}
             </div>
-            <div className="mt-3 font-mono text-[32px] leading-9 font-semibold tracking-tight text-ink tabular">
-              {k.value ?? <span className="text-[20px] text-muted">Not run yet</span>}
+            <div className="mt-3 font-display text-3xl font-semibold tracking-tight text-ink tabular">
+              {k.value ?? <span className="font-sans text-lg font-medium text-muted">Not run yet</span>}
             </div>
-            <div className="mt-1 truncate text-[12px] text-muted">{k.note}</div>
+            <div className="mt-1 truncate text-xs text-muted">{k.note}</div>
           </Card>
         </motion.div>
       ))}

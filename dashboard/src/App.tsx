@@ -52,7 +52,10 @@ export default function App() {
     <div className="min-h-screen">
       <header className="sticky top-0 z-40 border-b border-line bg-[color-mix(in_oklab,var(--surface-page)_88%,transparent)] backdrop-blur">
         <div className="mx-auto flex max-w-7xl items-center gap-6 px-4 py-3 sm:px-6">
-          <a href="#top" className="flex items-center gap-2 font-semibold tracking-tight text-ink">
+          <a
+            href="#top"
+            className="flex items-center gap-2 font-display text-lg font-semibold tracking-tight text-ink"
+          >
             <span aria-hidden className="h-4 w-4 rounded-[4px] bg-accent" />
             FinReason
           </a>
@@ -61,7 +64,7 @@ export default function App() {
               <a
                 key={id}
                 href={`#${id}`}
-                className="rounded-[var(--radius-sm)] px-2.5 py-1 text-[13px] text-muted hover:bg-sunken hover:text-ink"
+                className="rounded-[var(--radius-sm)] px-2.5 py-1 font-display text-sm font-medium text-muted hover:bg-sunken hover:text-ink"
               >
                 {label}
               </a>
@@ -82,8 +85,8 @@ export default function App() {
 
       <main id="top" className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
         <section>
-          <p className="text-[13px] font-medium text-accent">IndiaFinBench evaluation</p>
-          <h1 className="mt-1 text-[28px] leading-[34px] font-semibold tracking-tight text-ink">
+          <p className="text-sm font-medium text-accent">IndiaFinBench evaluation</p>
+          <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight text-ink">
             Can a post-trained 1.5B model match a 7B model, or a calculator agent, on Indian tax math?
           </h1>
           <p className="mt-2 max-w-3xl text-sm leading-[22px] text-muted">
@@ -99,8 +102,8 @@ export default function App() {
             className="flex items-start gap-3 rounded-[var(--radius-lg)] bg-smoke-bg px-5 py-3 text-smoke-ink"
           >
             <FlaskConical aria-hidden className="mt-0.5 h-5 w-5 shrink-0" />
-            <div className="text-[13px] leading-5">
-              <p className="font-semibold">{SMOKE_LABEL}</p>
+            <div className="text-sm leading-5">
+              <p className="font-medium">{SMOKE_LABEL}</p>
               <p>
                 Some systems below only have CPU smoke-test output from a mock model. They are marked SMOKE
                 and drawn faded.
@@ -111,7 +114,7 @@ export default function App() {
 
         <DropZone onFiles={onFiles} />
         {messages.length > 0 && (
-          <ul className="space-y-1 text-[12px] text-muted" aria-live="polite">
+          <ul className="space-y-1 text-xs text-muted" aria-live="polite">
             {messages.map((m) => (
               <li key={m}>{m}</li>
             ))}
@@ -137,7 +140,7 @@ export default function App() {
           </>
         )}
       </main>
-      <footer className="mx-auto max-w-7xl px-4 pb-10 text-[12px] text-muted sm:px-6">
+      <footer className="mx-auto max-w-7xl px-4 pb-10 text-xs text-muted sm:px-6">
         FinReason · MIT license · Results schema v1.0
       </footer>
     </div>

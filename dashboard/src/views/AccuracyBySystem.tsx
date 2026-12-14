@@ -103,7 +103,7 @@ export function AccuracyBySystem({ data }: { data: DashboardData }) {
           </div>
         )}
         {missing.length > 0 && (
-          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-muted">
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted">
             <span>Not run yet:</span>
             {missing.map((id) => (
               <SystemName key={id} id={id} />

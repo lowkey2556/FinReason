@@ -111,7 +111,7 @@ export function EfficiencyFrontier({ data }: { data: DashboardData }) {
                       dataKey="name"
                       position="top"
                       offset={10}
-                      style={{ fill: "var(--ink)", fontSize: 11, fontFamily: "var(--font-mono)" }}
+                      style={{ fill: "var(--ink)", fontSize: 12, fontFamily: "var(--font-mono)" }}
                     />
                   </Scatter>
                 ))}

@@ -22,7 +22,7 @@ export function Select({
     <SelectPrimitive.Root value={value} onValueChange={onChange}>
       <SelectPrimitive.Trigger
         aria-label={label}
-        className="inline-flex h-8 min-w-[9rem] items-center justify-between gap-2 rounded-[var(--radius-sm)] border border-line bg-card px-3 text-[13px] text-ink hover:bg-sunken"
+        className="inline-flex h-8 min-w-[9rem] items-center justify-between gap-2 rounded-[var(--radius-sm)] border border-line bg-card px-3 text-sm text-ink hover:bg-sunken"
       >
         <span className="text-muted">{label}:</span>
         <SelectPrimitive.Value />
@@ -32,7 +32,7 @@ export function Select({
         <SelectPrimitive.Content
           position="popper"
           sideOffset={4}
-          className="z-50 max-h-72 min-w-[10rem] overflow-hidden rounded-[var(--radius-md)] border border-line bg-card p-1 text-[13px] text-ink shadow-lg"
+          className="z-50 max-h-72 min-w-[10rem] overflow-hidden rounded-[var(--radius-md)] border border-line bg-card p-1 text-sm text-ink shadow-lg"
         >
           <SelectPrimitive.Viewport>
             {options.map((o) => (

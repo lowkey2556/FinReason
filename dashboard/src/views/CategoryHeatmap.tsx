@@ -28,7 +28,7 @@ export function CategoryHeatmap({ data }: { data: DashboardData }) {
           <NotRunYet />
         ) : (
           <div className="overflow-x-auto">
-            <table className="w-full border-separate border-spacing-[2px] text-[12px]">
+            <table className="w-full border-separate border-spacing-[2px] text-xs">
               <caption className="sr-only">Accuracy by category and system</caption>
               <thead>
                 <tr>
@@ -40,7 +40,7 @@ export function CategoryHeatmap({ data }: { data: DashboardData }) {
                   </th>
                   {systems.map((id) => (
                     <th key={id} scope="col" className="px-1 py-1 text-center font-medium whitespace-nowrap">
-                      <span className="font-mono text-[11px] text-ink">{SYSTEM_META[id].label}</span>
+                      <span className="font-mono text-xs text-ink">{SYSTEM_META[id].label}</span>
                       {data.systems[id]?.is_smoke && (
                         <div className="mt-0.5">
                           <SmokeBadge />
@@ -86,7 +86,7 @@ export function CategoryHeatmap({ data }: { data: DashboardData }) {
                 ))}
               </tbody>
             </table>
-            <div className="mt-3 flex items-center gap-2 text-[11px] text-muted" aria-hidden>
+            <div className="mt-3 flex items-center gap-2 text-xs text-muted" aria-hidden>
               <span>0%</span>
               <span
                 className="h-2 w-40 rounded-full"

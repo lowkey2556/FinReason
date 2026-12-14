@@ -33,3 +33,4 @@ Choices made while building FinReason without stopping to ask. Each row says wha
 | Palette | Ad hoc, validated | Validated categorical palette (CVD ΔE ≥ 10 adjacent, both themes) | Checked with a palette validator; colour follows the system, never its rank. |
 | Smoke results | Hide, show labelled | Show labelled and faded; real results replace them per system | The dashboard renders before GPU runs while never passing mock output off as real. |
 | Kaggle username in scripts | Hard-coded, env var | `KAGGLE_USER` env var | No hard-coded accounts or secrets in the repo. |
+| Typography | Inter only, Google Fonts at runtime, self-hosted families | Space Grotesk (display, KPIs, nav), Inter (text), JetBrains Mono (numbers, outputs, ticks) via `@fontsource`; scale 12/14/16/20/24/32/40 | One self-hosted type system across dashboard, Design System, banner SVG (embedded WOFF2) and matplotlib (bundled OFL TTFs in `assets/fonts`). |

@@ -10,10 +10,18 @@ import matplotlib
 
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
+from matplotlib import font_manager  # noqa: E402
 from results_io import COLORS, ROOT, SYSTEMS, load_results  # noqa: E402
 
 INK, MUTED, GRID = "#14171f", "#5b6270", "#eceef2"
 SMOKE = "SMOKE TEST — mock model, not a real result"
+DISPLAY, MONO = "Space Grotesk", "JetBrains Mono"  # titles; numbers and ticks (body text is Inter)
+
+
+def register_fonts() -> None:
+    """Registers the bundled Inter, Space Grotesk and JetBrains Mono TTFs (assets/fonts, OFL)."""
+    for f in sorted((ROOT / "assets" / "fonts").glob("*.ttf")):
+        font_manager.fontManager.addfont(str(f))
 
 
 def style(ax: plt.Axes) -> None:
@@ -21,7 +29,7 @@ def style(ax: plt.Axes) -> None:
         ax.spines[s].set_visible(False)
     for s in ("left", "bottom"):
         ax.spines[s].set_color("#c2c2c2")
-    ax.tick_params(colors=MUTED, labelsize=9)
+    ax.tick_params(colors=MUTED, labelsize=9, labelfontfamily=MONO)
     ax.grid(color=GRID, linewidth=0.8)
     ax.set_axisbelow(True)
 
@@ -30,6 +38,7 @@ def main() -> None:
     real = load_results(include_smoke=False)
     res = real or load_results(include_smoke=True)
     smoke = not real
+    register_fonts()
     plt.rcParams.update({"font.family": ["Inter", "DejaVu Sans"], "text.color": INK})
     out = ROOT / "assets"
     out.mkdir(exist_ok=True)
@@ -39,13 +48,13 @@ def main() -> None:
     accs = [res[s]["metrics"]["accuracy"] for s in systems]
     ax.barh(systems[::-1], accs[::-1], color=[COLORS[SYSTEMS.index(s)] for s in systems][::-1], height=0.6)
     for y, a in enumerate(accs[::-1]):
-        ax.text(a + 0.01, y, f"{a:.1%}", va="center", fontsize=9, color=INK)
+        ax.text(a + 0.01, y, f"{a:.1%}", va="center", fontsize=9, color=INK, fontfamily=MONO)
     ax.set_xlim(0, 1.1)
     ax.set_xlabel("Accuracy on the 140-question eval set", color=MUTED, fontsize=9)
     style(ax)
     ax.grid(axis="y", visible=False)
     if smoke:
-        ax.set_title(SMOKE, color="#6b4700", fontsize=10, fontweight="bold", loc="left")
+        ax.set_title(SMOKE, color="#6b4700", fontsize=10, fontfamily=DISPLAY, fontweight="semibold", loc="left")
     fig.tight_layout()
     fig.savefig(out / "accuracy_by_system.png")
     plt.close(fig)
@@ -67,7 +76,7 @@ def main() -> None:
         ax.set_xticks([])
         ax.set_yticks([])
     style(ax)
-    ax.set_title("Accuracy vs cost (up and left is better)", color=INK, fontsize=11, loc="left")
+    ax.set_title("Accuracy vs cost (up and left is better)", color=INK, fontsize=11, fontfamily=DISPLAY, fontweight="semibold", loc="left")
     fig.tight_layout()
     fig.savefig(out / "efficiency_frontier.png")
     plt.close(fig)

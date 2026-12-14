@@ -87,7 +87,7 @@ export function ExampleBrowser({ data }: { data: DashboardData }) {
                       type="button"
                       onClick={() => setSelected(it.id)}
                       aria-current={active}
-                      className={`flex w-full items-start gap-2 border-b border-line px-3 py-2 text-left text-[12px] last:border-0 ${active ? "bg-brand-tint" : "hover:bg-sunken"}`}
+                      className={`flex w-full items-start gap-2 border-b border-line px-3 py-2 text-left text-xs last:border-0 ${active ? "bg-brand-tint" : "hover:bg-sunken"}`}
                     >
                       {p?.correct ? (
                         <CheckCircle2 aria-label="correct" className="mt-0.5 h-4 w-4 shrink-0 text-good" />
@@ -95,7 +95,7 @@ export function ExampleBrowser({ data }: { data: DashboardData }) {
                         <XCircle aria-label="wrong" className="mt-0.5 h-4 w-4 shrink-0 text-critical" />
                       )}
                       <span className="min-w-0">
-                        <span className="block font-mono text-[11px] text-muted">{it.id}</span>
+                        <span className="block font-mono text-xs text-muted">{it.id}</span>
                         <span className="line-clamp-2 text-ink">{it.question}</span>
                       </span>
                     </button>
@@ -103,12 +103,12 @@ export function ExampleBrowser({ data }: { data: DashboardData }) {
                 );
               })}
               {filtered.length > PAGE && (
-                <li className="px-3 py-2 text-[12px] text-muted">
+                <li className="px-3 py-2 text-xs text-muted">
                   Showing {PAGE} of {filtered.length}; narrow the filters to see more.
                 </li>
               )}
               {filtered.length === 0 && (
-                <li className="px-3 py-6 text-center text-[12px] text-muted">No matches.</li>
+                <li className="px-3 py-6 text-center text-xs text-muted">No matches.</li>
               )}
             </ul>
             {current && <ItemDetail item={current} systems={systems} preds={preds} data={data} />}
@@ -135,15 +135,15 @@ function ItemDetail({
       <div className="flex flex-wrap items-center gap-2">
         <Badge tone="brand">{CATEGORY_LABELS[item.category] ?? item.category}</Badge>
         <Badge>{item.difficulty}</Badge>
-        <span className="font-mono text-[11px] text-muted">{item.id}</span>
+        <span className="font-mono text-xs text-muted">{item.id}</span>
       </div>
-      <p className="text-[15px] font-medium text-ink">{item.question}</p>
-      <pre className="max-h-56 overflow-auto rounded-[var(--radius-md)] bg-sunken p-3 text-[12px] leading-5 whitespace-pre-wrap text-ink">
+      <p className="text-base font-medium text-ink">{item.question}</p>
+      <pre className="max-h-56 overflow-auto rounded-[var(--radius-md)] bg-sunken p-3 text-xs leading-5 whitespace-pre-wrap text-ink">
         {item.context}
       </pre>
-      <div className="text-[13px] text-ink">
+      <div className="text-sm text-ink">
         Gold answer:{" "}
-        <span className="font-mono font-semibold">{formatAnswer(item.gold_answer, item.unit)}</span>
+        <span className="font-mono font-medium">{formatAnswer(item.gold_answer, item.unit)}</span>
         <span className="text-muted"> (tolerance ±{(item.tolerance * 100).toFixed(1)}%)</span>
       </div>
       <div className="space-y-2">
@@ -155,7 +155,7 @@ function ItemDetail({
               className="rounded-[var(--radius-md)] border border-line"
               open={systems.length <= 3}
             >
-              <summary className="flex cursor-pointer flex-wrap items-center gap-3 px-3 py-2 text-[12px]">
+              <summary className="flex cursor-pointer flex-wrap items-center gap-3 px-3 py-2 text-xs">
                 <SystemName id={id} smoke={data.systems[id]?.is_smoke} />
                 {p ? (
                   <>
@@ -178,11 +178,11 @@ function ItemDetail({
               {p && (
                 <div className="border-t border-line px-3 py-2">
                   {p.tool_calls?.map((t, i) => (
-                    <div key={i} className="mb-1 font-mono text-[11px] text-muted">
+                    <div key={i} className="mb-1 font-mono text-xs text-muted">
                       {t.name}({JSON.stringify(t.arguments)}) → {t.result}
                     </div>
                   ))}
-                  <pre className="max-h-64 overflow-auto text-[12px] leading-5 whitespace-pre-wrap text-ink">
+                  <pre className="max-h-64 overflow-auto text-xs leading-5 whitespace-pre-wrap text-ink">
                     {p.output}
                   </pre>
                 </div>

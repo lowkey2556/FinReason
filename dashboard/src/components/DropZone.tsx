@@ -31,7 +31,7 @@ export function DropZone({ onFiles }: { onFiles: (files: File[]) => void }) {
         <Upload aria-hidden className="h-5 w-5 text-muted" />
         <div>
           <p className="text-sm font-medium text-ink">Drop results JSON files here</p>
-          <p className="text-[12px] text-muted">
+          <p className="text-xs text-muted">
             Any file matching results/schema.json, or grpo_curves.json. Real runs replace smoke runs for the
             same system.
           </p>
@@ -40,7 +40,7 @@ export function DropZone({ onFiles }: { onFiles: (files: File[]) => void }) {
       <button
         type="button"
         onClick={() => input.current?.click()}
-        className="h-8 rounded-[var(--radius-sm)] border border-line px-3 text-[13px] text-ink hover:bg-sunken"
+        className="h-8 rounded-[var(--radius-sm)] border border-line px-3 text-sm text-ink hover:bg-sunken"
       >
         Choose files
       </button>

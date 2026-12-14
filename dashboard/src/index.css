@@ -87,8 +87,23 @@
   --color-warning: var(--warning);
   --color-smoke-bg: var(--smoke-bg);
   --color-smoke-ink: var(--smoke-ink);
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
   --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 20px;
+  --text-lg--line-height: 28px;
+  --text-xl: 24px;
+  --text-xl--line-height: 32px;
+  --text-2xl: 32px;
+  --text-2xl--line-height: 38px;
+  --text-3xl: 40px;
+  --text-3xl--line-height: 44px;
   --radius-sm: 6px;
   --radius-md: 10px;
   --radius-lg: 16px;
@@ -101,7 +116,9 @@ html {
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
 }
-.tabular {
+.tabular,
+table,
+.recharts-cartesian-axis-tick text {
   font-variant-numeric: tabular-nums;
 }
 :focus-visible {

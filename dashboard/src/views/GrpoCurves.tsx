@@ -31,7 +31,7 @@ function MiniLines({
   const fmt = (v: number) => (percent ? pct(v, 0) : v.toFixed(2));
   return (
     <div>
-      <h3 className="mb-2 text-[13px] font-medium text-ink">{title}</h3>
+      <h3 className="mb-2 font-display text-sm font-medium text-ink">{title}</h3>
       <div className="h-60">
         <ResponsiveContainer>
           <LineChart data={rows} margin={{ left: 0, right: 16, top: 8, bottom: 0 }}>
@@ -98,12 +98,12 @@ export function GrpoCurves({ curves }: { curves: CurvesDoc | null }) {
             </div>
             {last && (
               <details className="mt-5 rounded-[var(--radius-md)] border border-line">
-                <summary className="cursor-pointer px-4 py-2 text-[13px] font-medium text-ink">
+                <summary className="cursor-pointer px-4 py-2 text-sm font-medium text-ink">
                   Sampled completions at step {last.step} ({last.samples.length})
                 </summary>
                 <div className="divide-y divide-[var(--border)]">
                   {last.samples.map((s) => (
-                    <div key={s.id} className="px-4 py-3 text-[12px]">
+                    <div key={s.id} className="px-4 py-3 text-xs">
                       <div className="mb-1 flex gap-3 font-mono text-muted">
                         <span>{s.id}</span>
                         <span>pred {s.pred ?? "none"}</span>

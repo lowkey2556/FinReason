@@ -44,7 +44,7 @@ export function DatasetExplorer({ data }: { data: DashboardData }) {
       />
       <CardBody className="space-y-5">
         <div className="overflow-x-auto">
-          <table className="w-full text-[12px]">
+          <table className="w-full text-xs">
             <caption className="sr-only">Items per category and split</caption>
             <thead>
               <tr className="border-b border-line text-left text-muted">
@@ -83,7 +83,7 @@ export function DatasetExplorer({ data }: { data: DashboardData }) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search"
-              className="h-8 w-48 rounded-[var(--radius-sm)] border border-line bg-card pr-3 pl-8 text-[13px] text-ink placeholder:text-muted"
+              className="h-8 w-48 rounded-[var(--radius-sm)] border border-line bg-card pr-3 pl-8 text-sm text-ink placeholder:text-muted"
             />
           </label>
           <Select
@@ -110,7 +110,7 @@ export function DatasetExplorer({ data }: { data: DashboardData }) {
               label: d === "all" ? "All" : d,
             }))}
           />
-          <span className="text-[12px] text-muted">{filtered.length} items</span>
+          <span className="text-xs text-muted">{filtered.length} items</span>
         </div>
 
         <div className="grid gap-4 lg:grid-cols-[minmax(0,320px)_minmax(0,1fr)]">
@@ -121,9 +121,9 @@ export function DatasetExplorer({ data }: { data: DashboardData }) {
                   type="button"
                   onClick={() => setSelected(it.id)}
                   aria-current={current?.id === it.id}
-                  className={`block w-full border-b border-line px-3 py-2 text-left text-[12px] last:border-0 ${current?.id === it.id ? "bg-brand-tint" : "hover:bg-sunken"}`}
+                  className={`block w-full border-b border-line px-3 py-2 text-left text-xs last:border-0 ${current?.id === it.id ? "bg-brand-tint" : "hover:bg-sunken"}`}
                 >
-                  <span className="block font-mono text-[11px] text-muted">
+                  <span className="block font-mono text-xs text-muted">
                     {it.id} · {it.split}
                   </span>
                   <span className="line-clamp-2 text-ink">{it.question}</span>
@@ -139,13 +139,13 @@ export function DatasetExplorer({ data }: { data: DashboardData }) {
                 <Badge>{current.split}</Badge>
                 <Badge>{current.template}</Badge>
               </div>
-              <p className="text-[15px] font-medium text-ink">{current.question}</p>
-              <pre className="max-h-64 overflow-auto rounded-[var(--radius-md)] bg-sunken p-3 text-[12px] leading-5 whitespace-pre-wrap text-ink">
+              <p className="text-base font-medium text-ink">{current.question}</p>
+              <pre className="max-h-64 overflow-auto rounded-[var(--radius-md)] bg-sunken p-3 text-xs leading-5 whitespace-pre-wrap text-ink">
                 {current.context}
               </pre>
-              <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-[12px]">
+              <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-xs">
                 <dt className="text-muted">Gold answer</dt>
-                <dd className="font-mono font-semibold text-ink">
+                <dd className="font-mono font-medium text-ink">
                   {formatAnswer(current.gold_answer, current.unit)}
                 </dd>
                 <dt className="text-muted">Tolerance</dt>
@@ -171,8 +171,8 @@ export function DatasetExplorer({ data }: { data: DashboardData }) {
               </dl>
               {current.solution && (
                 <div>
-                  <h3 className="mb-1 text-[13px] font-medium text-ink">Worked solution</h3>
-                  <ol className="list-decimal space-y-1 pl-5 text-[13px] text-ink">
+                  <h3 className="mb-1 font-display text-sm font-medium text-ink">Worked solution</h3>
+                  <ol className="list-decimal space-y-1 pl-5 text-sm text-ink">
                     {current.solution.map((s, i) => (
                       <li key={i}>{s}</li>
                     ))}
