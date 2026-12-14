@@ -11,8 +11,8 @@
   <rect x="904" y="72" width="88" height="244" rx="6" fill="#f0cd6e"/>
   <rect x="1008" y="160" width="88" height="156" rx="6" fill="#89c07e"/>
   <rect x="1112" y="200" width="88" height="116" rx="6" fill="#e0e8e2"/>
-  <rect x="64" y="84" width="28" height="28" rx="6" fill="#89c07e"/>
-  <text x="108" y="110" font-family="'Space Grotesk', Inter, sans-serif" font-size="32" font-weight="600" fill="#e0e8e2">FinReason</text>
+  <svg x="62" y="78" width="40" height="40" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#2a3f3f" stroke="#3a5050"/><g transform="translate(2.5 0)"><path d="M19 50 V22 a6 6 0 0 1 6-6 h3" fill="none" stroke="#467750" stroke-width="6" stroke-linecap="round"/><path d="M13 29 H26" stroke="#467750" stroke-width="5" stroke-linecap="round"/><path d="M32 50 V34 a6 6 0 0 1 6-6 h1" fill="none" stroke="#89c07e" stroke-width="6" stroke-linecap="round"/><circle cx="42.5" cy="47.5" r="5.5" fill="#f0cd6e"/></g></svg>
+  <text x="114" y="109" font-family="'Space Grotesk', Inter, sans-serif" font-size="32" font-weight="600" fill="#e0e8e2">FinReason</text>
   <text x="64" y="176" font-family="'Space Grotesk', Inter, sans-serif" font-size="40" font-weight="600" fill="#e0e8e2">Small models, exact rupees.</text>
   <text x="64" y="220" font-family="Inter, 'Segoe UI', sans-serif" font-size="16" font-weight="400" fill="#a9bab3">LoRA SFT + GRPO on IndiaFinBench, vs a 7B model and an MCP calculator agent.</text>
 </svg>
