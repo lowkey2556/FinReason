@@ -178,7 +178,7 @@ FinReason/
 
 ```bibtex
 @software{finreason2026,
-  author  = {Raghu},
+  author  = {R Lok Pradeep},
   title   = {FinReason and IndiaFinBench: post-training small models for Indian financial reasoning},
   year    = {2026},
   version = {0.1.0},

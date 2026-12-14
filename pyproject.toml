@@ -9,7 +9,7 @@ description = "FinReason + IndiaFinBench: post-training a 1.5B model for Indian 
 readme = "README.md"
 license = "MIT"
 requires-python = ">=3.10"
-authors = [{ name = "Raghu" }]
+authors = [{ name = "R Lok Pradeep" }]
 dependencies = ["jsonschema>=4.20", "mcp>=2.3"]
 
 [project.optional-dependencies]
