@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+/* Design tokens from the FinReason Design System (light first, dark as its own validated steps). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+:root {
+  color-scheme: light;
+  --surface-page: #f7f8fa;
+  --surface-card: #ffffff;
+  --surface-sunken: #f0f2f5;
+  --ink: #14171f;
+  --ink-muted: #5b6270;
+  --border: #e3e6eb;
+  --gridline: #eceef2;
+  --brand: #1b64be;
+  --brand-tint: #e6f0fc;
+  --accent: #c2410c;
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --good: #0a7d1c;
+  --warning: #fbb315;
+  --critical: #c62828;
+  --smoke-bg: #fff4d6;
+  --smoke-ink: #6b4700;
+  --seq-100: #cce3fd;
+  --seq-400: #338ced;
+  --seq-700: #0e3d7e;
+  --err-1: #257de0;
+  --err-2: #f2a600;
+  --err-3: #6a4ce2;
+  --err-4: #ec4647;
+  --err-5: #00b894;
+  --shadow-card: 0 1px 2px rgba(16, 24, 40, 0.06), 0 1px 3px rgba(16, 24, 40, 0.08);
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --surface-page: #0e1014;
+  --surface-card: #15171c;
+  --surface-sunken: #1c1f26;
+  --ink: #eceef3;
+  --ink-muted: #9aa1ae;
+  --border: #2a2e37;
+  --gridline: #23262e;
+  --brand: #519ced;
+  --brand-tint: #16263b;
+  --accent: #f08a4b;
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --good: #53c556;
+  --critical: #eb6263;
+  --smoke-bg: #3a2f12;
+  --smoke-ink: #f6d58a;
+  --seq-100: #1c2a3d;
+  --seq-400: #2f7fd6;
+  --seq-700: #b6d5f8;
+  --err-1: #338ced;
+  --err-2: #d28e05;
+  --err-3: #9887ef;
+  --err-4: #eb6263;
+  --err-5: #00a888;
+  --shadow-card: none;
+}
+
+@theme inline {
+  --color-page: var(--surface-page);
+  --color-card: var(--surface-card);
+  --color-sunken: var(--surface-sunken);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-line: var(--border);
+  --color-brand: var(--brand);
+  --color-brand-tint: var(--brand-tint);
+  --color-accent: var(--accent);
+  --color-good: var(--good);
+  --color-critical: var(--critical);
+  --color-warning: var(--warning);
+  --color-smoke-bg: var(--smoke-bg);
+  --color-smoke-ink: var(--smoke-ink);
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --shadow-card: var(--shadow-card);
+}
+
+html {
+  background: var(--surface-page);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
