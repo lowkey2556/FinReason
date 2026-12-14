@@ -1,0 +1,2756 @@
+{
+ "schema_version": "1.0",
+ "system": "agent_small_mcp",
+ "is_smoke": true,
+ "label": "SMOKE TEST — mock model, not a real result",
+ "model": "mock",
+ "adapter": null,
+ "backend": "mock+mcp",
+ "created_at": "2026-12-14T05:31:32+00:00",
+ "hardware": "CPU (smoke)",
+ "split": "eval",
+ "config": {
+  "backend": "mock",
+  "model": "mock",
+  "data": "data",
+  "split": "eval",
+  "limit": "None",
+  "batch_size": "16",
+  "max_new_tokens": "512",
+  "max_tool_calls": "5",
+  "hardware": "CPU (smoke)",
+  "gpu_hourly_usd": "0.35",
+  "out": "results/smoke/agent_small_mcp.json",
+  "no_wandb": "True"
+ },
+ "pricing_assumption": "Cost = assumed accelerator price x measured wall time. The price is an assumption passed with --gpu-hourly-usd (default USD 0.35 per T4 GPU-hour; check current rates at https://cloud.google.com/products/compute/gpus-pricing). GPU time only, excludes CPU/RAM/storage.",
+ "metrics": {
+  "n": 140,
+  "accuracy": 1.0,
+  "format_valid_rate": 1.0,
+  "by_category": {
+   "depreciation": {
+    "n": 17,
+    "accuracy": 1.0
+   },
+   "gst_computation": {
+    "n": 17,
+    "accuracy": 1.0
+   },
+   "gstr_reconciliation": {
+    "n": 17,
+    "accuracy": 1.0
+   },
+   "income_tax": {
+    "n": 17,
+    "accuracy": 1.0
+   },
+   "ind_as": {
+    "n": 18,
+    "accuracy": 1.0
+   },
+   "interest_emi": {
+    "n": 18,
+    "accuracy": 1.0
+   },
+   "ratio_analysis": {
+    "n": 18,
+    "accuracy": 1.0
+   },
+   "tds": {
+    "n": 18,
+    "accuracy": 1.0
+   }
+  },
+  "by_difficulty": {
+   "easy": {
+    "n": 25,
+    "accuracy": 1.0
+   },
+   "hard": {
+    "n": 66,
+    "accuracy": 1.0
+   },
+   "med": {
+    "n": 49,
+    "accuracy": 1.0
+   }
+  },
+  "avg_output_tokens": 22.0,
+  "latency_p50_s": 0.0,
+  "latency_p95_s": 0.0,
+  "wall_time_s": 0.15324121000003288,
+  "throughput_qps": 913.5923685278259,
+  "cost_per_1k_usd": 0.00010641750694446727,
+  "error_taxonomy": {
+   "wrong_extraction": 0,
+   "wrong_formula_or_rule": 0,
+   "arithmetic_slip": 0,
+   "format_failure": 0,
+   "refused_or_no_answer": 0
+  },
+  "avg_tool_calls": 1.0
+ },
+ "predictions": [
+  {
+   "id": "ifb-depreciation-031",
+   "output": "The calculator returned 201960.\nANSWER: 201960",
+   "pred": 201960.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "201960.0 * 1"
+     },
+     "result": "201960"
+    }
+   ]
+  },
+  {
+   "id": "ifb-depreciation-033",
+   "output": "The calculator returned 1689200.\nANSWER: 1689200",
+   "pred": 1689200.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "1689200.0 * 1"
+     },
+     "result": "1689200"
+    }
+   ]
+  },
+  {
+   "id": "ifb-depreciation-041",
+   "output": "The calculator returned 1103052.8.\nANSWER: 1103052.8",
+   "pred": 1103052.8,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "1103052.8 * 1"
+     },
+     "result": "1103052.8"
+    }
+   ]
+  },
+  {
+   "id": "ifb-depreciation-038",
+   "output": "The calculator returned 158557.5.\nANSWER: 158557.5",
+   "pred": 158557.5,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "158557.5 * 1"
+     },
+     "result": "158557.5"
+    }
+   ]
+  },
+  {
+   "id": "ifb-depreciation-010",
+   "output": "The calculator returned 491100.\nANSWER: 491100",
+   "pred": 491100.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "491100.0 * 1"
+     },
+     "result": "491100"
+    }
+   ]
+  },
+  {
+   "id": "ifb-depreciation-003",
+   "output": "The calculator returned 361800.\nANSWER: 361800",
+   "pred": 361800.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "361800.0 * 1"
+     },
+     "result": "361800"
+    }
+   ]
+  },
+  {
+   "id": "ifb-depreciation-030",
+   "output": "The calculator returned 755400.\nANSWER: 755400",
+   "pred": 755400.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "755400.0 * 1"
+     },
+     "result": "755400"
+    }
+   ]
+  },
+  {
+   "id": "ifb-depreciation-013",
+   "output": "The calculator returned 212220.\nANSWER: 212220",
+   "pred": 212220.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "212220.0 * 1"
+     },
+     "result": "212220"
+    }
+   ]
+  },
+  {
+   "id": "ifb-depreciation-044",
+   "output": "The calculator returned 1844831.5.\nANSWER: 1844831.5",
+   "pred": 1844831.5,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "1844831.5 * 1"
+     },
+     "result": "1844831.5"
+    }
+   ]
+  },
+  {
+   "id": "ifb-depreciation-046",
+   "output": "The calculator returned 367200.\nANSWER: 367200",
+   "pred": 367200.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "367200.0 * 1"
+     },
+     "result": "367200"
+    }
+   ]
+  },
+  {
+   "id": "ifb-depreciation-018",
+   "output": "The calculator returned 594975.\nANSWER: 594975",
+   "pred": 594975.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "594975.0 * 1"
+     },
+     "result": "594975"
+    }
+   ]
+  },
+  {
+   "id": "ifb-depreciation-002",
+   "output": "The calculator returned 729000.\nANSWER: 729000",
+   "pred": 729000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "729000.0 * 1"
+     },
+     "result": "729000"
+    }
+   ]
+  },
+  {
+   "id": "ifb-gst_computation-023",
+   "output": "The calculator returned 96040.\nANSWER: 96040",
+   "pred": 96040.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "96040.0 * 1"
+     },
+     "result": "96040"
+    }
+   ]
+  },
+  {
+   "id": "ifb-gst_computation-035",
+   "output": "The calculator returned 580440.\nANSWER: 580440",
+   "pred": 580440.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "580440.0 * 1"
+     },
+     "result": "580440"
+    }
+   ]
+  },
+  {
+   "id": "ifb-gst_computation-009",
+   "output": "The calculator returned 581337.\nANSWER: 581337",
+   "pred": 581337.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "581337.0 * 1"
+     },
+     "result": "581337"
+    }
+   ]
+  },
+  {
+   "id": "ifb-gst_computation-017",
+   "output": "The calculator returned 944236.\nANSWER: 944236",
+   "pred": 944236.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "944236.0 * 1"
+     },
+     "result": "944236"
+    }
+   ]
+  },
+  {
+   "id": "ifb-gst_computation-003",
+   "output": "The calculator returned 86079.\nANSWER: 86079",
+   "pred": 86079.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "86079.0 * 1"
+     },
+     "result": "86079"
+    }
+   ]
+  },
+  {
+   "id": "ifb-gst_computation-011",
+   "output": "The calculator returned 169094.\nANSWER: 169094",
+   "pred": 169094.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "169094.0 * 1"
+     },
+     "result": "169094"
+    }
+   ]
+  },
+  {
+   "id": "ifb-gst_computation-020",
+   "output": "The calculator returned 1254458.\nANSWER: 1254458",
+   "pred": 1254458.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "1254458.0 * 1"
+     },
+     "result": "1254458"
+    }
+   ]
+  },
+  {
+   "id": "ifb-gst_computation-047",
+   "output": "The calculator returned 0.\nANSWER: 0",
+   "pred": 0.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "0.0 * 1"
+     },
+     "result": "0"
+    }
+   ]
+  },
+  {
+   "id": "ifb-gst_computation-001",
+   "output": "The calculator returned 21100.5.\nANSWER: 21100.5",
+   "pred": 21100.5,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "21100.5 * 1"
+     },
+     "result": "21100.5"
+    }
+   ]
+  },
+  {
+   "id": "ifb-gst_computation-048",
+   "output": "The calculator returned 168588.\nANSWER: 168588",
+   "pred": 168588.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "168588.0 * 1"
+     },
+     "result": "168588"
+    }
+   ]
+  },
+  {
+   "id": "ifb-gst_computation-004",
+   "output": "The calculator returned 23733.\nANSWER: 23733",
+   "pred": 23733.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "23733.0 * 1"
+     },
+     "result": "23733"
+    }
+   ]
+  },
+  {
+   "id": "ifb-gst_computation-024",
+   "output": "The calculator returned 327089.\nANSWER: 327089",
+   "pred": 327089.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "327089.0 * 1"
+     },
+     "result": "327089"
+    }
+   ]
+  },
+  {
+   "id": "ifb-gstr_reconciliation-036",
+   "output": "The calculator returned 0.\nANSWER: 0",
+   "pred": 0.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "0 * 1"
+     },
+     "result": "0"
+    }
+   ]
+  },
+  {
+   "id": "ifb-gstr_reconciliation-001",
+   "output": "The calculator returned 317470.\nANSWER: 317470",
+   "pred": 317470.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "317470.0 * 1"
+     },
+     "result": "317470"
+    }
+   ]
+  },
+  {
+   "id": "ifb-gstr_reconciliation-020",
+   "output": "The calculator returned 7541.4921.\nANSWER: 7541.4921",
+   "pred": 7541.4921,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "7541.4921 * 1"
+     },
+     "result": "7541.4921"
+    }
+   ]
+  },
+  {
+   "id": "ifb-gstr_reconciliation-022",
+   "output": "The calculator returned 296600.\nANSWER: 296600",
+   "pred": 296600.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "296600.0 * 1"
+     },
+     "result": "296600"
+    }
+   ]
+  },
+  {
+   "id": "ifb-gstr_reconciliation-043",
+   "output": "The calculator returned 138930.\nANSWER: 138930",
+   "pred": 138930.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "138930.0 * 1"
+     },
+     "result": "138930"
+    }
+   ]
+  },
+  {
+   "id": "ifb-gstr_reconciliation-013",
+   "output": "The calculator returned 250210.\nANSWER: 250210",
+   "pred": 250210.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "250210.0 * 1"
+     },
+     "result": "250210"
+    }
+   ]
+  },
+  {
+   "id": "ifb-gstr_reconciliation-038",
+   "output": "The calculator returned 11387.9786.\nANSWER: 11387.9786",
+   "pred": 11387.9786,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "11387.9786 * 1"
+     },
+     "result": "11387.9786"
+    }
+   ]
+  },
+  {
+   "id": "ifb-gstr_reconciliation-017",
+   "output": "The calculator returned 24039.1085.\nANSWER: 24039.1085",
+   "pred": 24039.1085,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "24039.1085 * 1"
+     },
+     "result": "24039.1085"
+    }
+   ]
+  },
+  {
+   "id": "ifb-gstr_reconciliation-035",
+   "output": "The calculator returned 5199.9781.\nANSWER: 5199.9781",
+   "pred": 5199.9781,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "5199.9781 * 1"
+     },
+     "result": "5199.9781"
+    }
+   ]
+  },
+  {
+   "id": "ifb-gstr_reconciliation-032",
+   "output": "The calculator returned 42491.7123.\nANSWER: 42491.7123",
+   "pred": 42491.7123,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "42491.7123 * 1"
+     },
+     "result": "42491.7123"
+    }
+   ]
+  },
+  {
+   "id": "ifb-gstr_reconciliation-029",
+   "output": "The calculator returned 3156.48.\nANSWER: 3156.48",
+   "pred": 3156.48,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "3156.48 * 1"
+     },
+     "result": "3156.48"
+    }
+   ]
+  },
+  {
+   "id": "ifb-gstr_reconciliation-046",
+   "output": "The calculator returned 787540.\nANSWER: 787540",
+   "pred": 787540.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "787540.0 * 1"
+     },
+     "result": "787540"
+    }
+   ]
+  },
+  {
+   "id": "ifb-income_tax-009",
+   "output": "The calculator returned 0.\nANSWER: 0",
+   "pred": 0.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "0.0 * 1"
+     },
+     "result": "0"
+    }
+   ]
+  },
+  {
+   "id": "ifb-income_tax-040",
+   "output": "The calculator returned 171912.\nANSWER: 171912",
+   "pred": 171912.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "171912.0 * 1"
+     },
+     "result": "171912"
+    }
+   ]
+  },
+  {
+   "id": "ifb-income_tax-028",
+   "output": "The calculator returned 485316.\nANSWER: 485316",
+   "pred": 485316.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "485316.0 * 1"
+     },
+     "result": "485316"
+    }
+   ]
+  },
+  {
+   "id": "ifb-income_tax-033",
+   "output": "The calculator returned 775320.\nANSWER: 775320",
+   "pred": 775320.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "775320.0 * 1"
+     },
+     "result": "775320"
+    }
+   ]
+  },
+  {
+   "id": "ifb-income_tax-023",
+   "output": "The calculator returned 213876.\nANSWER: 213876",
+   "pred": 213876.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "213876.0 * 1"
+     },
+     "result": "213876"
+    }
+   ]
+  },
+  {
+   "id": "ifb-income_tax-043",
+   "output": "The calculator returned 759876.\nANSWER: 759876",
+   "pred": 759876.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "759876.0 * 1"
+     },
+     "result": "759876"
+    }
+   ]
+  },
+  {
+   "id": "ifb-income_tax-037",
+   "output": "The calculator returned 39624.\nANSWER: 39624",
+   "pred": 39624.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "39624.0 * 1"
+     },
+     "result": "39624"
+    }
+   ]
+  },
+  {
+   "id": "ifb-income_tax-019",
+   "output": "The calculator returned 938652.\nANSWER: 938652",
+   "pred": 938652.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "938652.0 * 1"
+     },
+     "result": "938652"
+    }
+   ]
+  },
+  {
+   "id": "ifb-income_tax-048",
+   "output": "The calculator returned 107640.\nANSWER: 107640",
+   "pred": 107640.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "107640.0 * 1"
+     },
+     "result": "107640"
+    }
+   ]
+  },
+  {
+   "id": "ifb-income_tax-025",
+   "output": "The calculator returned 937560.\nANSWER: 937560",
+   "pred": 937560.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "937560.0 * 1"
+     },
+     "result": "937560"
+    }
+   ]
+  },
+  {
+   "id": "ifb-income_tax-004",
+   "output": "The calculator returned 258336.\nANSWER: 258336",
+   "pred": 258336.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "258336.0 * 1"
+     },
+     "result": "258336"
+    }
+   ]
+  },
+  {
+   "id": "ifb-income_tax-035",
+   "output": "The calculator returned 209040.\nANSWER: 209040",
+   "pred": 209040.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "209040.0 * 1"
+     },
+     "result": "209040"
+    }
+   ]
+  },
+  {
+   "id": "ifb-ind_as-049",
+   "output": "The calculator returned 875300.\nANSWER: 875300",
+   "pred": 875300.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "875300.0 * 1"
+     },
+     "result": "875300"
+    }
+   ]
+  },
+  {
+   "id": "ifb-ind_as-037",
+   "output": "The calculator returned 272393.9615.\nANSWER: 272393.9615",
+   "pred": 272393.9615,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "272393.9615 * 1"
+     },
+     "result": "272393.9615"
+    }
+   ]
+  },
+  {
+   "id": "ifb-ind_as-031",
+   "output": "The calculator returned 168587.013.\nANSWER: 168587.013",
+   "pred": 168587.013,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "168587.013 * 1"
+     },
+     "result": "168587.013"
+    }
+   ]
+  },
+  {
+   "id": "ifb-ind_as-015",
+   "output": "The calculator returned 6605100.\nANSWER: 6605100",
+   "pred": 6605100.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "6605100.0 * 1"
+     },
+     "result": "6605100"
+    }
+   ]
+  },
+  {
+   "id": "ifb-ind_as-023",
+   "output": "The calculator returned 9297163.2301.\nANSWER: 9297163.2301",
+   "pred": 9297163.2301,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "9297163.2301 * 1"
+     },
+     "result": "9297163.2301"
+    }
+   ]
+  },
+  {
+   "id": "ifb-ind_as-008",
+   "output": "The calculator returned 1673185.7742.\nANSWER: 1673185.7742",
+   "pred": 1673185.7742,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "1673185.7742 * 1"
+     },
+     "result": "1673185.7742"
+    }
+   ]
+  },
+  {
+   "id": "ifb-ind_as-044",
+   "output": "The calculator returned 704600.\nANSWER: 704600",
+   "pred": 704600.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "704600.0 * 1"
+     },
+     "result": "704600"
+    }
+   ]
+  },
+  {
+   "id": "ifb-ind_as-014",
+   "output": "The calculator returned 1335600.\nANSWER: 1335600",
+   "pred": 1335600.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "1335600.0 * 1"
+     },
+     "result": "1335600"
+    }
+   ]
+  },
+  {
+   "id": "ifb-ind_as-033",
+   "output": "The calculator returned 4523315.9383.\nANSWER: 4523315.9383",
+   "pred": 4523315.9383,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "4523315.9383 * 1"
+     },
+     "result": "4523315.9383"
+    }
+   ]
+  },
+  {
+   "id": "ifb-ind_as-039",
+   "output": "The calculator returned 337700.\nANSWER: 337700",
+   "pred": 337700.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "337700.0 * 1"
+     },
+     "result": "337700"
+    }
+   ]
+  },
+  {
+   "id": "ifb-ind_as-047",
+   "output": "The calculator returned 779854.7174.\nANSWER: 779854.7174",
+   "pred": 779854.7174,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "779854.7174 * 1"
+     },
+     "result": "779854.7174"
+    }
+   ]
+  },
+  {
+   "id": "ifb-ind_as-007",
+   "output": "The calculator returned 195143.3625.\nANSWER: 195143.3625",
+   "pred": 195143.3625,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "195143.3625 * 1"
+     },
+     "result": "195143.3625"
+    }
+   ]
+  },
+  {
+   "id": "ifb-ind_as-030",
+   "output": "The calculator returned 2963700.\nANSWER: 2963700",
+   "pred": 2963700.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "2963700.0 * 1"
+     },
+     "result": "2963700"
+    }
+   ]
+  },
+  {
+   "id": "ifb-interest_emi-012",
+   "output": "The calculator returned 861951.251.\nANSWER: 861951.251",
+   "pred": 861951.251,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "861951.251 * 1"
+     },
+     "result": "861951.251"
+    }
+   ]
+  },
+  {
+   "id": "ifb-interest_emi-025",
+   "output": "The calculator returned 7737170.1188.\nANSWER: 7737170.1188",
+   "pred": 7737170.1188,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "7737170.1188 * 1"
+     },
+     "result": "7737170.1188"
+    }
+   ]
+  },
+  {
+   "id": "ifb-interest_emi-039",
+   "output": "The calculator returned 7398299.5641.\nANSWER: 7398299.5641",
+   "pred": 7398299.5641,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "7398299.5641 * 1"
+     },
+     "result": "7398299.5641"
+    }
+   ]
+  },
+  {
+   "id": "ifb-interest_emi-006",
+   "output": "The calculator returned 83188.1157.\nANSWER: 83188.1157",
+   "pred": 83188.1157,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "83188.1157 * 1"
+     },
+     "result": "83188.1157"
+    }
+   ]
+  },
+  {
+   "id": "ifb-interest_emi-026",
+   "output": "The calculator returned 26836.5743.\nANSWER: 26836.5743",
+   "pred": 26836.5743,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "26836.5743 * 1"
+     },
+     "result": "26836.5743"
+    }
+   ]
+  },
+  {
+   "id": "ifb-interest_emi-030",
+   "output": "The calculator returned 58002.7099.\nANSWER: 58002.7099",
+   "pred": 58002.7099,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "58002.7099 * 1"
+     },
+     "result": "58002.7099"
+    }
+   ]
+  },
+  {
+   "id": "ifb-interest_emi-029",
+   "output": "The calculator returned 1885356.\nANSWER: 1885356",
+   "pred": 1885356.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "1885356.0 * 1"
+     },
+     "result": "1885356"
+    }
+   ]
+  },
+  {
+   "id": "ifb-interest_emi-014",
+   "output": "The calculator returned 65634.1203.\nANSWER: 65634.1203",
+   "pred": 65634.1203,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "65634.1203 * 1"
+     },
+     "result": "65634.1203"
+    }
+   ]
+  },
+  {
+   "id": "ifb-interest_emi-031",
+   "output": "The calculator returned 885972.8909.\nANSWER: 885972.8909",
+   "pred": 885972.8909,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "885972.8909 * 1"
+     },
+     "result": "885972.8909"
+    }
+   ]
+  },
+  {
+   "id": "ifb-interest_emi-043",
+   "output": "The calculator returned 3230133.6442.\nANSWER: 3230133.6442",
+   "pred": 3230133.6442,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "3230133.6442 * 1"
+     },
+     "result": "3230133.6442"
+    }
+   ]
+  },
+  {
+   "id": "ifb-interest_emi-023",
+   "output": "The calculator returned 11350412.4391.\nANSWER: 11350412.4391",
+   "pred": 11350412.4391,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "11350412.4391 * 1"
+     },
+     "result": "11350412.4391"
+    }
+   ]
+  },
+  {
+   "id": "ifb-interest_emi-015",
+   "output": "The calculator returned 4716316.7103.\nANSWER: 4716316.7103",
+   "pred": 4716316.7103,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "4716316.7103 * 1"
+     },
+     "result": "4716316.7103"
+    }
+   ]
+  },
+  {
+   "id": "ifb-interest_emi-022",
+   "output": "The calculator returned 45542.4357.\nANSWER: 45542.4357",
+   "pred": 45542.4357,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "45542.4357 * 1"
+     },
+     "result": "45542.4357"
+    }
+   ]
+  },
+  {
+   "id": "ifb-ratio_analysis-003",
+   "output": "The calculator returned 16.7712.\nANSWER: 16.7712",
+   "pred": 16.7712,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "16.7712 * 1"
+     },
+     "result": "16.7712"
+    }
+   ]
+  },
+  {
+   "id": "ifb-ratio_analysis-011",
+   "output": "The calculator returned -1.8605.\nANSWER: -1.8605",
+   "pred": -1.8605,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "-1.8605 * 1"
+     },
+     "result": "-1.8605"
+    }
+   ]
+  },
+  {
+   "id": "ifb-ratio_analysis-006",
+   "output": "The calculator returned 2.5449.\nANSWER: 2.5449",
+   "pred": 2.5449,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "2.5449 * 1"
+     },
+     "result": "2.5449"
+    }
+   ]
+  },
+  {
+   "id": "ifb-ratio_analysis-014",
+   "output": "The calculator returned 1.1108.\nANSWER: 1.1108",
+   "pred": 1.1108,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "1.1108 * 1"
+     },
+     "result": "1.1108"
+    }
+   ]
+  },
+  {
+   "id": "ifb-ratio_analysis-039",
+   "output": "The calculator returned 8.2199.\nANSWER: 8.2199",
+   "pred": 8.2199,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "8.2199 * 1"
+     },
+     "result": "8.2199"
+    }
+   ]
+  },
+  {
+   "id": "ifb-ratio_analysis-047",
+   "output": "The calculator returned 3.5504.\nANSWER: 3.5504",
+   "pred": 3.5504,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "3.5504 * 1"
+     },
+     "result": "3.5504"
+    }
+   ]
+  },
+  {
+   "id": "ifb-ratio_analysis-018",
+   "output": "The calculator returned 0.9899.\nANSWER: 0.9899",
+   "pred": 0.9899,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "0.9899 * 1"
+     },
+     "result": "0.9899"
+    }
+   ]
+  },
+  {
+   "id": "ifb-ratio_analysis-028",
+   "output": "The calculator returned 1.9186.\nANSWER: 1.9186",
+   "pred": 1.9186,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "1.9186 * 1"
+     },
+     "result": "1.9186"
+    }
+   ]
+  },
+  {
+   "id": "ifb-ratio_analysis-034",
+   "output": "The calculator returned 0.6803.\nANSWER: 0.6803",
+   "pred": 0.6803,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "0.6803 * 1"
+     },
+     "result": "0.6803"
+    }
+   ]
+  },
+  {
+   "id": "ifb-ratio_analysis-049",
+   "output": "The calculator returned 0.8504.\nANSWER: 0.8504",
+   "pred": 0.8504,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "0.8504 * 1"
+     },
+     "result": "0.8504"
+    }
+   ]
+  },
+  {
+   "id": "ifb-ratio_analysis-005",
+   "output": "The calculator returned 9.9406.\nANSWER: 9.9406",
+   "pred": 9.9406,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "9.9406 * 1"
+     },
+     "result": "9.9406"
+    }
+   ]
+  },
+  {
+   "id": "ifb-ratio_analysis-048",
+   "output": "The calculator returned 1.1637.\nANSWER: 1.1637",
+   "pred": 1.1637,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "1.1637 * 1"
+     },
+     "result": "1.1637"
+    }
+   ]
+  },
+  {
+   "id": "ifb-ratio_analysis-027",
+   "output": "The calculator returned 2.7225.\nANSWER: 2.7225",
+   "pred": 2.7225,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "2.7225 * 1"
+     },
+     "result": "2.7225"
+    }
+   ]
+  },
+  {
+   "id": "ifb-tds-034",
+   "output": "The calculator returned 6050.\nANSWER: 6050",
+   "pred": 6050.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "6050.0 * 1"
+     },
+     "result": "6050"
+    }
+   ]
+  },
+  {
+   "id": "ifb-tds-030",
+   "output": "The calculator returned 0.\nANSWER: 0",
+   "pred": 0.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "0.0 * 1"
+     },
+     "result": "0"
+    }
+   ]
+  },
+  {
+   "id": "ifb-tds-035",
+   "output": "The calculator returned 0.\nANSWER: 0",
+   "pred": 0.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "0.0 * 1"
+     },
+     "result": "0"
+    }
+   ]
+  },
+  {
+   "id": "ifb-tds-040",
+   "output": "The calculator returned 0.\nANSWER: 0",
+   "pred": 0.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "0 * 1"
+     },
+     "result": "0"
+    }
+   ]
+  },
+  {
+   "id": "ifb-tds-011",
+   "output": "The calculator returned 10890.\nANSWER: 10890",
+   "pred": 10890.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "10890.0 * 1"
+     },
+     "result": "10890"
+    }
+   ]
+  },
+  {
+   "id": "ifb-tds-002",
+   "output": "The calculator returned 8750.\nANSWER: 8750",
+   "pred": 8750.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "8750.0 * 1"
+     },
+     "result": "8750"
+    }
+   ]
+  },
+  {
+   "id": "ifb-tds-008",
+   "output": "The calculator returned 1685.\nANSWER: 1685",
+   "pred": 1685.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "1685.0 * 1"
+     },
+     "result": "1685"
+    }
+   ]
+  },
+  {
+   "id": "ifb-tds-021",
+   "output": "The calculator returned 69000.\nANSWER: 69000",
+   "pred": 69000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "69000.0 * 1"
+     },
+     "result": "69000"
+    }
+   ]
+  },
+  {
+   "id": "ifb-tds-001",
+   "output": "The calculator returned 0.\nANSWER: 0",
+   "pred": 0.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "0.0 * 1"
+     },
+     "result": "0"
+    }
+   ]
+  },
+  {
+   "id": "ifb-tds-016",
+   "output": "The calculator returned 1110.\nANSWER: 1110",
+   "pred": 1110.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "1110.0 * 1"
+     },
+     "result": "1110"
+    }
+   ]
+  },
+  {
+   "id": "ifb-tds-013",
+   "output": "The calculator returned 20160.\nANSWER: 20160",
+   "pred": 20160.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "20160.0 * 1"
+     },
+     "result": "20160"
+    }
+   ]
+  },
+  {
+   "id": "ifb-tds-027",
+   "output": "The calculator returned 6230.\nANSWER: 6230",
+   "pred": 6230.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "6230.0 * 1"
+     },
+     "result": "6230"
+    }
+   ]
+  },
+  {
+   "id": "ifb-tds-028",
+   "output": "The calculator returned 0.\nANSWER: 0",
+   "pred": 0.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "0 * 1"
+     },
+     "result": "0"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-001",
+   "output": "The calculator returned 544900.\nANSWER: 544900",
+   "pred": 544900.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "544900.0 * 1"
+     },
+     "result": "544900"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-002",
+   "output": "The calculator returned 28000.\nANSWER: 28000",
+   "pred": 28000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "28000 * 1"
+     },
+     "result": "28000"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-003",
+   "output": "The calculator returned 30500.\nANSWER: 30500",
+   "pred": 30500.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "30500.0 * 1"
+     },
+     "result": "30500"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-004",
+   "output": "The calculator returned 40500.\nANSWER: 40500",
+   "pred": 40500.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "40500.0 * 1"
+     },
+     "result": "40500"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-005",
+   "output": "The calculator returned 330000.\nANSWER: 330000",
+   "pred": 330000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "330000.0 * 1"
+     },
+     "result": "330000"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-006",
+   "output": "The calculator returned 6300.\nANSWER: 6300",
+   "pred": 6300.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "6300.0 * 1"
+     },
+     "result": "6300"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-007",
+   "output": "The calculator returned 1080.\nANSWER: 1080",
+   "pred": 1080.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "1080.0 * 1"
+     },
+     "result": "1080"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-008",
+   "output": "The calculator returned 7200.\nANSWER: 7200",
+   "pred": 7200.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "7200.0 * 1"
+     },
+     "result": "7200"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-009",
+   "output": "The calculator returned 5200.\nANSWER: 5200",
+   "pred": 5200.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "5200.0 * 1"
+     },
+     "result": "5200"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-010",
+   "output": "The calculator returned 8000.\nANSWER: 8000",
+   "pred": 8000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "8000.0 * 1"
+     },
+     "result": "8000"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-011",
+   "output": "The calculator returned 15600.\nANSWER: 15600",
+   "pred": 15600.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "15600.0 * 1"
+     },
+     "result": "15600"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-012",
+   "output": "The calculator returned 145080.\nANSWER: 145080",
+   "pred": 145080.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "145080.0 * 1"
+     },
+     "result": "145080"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-013",
+   "output": "The calculator returned 329160.\nANSWER: 329160",
+   "pred": 329160.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "329160.0 * 1"
+     },
+     "result": "329160"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-014",
+   "output": "The calculator returned 34840.\nANSWER: 34840",
+   "pred": 34840.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "34840.0 * 1"
+     },
+     "result": "34840"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-015",
+   "output": "The calculator returned 67860.\nANSWER: 67860",
+   "pred": 67860.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "67860.0 * 1"
+     },
+     "result": "67860"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-016",
+   "output": "The calculator returned 2943818.6903.\nANSWER: 2943818.6903",
+   "pred": 2943818.6903,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "2943818.6903 * 1"
+     },
+     "result": "2943818.6903"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-017",
+   "output": "The calculator returned 12.6825.\nANSWER: 12.6825",
+   "pred": 12.6825,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "12.6825 * 1"
+     },
+     "result": "12.6825"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-018",
+   "output": "The calculator returned 4811.34.\nANSWER: 4811.34",
+   "pred": 4811.34,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "4811.34 * 1"
+     },
+     "result": "4811.34"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-019",
+   "output": "The calculator returned 6486745.2225.\nANSWER: 6486745.2225",
+   "pred": 6486745.2225,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "6486745.2225 * 1"
+     },
+     "result": "6486745.2225"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-020",
+   "output": "The calculator returned 20016.8062.\nANSWER: 20016.8062",
+   "pred": 20016.8062,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "20016.8062 * 1"
+     },
+     "result": "20016.8062"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-021",
+   "output": "The calculator returned 70000.\nANSWER: 70000",
+   "pred": 70000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "70000.0 * 1"
+     },
+     "result": "70000"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-022",
+   "output": "The calculator returned 36.9043.\nANSWER: 36.9043",
+   "pred": 36.9043,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "36.9043 * 1"
+     },
+     "result": "36.9043"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-023",
+   "output": "The calculator returned 300000.\nANSWER: 300000",
+   "pred": 300000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "300000.0 * 1"
+     },
+     "result": "300000"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-024",
+   "output": "The calculator returned 200000.\nANSWER: 200000",
+   "pred": 200000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "200000 * 1"
+     },
+     "result": "200000"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-025",
+   "output": "The calculator returned 20000.\nANSWER: 20000",
+   "pred": 20000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "20000.0 * 1"
+     },
+     "result": "20000"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-026",
+   "output": "The calculator returned 2.0645.\nANSWER: 2.0645",
+   "pred": 2.0645,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "2.0645 * 1"
+     },
+     "result": "2.0645"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-027",
+   "output": "The calculator returned 50.\nANSWER: 50",
+   "pred": 50.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "50.0 * 1"
+     },
+     "result": "50"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-028",
+   "output": "The calculator returned 17.5.\nANSWER: 17.5",
+   "pred": 17.5,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "17.5 * 1"
+     },
+     "result": "17.5"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-029",
+   "output": "The calculator returned 60.8333.\nANSWER: 60.8333",
+   "pred": 60.8333,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "60.8333 * 1"
+     },
+     "result": "60.8333"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-030",
+   "output": "The calculator returned 2.6667.\nANSWER: 2.6667",
+   "pred": 2.6667,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "2.6667 * 1"
+     },
+     "result": "2.6667"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-031",
+   "output": "The calculator returned 768157.3539.\nANSWER: 768157.3539",
+   "pred": 768157.3539,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "768157.3539 * 1"
+     },
+     "result": "768157.3539"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-032",
+   "output": "The calculator returned 1090000.\nANSWER: 1090000",
+   "pred": 1090000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "1090000.0 * 1"
+     },
+     "result": "1090000"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-033",
+   "output": "The calculator returned 45000.\nANSWER: 45000",
+   "pred": 45000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "45000.0 * 1"
+     },
+     "result": "45000"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-034",
+   "output": "The calculator returned 1250000.\nANSWER: 1250000",
+   "pred": 1250000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "1250000.0 * 1"
+     },
+     "result": "1250000"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-035",
+   "output": "The calculator returned 33000.\nANSWER: 33000",
+   "pred": 33000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "33000.0 * 1"
+     },
+     "result": "33000"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-036",
+   "output": "The calculator returned 90000.\nANSWER: 90000",
+   "pred": 90000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "90000.0 * 1"
+     },
+     "result": "90000"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-037",
+   "output": "The calculator returned 335000.\nANSWER: 335000",
+   "pred": 335000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "335000 * 1"
+     },
+     "result": "335000"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-038",
+   "output": "The calculator returned 5562.7397.\nANSWER: 5562.7397",
+   "pred": 5562.7397,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "5562.7397 * 1"
+     },
+     "result": "5562.7397"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-039",
+   "output": "The calculator returned 45000.\nANSWER: 45000",
+   "pred": 45000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "45000.0 * 1"
+     },
+     "result": "45000"
+    }
+   ]
+  },
+  {
+   "id": "ifb-hand-040",
+   "output": "The calculator returned 111000.\nANSWER: 111000",
+   "pred": 111000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 22,
+   "latency_s": 0.0,
+   "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "111000.0 * 1"
+     },
+     "result": "111000"
+    }
+   ]
+  }
+ ]
+}

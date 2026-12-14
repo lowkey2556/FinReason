@@ -1,0 +1,1500 @@
+{
+ "schema_version": "1.0",
+ "system": "base_small",
+ "is_smoke": true,
+ "label": "SMOKE TEST — mock model, not a real result",
+ "model": "mock",
+ "adapter": null,
+ "backend": "mock",
+ "created_at": "2026-12-14T05:31:30+00:00",
+ "hardware": "CPU (smoke)",
+ "split": "eval",
+ "config": {
+  "system": "base_small",
+  "backend": "mock",
+  "model": "mock",
+  "adapter": null,
+  "load_in_4bit": false,
+  "quantization": null,
+  "data": "data",
+  "split": "eval",
+  "limit": null,
+  "batch_size": 16,
+  "max_new_tokens": 768,
+  "hardware": "CPU (smoke)",
+  "gpu_hourly_usd": 0.35,
+  "judge": false,
+  "out": "results/smoke/base_small.json",
+  "no_wandb": true,
+  "smoke": false
+ },
+ "pricing_assumption": "Cost = assumed accelerator price x measured wall time. The price is an assumption passed with --gpu-hourly-usd (default USD 0.35 per T4 GPU-hour; check current rates at https://cloud.google.com/products/compute/gpus-pricing). GPU time only, excludes CPU/RAM/storage.",
+ "metrics": {
+  "n": 140,
+  "accuracy": 0.5714285714285714,
+  "format_valid_rate": 0.9357142857142857,
+  "by_category": {
+   "depreciation": {
+    "n": 17,
+    "accuracy": 0.5882352941176471
+   },
+   "gst_computation": {
+    "n": 17,
+    "accuracy": 0.5882352941176471
+   },
+   "gstr_reconciliation": {
+    "n": 17,
+    "accuracy": 0.7058823529411765
+   },
+   "income_tax": {
+    "n": 17,
+    "accuracy": 0.5294117647058824
+   },
+   "ind_as": {
+    "n": 18,
+    "accuracy": 0.4444444444444444
+   },
+   "interest_emi": {
+    "n": 18,
+    "accuracy": 0.5
+   },
+   "ratio_analysis": {
+    "n": 18,
+    "accuracy": 0.5
+   },
+   "tds": {
+    "n": 18,
+    "accuracy": 0.7222222222222222
+   }
+  },
+  "by_difficulty": {
+   "easy": {
+    "n": 25,
+    "accuracy": 0.6
+   },
+   "hard": {
+    "n": 66,
+    "accuracy": 0.5
+   },
+   "med": {
+    "n": 49,
+    "accuracy": 0.6530612244897959
+   }
+  },
+  "avg_output_tokens": 5.585714285714285,
+  "latency_p50_s": 0.0,
+  "latency_p95_s": 0.0,
+  "wall_time_s": 0.0008114439999644674,
+  "throughput_qps": 172531.93073844962,
+  "cost_per_1k_usd": 5.635027777531024e-07,
+  "error_taxonomy": {
+   "wrong_extraction": 17,
+   "wrong_formula_or_rule": 12,
+   "arithmetic_slip": 22,
+   "format_failure": 4,
+   "refused_or_no_answer": 5
+  }
+ },
+ "predictions": [
+  {
+   "id": "ifb-depreciation-031",
+   "output": "Mock reasoning with a slip.\nANSWER: 203979.60",
+   "pred": 203979.6,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 7,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-depreciation-033",
+   "output": "Mock reasoning with a wrong rule.\nANSWER: 2195967.00",
+   "pred": 2195967.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-depreciation-041",
+   "output": "Mock reasoning with a slip.\nANSWER: 1114083.33",
+   "pred": 1114083.33,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 7,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-depreciation-038",
+   "output": "Mock reasoning.\nANSWER: 158557.50",
+   "pred": 158557.5,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-depreciation-010",
+   "output": "Mock reasoning.\nANSWER: 491100.00",
+   "pred": 491100.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-depreciation-003",
+   "output": "Mock reasoning.\nANSWER: 361800.00",
+   "pred": 361800.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-depreciation-030",
+   "output": "Mock reasoning.\nANSWER: 755400.00",
+   "pred": 755400.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-depreciation-013",
+   "output": "Mock reasoning.\nANSWER: 212220.00",
+   "pred": 212220.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-depreciation-044",
+   "output": "Mock reasoning.\nANSWER: 1844831.50",
+   "pred": 1844831.5,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-depreciation-046",
+   "output": "Mock reasoning with a slip.\nANSWER: 370872.00",
+   "pred": 370872.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 7,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-depreciation-018",
+   "output": "Mock reasoning with a slip.\nANSWER: 600924.75",
+   "pred": 600924.75,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 7,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-depreciation-002",
+   "output": "Mock reasoning.\nANSWER: 729000.00",
+   "pred": 729000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-gst_computation-023",
+   "output": "Mock reasoning.\nANSWER: 96040.00",
+   "pred": 96040.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-gst_computation-035",
+   "output": "Mock reasoning.\nANSWER: 580440.00",
+   "pred": 580440.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-gst_computation-009",
+   "output": "Mock reasoning.\nANSWER: 581337.00",
+   "pred": 581337.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-gst_computation-017",
+   "output": "Mock reasoning.\nANSWER: 944236.00",
+   "pred": 944236.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-gst_computation-003",
+   "output": "Mock reasoning with a slip.\nANSWER: 86939.79",
+   "pred": 86939.79,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 7,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-gst_computation-011",
+   "output": "I'm sorry, I cannot determine this.",
+   "pred": null,
+   "correct": false,
+   "format_valid": false,
+   "error_type": "refused_or_no_answer",
+   "output_tokens": 6,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-gst_computation-020",
+   "output": "Mock reasoning with a slip.\nANSWER: 1267002.58",
+   "pred": 1267002.58,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 7,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-gst_computation-047",
+   "output": "Mock reasoning.\nANSWER: 0.00",
+   "pred": 0.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-gst_computation-001",
+   "output": "Mock reasoning.\nANSWER: 21100.50",
+   "pred": 21100.5,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-gst_computation-048",
+   "output": "I'm sorry, I cannot determine this.",
+   "pred": null,
+   "correct": false,
+   "format_valid": false,
+   "error_type": "refused_or_no_answer",
+   "output_tokens": 6,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-gst_computation-004",
+   "output": "Mock reasoning that copies an input.\nANSWER: 187500.",
+   "pred": 187500.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_extraction",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-gst_computation-024",
+   "output": "Mock reasoning.\nANSWER: 327089.00",
+   "pred": 327089.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-gstr_reconciliation-036",
+   "output": "Mock reasoning.\nANSWER: 0.00",
+   "pred": 0.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-gstr_reconciliation-001",
+   "output": "Mock reasoning.\nANSWER: 317470.00",
+   "pred": 317470.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-gstr_reconciliation-020",
+   "output": "Mock reasoning with a slip.\nANSWER: 7616.91",
+   "pred": 7616.91,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 7,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-gstr_reconciliation-022",
+   "output": "Mock reasoning.\nANSWER: 296600.00",
+   "pred": 296600.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-gstr_reconciliation-043",
+   "output": "Mock reasoning.\nANSWER: 138930.00",
+   "pred": 138930.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-gstr_reconciliation-013",
+   "output": "Mock reasoning.\nANSWER: 250210.00",
+   "pred": 250210.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-gstr_reconciliation-038",
+   "output": "Mock reasoning with a slip.\nANSWER: 11501.86",
+   "pred": 11501.86,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 7,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-gstr_reconciliation-017",
+   "output": "Mock reasoning.\nANSWER: 24039.11",
+   "pred": 24039.11,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-gstr_reconciliation-035",
+   "output": "Mock reasoning with a wrong rule.\nANSWER: 6766.97",
+   "pred": 6766.97,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-gstr_reconciliation-032",
+   "output": "Mock reasoning.\nANSWER: 42491.71",
+   "pred": 42491.71,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-gstr_reconciliation-029",
+   "output": "Mock reasoning.\nANSWER: 3156.48",
+   "pred": 3156.48,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-gstr_reconciliation-046",
+   "output": "Mock reasoning.\nANSWER: 787540.00",
+   "pred": 787540.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-income_tax-009",
+   "output": "Mock reasoning.\nANSWER: 0.00",
+   "pred": 0.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-income_tax-040",
+   "output": "Mock reasoning.\nANSWER: 171912.00",
+   "pred": 171912.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-income_tax-028",
+   "output": "Mock reasoning.\nANSWER: 485316.00",
+   "pred": 485316.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-income_tax-033",
+   "output": "Mock reasoning.\nANSWER: 775320.00",
+   "pred": 775320.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-income_tax-023",
+   "output": "Mock reasoning with a slip.\nANSWER: 216014.76",
+   "pred": 216014.76,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 7,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-income_tax-043",
+   "output": "Mock reasoning with a slip.\nANSWER: 767474.76",
+   "pred": 767474.76,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 7,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-income_tax-037",
+   "output": "Mock reasoning.\nANSWER: 39624.00",
+   "pred": 39624.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-income_tax-019",
+   "output": "Mock reasoning.\nANSWER: 938652.00",
+   "pred": 938652.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-income_tax-048",
+   "output": "Mock reasoning.\nANSWER: 107640.00",
+   "pred": 107640.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-income_tax-025",
+   "output": "Mock reasoning that copies an input.\nANSWER: 3855000",
+   "pred": 3855000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_extraction",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-income_tax-004",
+   "output": "Mock reasoning that copies an input.\nANSWER: 1560000",
+   "pred": 1560000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_extraction",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-income_tax-035",
+   "output": "Mock reasoning with a slip.\nANSWER: 211130.40",
+   "pred": 211130.4,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 7,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-ind_as-049",
+   "output": "Mock reasoning.\nANSWER: 875300.00",
+   "pred": 875300.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-ind_as-037",
+   "output": "Mock reasoning.\nANSWER: 272393.96",
+   "pred": 272393.96,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-ind_as-031",
+   "output": "Mock reasoning.\nANSWER: 168587.01",
+   "pred": 168587.01,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-ind_as-015",
+   "output": "Mock reasoning.\nANSWER: 6605100.00",
+   "pred": 6605100.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-ind_as-023",
+   "output": "Mock reasoning.\nANSWER: 9297163.23",
+   "pred": 9297163.23,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-ind_as-008",
+   "output": "Mock reasoning with a wrong rule.\nANSWER: 2175148.51",
+   "pred": 2175148.51,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-ind_as-044",
+   "output": "Mock reasoning with a wrong rule.\nANSWER: 915987.00",
+   "pred": 915987.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-ind_as-014",
+   "output": "Mock reasoning that copies an input.\nANSWER: 201000",
+   "pred": 201000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_extraction",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-ind_as-033",
+   "output": "Mock reasoning with a slip.\nANSWER: 4568549.10",
+   "pred": 4568549.1,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 7,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-ind_as-039",
+   "output": "Mock reasoning.\nANSWER: 337700.00",
+   "pred": 337700.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-ind_as-047",
+   "output": "Mock reasoning with a slip.\nANSWER: 787653.26",
+   "pred": 787653.26,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 7,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-ind_as-007",
+   "output": "Mock reasoning with a wrong rule.\nANSWER: 253693.37",
+   "pred": 253693.37,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-ind_as-030",
+   "output": "Mock reasoning that copies an input.\nANSWER: 3200000",
+   "pred": 3200000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_extraction",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-interest_emi-012",
+   "output": "Mock reasoning.\nANSWER: 861951.25",
+   "pred": 861951.25,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-interest_emi-025",
+   "output": "Mock reasoning without the final line. The result is 7737170.12",
+   "pred": 7737170.12,
+   "correct": false,
+   "format_valid": false,
+   "error_type": "format_failure",
+   "output_tokens": 10,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-interest_emi-039",
+   "output": "Mock reasoning.\nANSWER: 7398299.56",
+   "pred": 7398299.56,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-interest_emi-006",
+   "output": "Mock reasoning with a wrong rule.\nANSWER: 108151.55",
+   "pred": 108151.55,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-interest_emi-026",
+   "output": "Mock reasoning.\nANSWER: 26836.57",
+   "pred": 26836.57,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-interest_emi-030",
+   "output": "Mock reasoning.\nANSWER: 58002.71",
+   "pred": 58002.71,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-interest_emi-029",
+   "output": "Mock reasoning that copies an input.\nANSWER: 1760000",
+   "pred": 1760000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_extraction",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-interest_emi-014",
+   "output": "Mock reasoning.\nANSWER: 65634.12",
+   "pred": 65634.12,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-interest_emi-031",
+   "output": "Mock reasoning.\nANSWER: 885972.89",
+   "pred": 885972.89,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-interest_emi-043",
+   "output": "Mock reasoning.\nANSWER: 3230133.64",
+   "pred": 3230133.64,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-interest_emi-023",
+   "output": "I'm sorry, I cannot determine this.",
+   "pred": null,
+   "correct": false,
+   "format_valid": false,
+   "error_type": "refused_or_no_answer",
+   "output_tokens": 6,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-interest_emi-015",
+   "output": "Mock reasoning with a slip.\nANSWER: 4763479.88",
+   "pred": 4763479.88,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 7,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-interest_emi-022",
+   "output": "Mock reasoning.\nANSWER: 45542.44",
+   "pred": 45542.44,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-ratio_analysis-003",
+   "output": "Mock reasoning.\nANSWER: 16.77",
+   "pred": 16.77,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-ratio_analysis-011",
+   "output": "Mock reasoning.\nANSWER: -1.86",
+   "pred": -1.86,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-ratio_analysis-006",
+   "output": "Mock reasoning that copies an input.\nANSWER: 3563000",
+   "pred": 3563000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_extraction",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-ratio_analysis-014",
+   "output": "Mock reasoning with a slip.\nANSWER: 1.12",
+   "pred": 1.12,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 7,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-ratio_analysis-039",
+   "output": "Mock reasoning with a wrong rule.\nANSWER: 17.69",
+   "pred": 17.69,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-ratio_analysis-047",
+   "output": "Mock reasoning with a wrong rule.\nANSWER: 11.62",
+   "pred": 11.62,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-ratio_analysis-018",
+   "output": "Mock reasoning with a slip.\nANSWER: 1.00",
+   "pred": 1.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 7,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-ratio_analysis-028",
+   "output": "Mock reasoning that copies an input.\nANSWER: 5510000",
+   "pred": 5510000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_extraction",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-ratio_analysis-034",
+   "output": "Mock reasoning that copies an input.\nANSWER: 698000",
+   "pred": 698000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_extraction",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-ratio_analysis-049",
+   "output": "Mock reasoning.\nANSWER: 0.85",
+   "pred": 0.85,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-ratio_analysis-005",
+   "output": "I'm sorry, I cannot determine this.",
+   "pred": null,
+   "correct": false,
+   "format_valid": false,
+   "error_type": "refused_or_no_answer",
+   "output_tokens": 6,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-ratio_analysis-048",
+   "output": "Mock reasoning.\nANSWER: 1.16",
+   "pred": 1.16,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-ratio_analysis-027",
+   "output": "Mock reasoning that copies an input.\nANSWER: 2189000",
+   "pred": 2189000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_extraction",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-tds-034",
+   "output": "Mock reasoning with a slip.\nANSWER: 6110.50",
+   "pred": 6110.5,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 7,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-tds-030",
+   "output": "Mock reasoning.\nANSWER: 0.00",
+   "pred": 0.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-tds-035",
+   "output": "Mock reasoning that copies an input.\nANSWER: 50000.",
+   "pred": 50000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_extraction",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-tds-040",
+   "output": "Mock reasoning.\nANSWER: 0.00",
+   "pred": 0.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-tds-011",
+   "output": "Mock reasoning.\nANSWER: 10890.00",
+   "pred": 10890.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-tds-002",
+   "output": "Mock reasoning.\nANSWER: 8750.00",
+   "pred": 8750.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-tds-008",
+   "output": "Mock reasoning.\nANSWER: 1685.00",
+   "pred": 1685.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-tds-021",
+   "output": "Mock reasoning.\nANSWER: 69000.00",
+   "pred": 69000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-tds-001",
+   "output": "Mock reasoning that copies an input.\nANSWER: 48000",
+   "pred": 48000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_extraction",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-tds-016",
+   "output": "Mock reasoning.\nANSWER: 1110.00",
+   "pred": 1110.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-tds-013",
+   "output": "Mock reasoning.\nANSWER: 20160.00",
+   "pred": 20160.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-tds-027",
+   "output": "Mock reasoning.\nANSWER: 6230.00",
+   "pred": 6230.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-tds-028",
+   "output": "Mock reasoning with a slip.\nANSWER: 0.00",
+   "pred": 0.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 7,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-001",
+   "output": "Mock reasoning.\nANSWER: 544900.00",
+   "pred": 544900.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-002",
+   "output": "Mock reasoning without the final line. The result is 28000.00",
+   "pred": 28000.0,
+   "correct": false,
+   "format_valid": false,
+   "error_type": "format_failure",
+   "output_tokens": 10,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-003",
+   "output": "Mock reasoning with a wrong rule.\nANSWER: 39657.00",
+   "pred": 39657.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-004",
+   "output": "Mock reasoning.\nANSWER: 40500.00",
+   "pred": 40500.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-005",
+   "output": "Mock reasoning.\nANSWER: 330000.00",
+   "pred": 330000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-006",
+   "output": "Mock reasoning without the final line. The result is 6300.00",
+   "pred": 6300.0,
+   "correct": false,
+   "format_valid": false,
+   "error_type": "format_failure",
+   "output_tokens": 10,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-007",
+   "output": "Mock reasoning with a slip.\nANSWER: 1090.80",
+   "pred": 1090.8,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 7,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-008",
+   "output": "Mock reasoning.\nANSWER: 7200.00",
+   "pred": 7200.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-009",
+   "output": "Mock reasoning.\nANSWER: 5200.00",
+   "pred": 5200.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-010",
+   "output": "Mock reasoning.\nANSWER: 8000.00",
+   "pred": 8000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-011",
+   "output": "Mock reasoning with a wrong rule.\nANSWER: 20287.00",
+   "pred": 20287.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-012",
+   "output": "Mock reasoning without the final line. The result is 145080.00",
+   "pred": 145080.0,
+   "correct": false,
+   "format_valid": false,
+   "error_type": "format_failure",
+   "output_tokens": 10,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-013",
+   "output": "Mock reasoning.\nANSWER: 329160.00",
+   "pred": 329160.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-014",
+   "output": "Mock reasoning that copies an input.\nANSWER: 780000",
+   "pred": 780000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_extraction",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-015",
+   "output": "Mock reasoning.\nANSWER: 67860.00",
+   "pred": 67860.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-016",
+   "output": "Mock reasoning that copies an input.\nANSWER: 3000000",
+   "pred": 3000000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_extraction",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-017",
+   "output": "Mock reasoning.\nANSWER: 12.68",
+   "pred": 12.68,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-018",
+   "output": "Mock reasoning with a wrong rule.\nANSWER: 6261.74",
+   "pred": 6261.74,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-019",
+   "output": "Mock reasoning with a slip.\nANSWER: 6551612.67",
+   "pred": 6551612.67,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 7,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-020",
+   "output": "I'm sorry, I cannot determine this.",
+   "pred": null,
+   "correct": false,
+   "format_valid": false,
+   "error_type": "refused_or_no_answer",
+   "output_tokens": 6,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-021",
+   "output": "Mock reasoning.\nANSWER: 70000.00",
+   "pred": 70000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-022",
+   "output": "Mock reasoning that copies an input.\nANSWER: 1000000",
+   "pred": 1000000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_extraction",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-023",
+   "output": "Mock reasoning with a slip.\nANSWER: 303000.00",
+   "pred": 303000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 7,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-024",
+   "output": "Mock reasoning.\nANSWER: 200000.00",
+   "pred": 200000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-025",
+   "output": "Mock reasoning.\nANSWER: 20000.00",
+   "pred": 20000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-026",
+   "output": "Mock reasoning that copies an input.\nANSWER: 1845000",
+   "pred": 1845000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_extraction",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-027",
+   "output": "Mock reasoning.\nANSWER: 50.00",
+   "pred": 50.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-028",
+   "output": "Mock reasoning.\nANSWER: 17.50",
+   "pred": 17.5,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-029",
+   "output": "Mock reasoning.\nANSWER: 60.83",
+   "pred": 60.83,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-030",
+   "output": "Mock reasoning.\nANSWER: 2.67",
+   "pred": 2.67,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-031",
+   "output": "Mock reasoning with a wrong rule.\nANSWER: 998611.56",
+   "pred": 998611.56,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-032",
+   "output": "Mock reasoning with a slip.\nANSWER: 1100900.00",
+   "pred": 1100900.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 7,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-033",
+   "output": "Mock reasoning.\nANSWER: 45000.00",
+   "pred": 45000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-034",
+   "output": "Mock reasoning.\nANSWER: 1250000.00",
+   "pred": 1250000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-035",
+   "output": "Mock reasoning that copies an input.\nANSWER: 100",
+   "pred": 100.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_extraction",
+   "output_tokens": 8,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-036",
+   "output": "Mock reasoning with a slip.\nANSWER: 90900.00",
+   "pred": 90900.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 7,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-037",
+   "output": "Mock reasoning with a slip.\nANSWER: 338350.00",
+   "pred": 338350.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 7,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-038",
+   "output": "Mock reasoning.\nANSWER: 5562.74",
+   "pred": 5562.74,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-039",
+   "output": "Mock reasoning.\nANSWER: 45000.00",
+   "pred": 45000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  },
+  {
+   "id": "ifb-hand-040",
+   "output": "Mock reasoning.\nANSWER: 111000.00",
+   "pred": 111000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 4,
+   "latency_s": 0.0
+  }
+ ]
+}
