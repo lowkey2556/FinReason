@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import random
 from collections.abc import Callable
+from contextvars import ContextVar
 from dataclasses import dataclass
 from typing import Any
 
@@ -102,6 +103,29 @@ class Template:
 
 TEMPLATES: dict[str, Template] = {}
 
+_TRACE: ContextVar[list[dict[str, Any]] | None] = ContextVar("finreason_trace", default=None)
+
+
+def step(text: str, value: float) -> float:
+    """Records one worked-solution step while a solver runs and returns ``value`` unchanged."""
+    trace = _TRACE.get()
+    if trace is not None:
+        trace.append({"text": text, "value": round(value, 4)})
+    return value
+
+
+def worked_solution(name: str, params: Params) -> list[dict[str, Any]]:
+    """Runs template ``name``'s own solver and returns the steps it recorded, ending at the answer."""
+    token = _TRACE.set([])
+    try:
+        answer = TEMPLATES[name].solve(params)
+        steps = _TRACE.get() or []
+    finally:
+        _TRACE.reset(token)
+    if not steps or steps[-1]["value"] != round(answer, 4):
+        steps.append({"text": "Answer", "value": round(answer, 4)})
+    return steps
+
 
 def template(name: str, category: str, difficulty: str, unit: str, source_key: str, tolerance: float = 0.005):
     """Registers a class-free template from three functions named in a namespace."""
@@ -135,12 +159,14 @@ class GstSplit:
 
     @staticmethod
     def solve(p: Params) -> float:
-        tax = p["value"] * p["rate"]
+        tax = step(f"GST = taxable value {inr(p['value'])} x {p['rate'] * 100:g}%", p["value"] * p["rate"])
         if p["ask"] == "cgst":
-            return 0.0 if p["inter"] else tax / 2
+            if p["inter"]:
+                return step("Inter-state supply: only IGST is charged, so CGST is nil", 0.0)
+            return step("Intra-state supply: GST splits equally, so CGST = GST / 2", tax / 2)
         if p["ask"] == "igst_or_total":
             return tax
-        return p["value"] + tax
+        return step("Invoice total = taxable value + GST", p["value"] + tax)
 
     @staticmethod
     def render(p: Params, rng: random.Random) -> tuple[str, str]:
@@ -179,9 +205,12 @@ class GstItcNet:
 
     @staticmethod
     def solve(p: Params) -> float:
-        out_tax = p["out_intra"] * p["rate"] + p["out_inter"] * p["rate"]
-        itc = 2 * p["itc_c"] + p["itc_i"]
-        return out_tax - itc
+        out_tax = step(
+            f"Output GST = (intra-state + inter-state sales) x {p['rate'] * 100:g}%",
+            p["out_intra"] * p["rate"] + p["out_inter"] * p["rate"],
+        )
+        itc = step("Input tax credit = CGST + SGST (equal amounts) + IGST", 2 * p["itc_c"] + p["itc_i"])
+        return step("Net GST payable in cash = output GST - input tax credit", out_tax - itc)
 
     @staticmethod
     def render(p: Params, rng: random.Random) -> tuple[str, str]:
@@ -214,9 +243,13 @@ class GstRcmLegal:
 
     @staticmethod
     def solve(p: Params) -> float:
-        value = sum(p["fees"]) * (1 - p["discount_pct"] / 100)
-        tax = value * R.GST_RCM_LEGAL_SERVICES_RATE
-        return tax / 2 if p["ask"] == "sgst" else tax
+        disc = f" less the {p['discount_pct']}% discount" if p["discount_pct"] else ""
+        value = step(f"Taxable value = total fees{disc}", sum(p["fees"]) * (1 - p["discount_pct"] / 100))
+        tax = step(
+            f"GST paid by the business under reverse charge = value x {R.GST_RCM_LEGAL_SERVICES_RATE * 100:g}%",
+            value * R.GST_RCM_LEGAL_SERVICES_RATE,
+        )
+        return step("Same-state supply: SGST = GST / 2", tax / 2) if p["ask"] == "sgst" else tax
 
     @staticmethod
     def render(p: Params, rng: random.Random) -> tuple[str, str]:
@@ -249,8 +282,13 @@ class Tds194J:
 
     @staticmethod
     def solve(p: Params) -> float:
-        total = sum(p["payments"])
-        return total * R.TDS_194J_PROFESSIONAL_RATE if total > R.TDS_194J_THRESHOLD else 0.0
+        total = step("Total professional fees for the year", sum(p["payments"]))
+        if total > R.TDS_194J_THRESHOLD:
+            return step(
+                f"Total is above {inr(R.TDS_194J_THRESHOLD)}, so TDS = total x {R.TDS_194J_PROFESSIONAL_RATE * 100:g}%",
+                total * R.TDS_194J_PROFESSIONAL_RATE,
+            )
+        return step(f"Total is not above {inr(R.TDS_194J_THRESHOLD)}, so no TDS", 0.0)
 
     @staticmethod
     def render(p: Params, rng: random.Random) -> tuple[str, str]:
@@ -278,10 +316,15 @@ class Tds194C:
     @staticmethod
     def solve(p: Params) -> float:
         rate = R.TDS_194C_RATE_IND_HUF if p["ind"] else R.TDS_194C_RATE_OTHERS
-        total = sum(p["payments"])
+        total = step("Total contract payments in the year", sum(p["payments"]))
         if total > R.TDS_194C_AGGREGATE:
-            return total * rate
-        return sum(x * rate for x in p["payments"] if x > R.TDS_194C_SINGLE)
+            return step(
+                f"Total is above the yearly limit {inr(R.TDS_194C_AGGREGATE)}, so TDS on every payment at {rate * 100:g}%", total * rate
+            )
+        return step(
+            f"Total is within the yearly limit: TDS only on single payments above {inr(R.TDS_194C_SINGLE)}, at {rate * 100:g}%",
+            sum(x * rate for x in p["payments"] if x > R.TDS_194C_SINGLE),
+        )
 
     @staticmethod
     def render(p: Params, rng: random.Random) -> tuple[str, str]:
@@ -311,9 +354,9 @@ class Tds194I:
     @staticmethod
     def solve(p: Params) -> float:
         if p["rent"] <= R.TDS_194I_MONTHLY_THRESHOLD:
-            return 0.0
+            return step(f"Monthly rent is not above {inr(R.TDS_194I_MONTHLY_THRESHOLD)}, so no TDS", 0.0)
         rate = R.TDS_194I_PLANT_RATE if p["plant"] else R.TDS_194I_LAND_BUILDING_RATE
-        return p["rent"] * p["months"] * rate
+        return step(f"TDS = monthly rent x {p['months']} months x {rate * 100:g}%", p["rent"] * p["months"] * rate)
 
     @staticmethod
     def render(p: Params, rng: random.Random) -> tuple[str, str]:
@@ -342,12 +385,25 @@ class TdsMixed:
     def solve(p: Params) -> float:
         t = 0.0
         if p["commission"] > R.TDS_194H_THRESHOLD:
-            t += p["commission"] * R.TDS_194H_RATE
+            t += step(
+                f"Commission is above {inr(R.TDS_194H_THRESHOLD)}: TDS at {R.TDS_194H_RATE * 100:g}%", p["commission"] * R.TDS_194H_RATE
+            )
+        else:
+            step(f"Commission is not above {inr(R.TDS_194H_THRESHOLD)}: no TDS", 0.0)
         if p["interest"] > R.TDS_194A_OTHER_THRESHOLD:
-            t += p["interest"] * R.TDS_194A_RATE
+            t += step(
+                f"Interest is above {inr(R.TDS_194A_OTHER_THRESHOLD)}: TDS at {R.TDS_194A_RATE * 100:g}%", p["interest"] * R.TDS_194A_RATE
+            )
+        else:
+            step(f"Interest is not above {inr(R.TDS_194A_OTHER_THRESHOLD)}: no TDS", 0.0)
         if p["prof"] > R.TDS_194J_THRESHOLD:
-            t += p["prof"] * R.TDS_194J_PROFESSIONAL_RATE
-        return t
+            t += step(
+                f"Professional fees are above {inr(R.TDS_194J_THRESHOLD)}: TDS at {R.TDS_194J_PROFESSIONAL_RATE * 100:g}%",
+                p["prof"] * R.TDS_194J_PROFESSIONAL_RATE,
+            )
+        else:
+            step(f"Professional fees are not above {inr(R.TDS_194J_THRESHOLD)}: no TDS", 0.0)
+        return step("Total TDS = sum of the three", t)
 
     @staticmethod
     def render(p: Params, rng: random.Random) -> tuple[str, str]:
@@ -379,7 +435,12 @@ class ItNewRegime:
 
     @staticmethod
     def solve(p: Params) -> float:
-        return R.income_tax(max(0, p["salary"] - R.NEW_REGIME_STD_DEDUCTION), "new")
+        taxable = step(
+            f"Taxable income = salary - standard deduction {inr(R.NEW_REGIME_STD_DEDUCTION)}",
+            max(0, p["salary"] - R.NEW_REGIME_STD_DEDUCTION),
+        )
+        step("Tax on the new-regime slabs, before rebate and cess", R.slab_tax(taxable, R.NEW_REGIME_SLABS))
+        return step("Tax after the section 87A rebate (with marginal relief), plus 4% cess", R.income_tax(taxable, "new"))
 
     @staticmethod
     def render(p: Params, rng: random.Random) -> tuple[str, str]:
@@ -403,8 +464,16 @@ class ItOldRegime:
 
     @staticmethod
     def solve(p: Params) -> float:
-        ded = min(p["c80"], R.SEC_80C_CAP) + min(p["d80"], R.SEC_80D_SELF_CAP)
-        return R.income_tax(max(0, p["salary"] - R.OLD_REGIME_STD_DEDUCTION - ded), "old")
+        ded = step(
+            f"Deductions = 80C (capped at {inr(R.SEC_80C_CAP)}) + 80D (capped at {inr(R.SEC_80D_SELF_CAP)})",
+            min(p["c80"], R.SEC_80C_CAP) + min(p["d80"], R.SEC_80D_SELF_CAP),
+        )
+        taxable = step(
+            f"Taxable income = salary - standard deduction {inr(R.OLD_REGIME_STD_DEDUCTION)} - deductions",
+            max(0, p["salary"] - R.OLD_REGIME_STD_DEDUCTION - ded),
+        )
+        step("Tax on the old-regime slabs, before rebate and cess", R.slab_tax(taxable, R.OLD_REGIME_SLABS))
+        return step("Tax after the section 87A rebate, plus 4% cess", R.income_tax(taxable, "old"))
 
     @staticmethod
     def render(p: Params, rng: random.Random) -> tuple[str, str]:
@@ -431,7 +500,7 @@ class ItRegimeCompare:
     def solve(p: Params) -> float:
         new = ItNewRegime.solve(p)
         old = ItOldRegime.solve(p)
-        return abs(new - old)
+        return step("Difference = |new-regime tax - old-regime tax|", abs(new - old))
 
     @staticmethod
     def render(p: Params, rng: random.Random) -> tuple[str, str]:
@@ -458,7 +527,10 @@ class Emi:
     @staticmethod
     def solve(p: Params) -> float:
         r, n = p["rate"] / 1200, p["years"] * 12
-        return p["principal"] * r * (1 + r) ** n / ((1 + r) ** n - 1)
+        return step(
+            f"EMI = P x r x (1+r)^n / ((1+r)^n - 1), with monthly rate r = {p['rate']}% / 12 and n = {n} months",
+            p["principal"] * r * (1 + r) ** n / ((1 + r) ** n - 1),
+        )
 
     @staticmethod
     def render(p: Params, rng: random.Random) -> tuple[str, str]:
@@ -475,7 +547,8 @@ class EmiInterestTotal:
 
     @staticmethod
     def solve(p: Params) -> float:
-        return Emi.solve(p) * p["years"] * 12 - p["principal"]
+        paid = step(f"Total paid = EMI x {p['years'] * 12} months", Emi.solve(p) * p["years"] * 12)
+        return step("Total interest = total paid - loan amount", paid - p["principal"])
 
     @staticmethod
     def render(p: Params, rng: random.Random) -> tuple[str, str]:
@@ -496,7 +569,10 @@ class CompoundInterest:
 
     @staticmethod
     def solve(p: Params) -> float:
-        return p["p"] * (1 + p["rate"] / 100 / p["m"]) ** (p["m"] * p["years"])
+        return step(
+            f"Maturity value = P x (1 + {p['rate']}% / {p['m']})^({p['m']} x {p['years']})",
+            p["p"] * (1 + p["rate"] / 100 / p["m"]) ** (p["m"] * p["years"]),
+        )
 
     @staticmethod
     def render(p: Params, rng: random.Random) -> tuple[str, str]:
@@ -519,8 +595,8 @@ class AnnuityFv:
     @staticmethod
     def solve(p: Params) -> float:
         r, n = p["rate"] / 1200, p["years"] * 12
-        fv = p["sip"] * ((1 + r) ** n - 1) / r
-        return fv * (1 + r) if p["due"] else fv
+        fv = step(f"Future value of {n} monthly payments made at month end = SIP x ((1+r)^n - 1) / r", p["sip"] * ((1 + r) ** n - 1) / r)
+        return step("Payments at the start of each month earn one extra month: x (1+r)", fv * (1 + r)) if p["due"] else fv
 
     @staticmethod
     def render(p: Params, rng: random.Random) -> tuple[str, str]:
@@ -547,7 +623,7 @@ class DepSlm:
 
     @staticmethod
     def solve(p: Params) -> float:
-        return (p["cost"] - p["salvage"]) / p["life"]
+        return step(f"Yearly depreciation = (cost - residual value) / {p['life']} years", (p["cost"] - p["salvage"]) / p["life"])
 
     @staticmethod
     def render(p: Params, rng: random.Random) -> tuple[str, str]:
@@ -568,8 +644,13 @@ class DepWdv:
 
     @staticmethod
     def solve(p: Params) -> float:
-        wdv = p["cost"] * (1 - p["rate"] / 100) ** (p["years"] - 1)
-        return wdv * (1 - p["rate"] / 100) if p["ask"] == "book" else wdv * p["rate"] / 100
+        wdv = step(
+            f"Book value at the start of year {p['years']} = cost x (1 - {p['rate']}%)^{p['years'] - 1}",
+            p["cost"] * (1 - p["rate"] / 100) ** (p["years"] - 1),
+        )
+        if p["ask"] == "book":
+            return step(f"Book value at the end of year {p['years']} = opening value x (1 - {p['rate']}%)", wdv * (1 - p["rate"] / 100))
+        return step(f"Depreciation for year {p['years']} = opening value x {p['rate']}%", wdv * p["rate"] / 100)
 
     @staticmethod
     def render(p: Params, rng: random.Random) -> tuple[str, str]:
@@ -598,11 +679,15 @@ class DepItBlock:
 
     @staticmethod
     def solve(p: Params) -> float:
-        full = p["opening"] + p["add1"] - p["sale"]
+        full = step("Opening block + addition used 180 days or more - sale proceeds", p["opening"] + p["add1"] - p["sale"])
         r = p["rate"] / 100
         if full < 0:
-            return p["add2"] * r / 2
-        return full * r + p["add2"] * r / 2
+            return step(
+                f"That amount is negative, so only the short-use addition gets half the rate: {p['rate'] / 2:g}%", p["add2"] * r / 2
+            )
+        a = step(f"Full-rate depreciation on that amount at {p['rate']}%", full * r)
+        b = step(f"Addition used under 180 days gets half the rate: {p['rate'] / 2:g}%", p["add2"] * r / 2)
+        return step("Total depreciation on the block", a + b)
 
     @staticmethod
     def render(p: Params, rng: random.Random) -> tuple[str, str]:
@@ -671,7 +756,7 @@ def _ratio_template(key: str) -> None:
 
         @staticmethod
         def solve(p: Params) -> float:
-            return fn(p)
+            return step(f"{label[0].upper()}{label[1:]}, from the statement figures", fn(p))
 
         @staticmethod
         def render(p: Params, rng: random.Random) -> tuple[str, str]:
@@ -714,7 +799,10 @@ class IndAs116:
     @staticmethod
     def solve(p: Params) -> float:
         r = p["rate"] / 100
-        return p["payment"] * (1 - (1 + r) ** -p["years"]) / r
+        return step(
+            f"Lease liability = present value of {p['years']} yearly payments at {p['rate']}%: payment x (1 - (1+r)^-n) / r",
+            p["payment"] * (1 - (1 + r) ** -p["years"]) / r,
+        )
 
     @staticmethod
     def render(p: Params, rng: random.Random) -> tuple[str, str]:
@@ -733,8 +821,8 @@ class IndAs116Interest:
     def solve(p: Params) -> float:
         liab = IndAs116.solve(p)
         r = p["rate"] / 100
-        liab_after_1 = liab * (1 + r) - p["payment"]
-        return liab_after_1 * r
+        liab_after_1 = step(f"Liability after year 1 = liability x (1 + {p['rate']}%) - payment", liab * (1 + r) - p["payment"])
+        return step(f"Interest for year 2 = liability after year 1 x {p['rate']}%", liab_after_1 * r)
 
     @staticmethod
     def render(p: Params, rng: random.Random) -> tuple[str, str]:
@@ -757,7 +845,8 @@ class IndAs115:
 
     @staticmethod
     def solve(p: Params) -> float:
-        return p["price"] * p["ssp"][p["ask"]] / sum(p["ssp"])
+        total = step("Sum of stand-alone selling prices", sum(p["ssp"]))
+        return step("Share of the contract price = price x this item's stand-alone price / sum", p["price"] * p["ssp"][p["ask"]] / total)
 
     @staticmethod
     def render(p: Params, rng: random.Random) -> tuple[str, str]:
@@ -781,7 +870,11 @@ class IndAs2:
 
     @staticmethod
     def solve(p: Params) -> float:
-        return sum(min(c, sp - sc) for c, sp, sc in p["items"])
+        values = [
+            step(f"Item {i + 1}: lower of cost {inr(c)} and net realisable value {inr(sp - sc)}", min(c, sp - sc))
+            for i, (c, sp, sc) in enumerate(p["items"])
+        ]
+        return step("Inventory value = sum over items", sum(values))
 
     @staticmethod
     def render(p: Params, rng: random.Random) -> tuple[str, str]:
@@ -808,7 +901,9 @@ class IndAs109:
 
     @staticmethod
     def solve(p: Params) -> float:
-        return p["cost"] * (1 + p["eir"] / 100) - p["face"] * p["coupon"] / 100
+        step(f"Interest income at the effective rate = cost x {p['eir']}%", p["cost"] * p["eir"] / 100)
+        step(f"Cash coupon received = face value x {p['coupon']}%", p["face"] * p["coupon"] / 100)
+        return step("Carrying amount = cost + interest income - coupon", p["cost"] * (1 + p["eir"] / 100) - p["face"] * p["coupon"] / 100)
 
     @staticmethod
     def render(p: Params, rng: random.Random) -> tuple[str, str]:
@@ -842,8 +937,14 @@ class Gstr2bRecon:
 
     @staticmethod
     def solve(p: Params) -> float:
-        eligible = sum(min(x["books"], x["gstr2b"]) for x in p["invoices"])
-        return eligible if p["ask"] == "eligible" else sum(x["books"] for x in p["invoices"]) - eligible
+        eligible = step(
+            "Eligible input tax credit = for each invoice, the lower of the books and GSTR-2B amounts",
+            sum(min(x["books"], x["gstr2b"]) for x in p["invoices"]),
+        )
+        if p["ask"] == "eligible":
+            return eligible
+        books = step("Input tax credit claimed in the books", sum(x["books"] for x in p["invoices"]))
+        return step("Credit at risk = claimed in books - eligible", books - eligible)
 
     @staticmethod
     def render(p: Params, rng: random.Random) -> tuple[str, str]:
@@ -875,7 +976,9 @@ class Gstr13bDiff:
 
     @staticmethod
     def solve(p: Params) -> float:
-        return sum(p["gstr1"]) - sum(p["gstr3b"])
+        a = step("Tax declared on sales in GSTR-1", sum(p["gstr1"]))
+        b = step("Tax paid in GSTR-3B", sum(p["gstr3b"]))
+        return step("Shortfall = GSTR-1 - GSTR-3B", a - b)
 
     @staticmethod
     def render(p: Params, rng: random.Random) -> tuple[str, str]:
@@ -893,7 +996,7 @@ class GstrInterest:
 
     @staticmethod
     def solve(p: Params) -> float:
-        return p["short"] * 0.18 * p["days"] / 365
+        return step(f"Interest = shortfall x 18% a year x {p['days']} days / 365", p["short"] * 0.18 * p["days"] / 365)
 
     @staticmethod
     def render(p: Params, rng: random.Random) -> tuple[str, str]:

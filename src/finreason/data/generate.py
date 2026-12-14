@@ -10,7 +10,7 @@ from pathlib import Path
 from typing import Any
 
 from finreason.data import rules
-from finreason.data.templates import CATEGORIES, TEMPLATES
+from finreason.data.templates import CATEGORIES, TEMPLATES, worked_solution
 
 SEED = 2025
 PER_CATEGORY = 50
@@ -35,6 +35,7 @@ def make_item(name: str, rng: random.Random, idx: int) -> dict[str, Any]:
         "source_url": rules.SOURCES[t.source_key],
         "template": name,
         "params": params,
+        "steps": worked_solution(name, params),
     }
 
 

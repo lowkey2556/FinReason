@@ -15,7 +15,7 @@ import jsonschema
 
 from finreason.agent.calculator import calculate
 from finreason.data.io import ITEM_SCHEMA, load_split
-from finreason.data.templates import TEMPLATES
+from finreason.data.templates import TEMPLATES, worked_solution
 
 EXPECTED = {"train": 250, "val": 50, "test": 100, "handcrafted": 40}
 
@@ -46,6 +46,10 @@ def main() -> int:
             got = recompute(it)
             if not math.isclose(got, it["gold_answer"], rel_tol=1e-6, abs_tol=1e-3):
                 errors.append(f"{it['id']}: gold {it['gold_answer']} != recomputed {got}")
+            if it["template"] != "handcrafted" and it.get("steps") != worked_solution(it["template"], it["params"]):
+                errors.append(f"{it['id']}: worked solution steps are missing or stale")
+            elif it["template"] != "handcrafted" and not math.isclose(it["steps"][-1]["value"], it["gold_answer"], abs_tol=1e-3):
+                errors.append(f"{it['id']}: last worked step does not equal the gold answer")
             if it["template"] == "handcrafted" and not it.get("solution"):
                 errors.append(f"{it['id']}: handcrafted item has no worked solution")
 
