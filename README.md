@@ -45,7 +45,7 @@ Big AI models are good at maths but expensive to run. We asked whether a **small
 <!-- RESULTS:START -->
 | Model | What it is | Accuracy (95% CI) | Format valid | Avg tokens | p50 latency | Cost / 1k Q |
 |---|---|---|---|---|---|---|
-| Small model, trained by trial and reward<br><sub>`grpo_small`</sub> | 1.5B + SFT + GRPO | Not run yet | | | | |
+| Small model, trained by trial and reward<br><sub>`grpo_small`</sub> | 1.5B + SFT + GRPO | **37.1%** (29.3%–45.7%) | 98.6% | 297 | 24.8 s | $0.150 |
 | Small model, taught with examples<br><sub>`sft_small`</sub> | 1.5B + LoRA SFT | **34.3%** (26.4%–42.1%) | 95.0% | 363 | 47.2 s | $0.312 |
 | Small model + calculator tool<br><sub>`agent_small_mcp`</sub> | 1.5B + MCP calculator tools | **6.4%** (2.9%–10.7%) | 50.7% | 194 | 31.6 s | $0.273 |
 | Trained model, compressed<br><sub>`grpo_small_int4`</sub> | GRPO model, 4-bit serving | Not run yet | | | | |
@@ -64,7 +64,7 @@ Big AI models are good at maths but expensive to run. We asked whether a **small
 
 <!-- BULLETS:START -->
 - Built IndiaFinBench, a 440-question Indian tax and finance benchmark (GST, TDS, income tax, Ind AS) with programmatically verified gold answers and rules frozen to official CBIC and Income Tax Department sources.
-- Post-trained Qwen2.5-1.5B with LoRA SFT + GRPO, lifting accuracy from {base_small_acc} to {grpo_small_acc} ({grpo_delta_pts} pts) versus {base_large_acc} for a 7B model. *(pending real results)*
+- Post-trained Qwen2.5-1.5B with LoRA SFT + GRPO, lifting accuracy from 18.6% to 37.1% (+18.6 pts) versus 53.6% for a 7B model.
 - Compared post-training with tool use: the same 1.5B model calling an MCP calculator scored 6.4%.
 - Served the tuned model with 4-bit weights at {int4_acc} accuracy, {int4_p50} p50 latency and an estimated {int4_cost} per 1k questions on a T4. *(pending real results)*
 <!-- BULLETS:END -->

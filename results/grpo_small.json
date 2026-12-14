@@ -1,0 +1,1505 @@
+{
+ "schema_version": "1.0",
+ "system": "grpo_small",
+ "is_smoke": false,
+ "label": "Real run",
+ "model": "/kaggle/working/outputs/grpo/merged",
+ "adapter": null,
+ "backend": "hf",
+ "created_at": "2026-12-14T14:32:24+00:00",
+ "hardware": "Kaggle T4 (1 GPU per run)",
+ "split": "eval",
+ "config": {
+  "system": "grpo_small",
+  "backend": "hf",
+  "model": "/kaggle/working/outputs/grpo/merged",
+  "adapter": null,
+  "load_in_4bit": false,
+  "quantization": null,
+  "data": "/kaggle/working/data",
+  "split": "eval",
+  "limit": null,
+  "batch_size": 16,
+  "max_new_tokens": 768,
+  "hardware": "Kaggle T4 (1 GPU per run)",
+  "gpu_hourly_usd": 0.35,
+  "judge": false,
+  "out": "/kaggle/working/results/grpo_small.json",
+  "no_wandb": false,
+  "smoke": false
+ },
+ "pricing_assumption": "Cost = assumed accelerator price x measured wall time. The price is an assumption passed with --gpu-hourly-usd (default USD 0.35 per T4 GPU-hour; check current rates at https://cloud.google.com/products/compute/gpus-pricing). GPU time only, excludes CPU/RAM/storage.",
+ "metrics": {
+  "n": 140,
+  "accuracy": 0.37142857142857144,
+  "accuracy_ci95": [
+   0.292857,
+   0.457143
+  ],
+  "ci_method": "percentile bootstrap over questions, 1000 resamples, seed 2025",
+  "format_valid_rate": 0.9857142857142858,
+  "by_category": {
+   "depreciation": {
+    "n": 17,
+    "accuracy": 0.5882352941176471
+   },
+   "gst_computation": {
+    "n": 17,
+    "accuracy": 0.5294117647058824
+   },
+   "gstr_reconciliation": {
+    "n": 17,
+    "accuracy": 0.29411764705882354
+   },
+   "income_tax": {
+    "n": 17,
+    "accuracy": 0.0
+   },
+   "ind_as": {
+    "n": 18,
+    "accuracy": 0.3888888888888889
+   },
+   "interest_emi": {
+    "n": 18,
+    "accuracy": 0.05555555555555555
+   },
+   "ratio_analysis": {
+    "n": 18,
+    "accuracy": 0.7222222222222222
+   },
+   "tds": {
+    "n": 18,
+    "accuracy": 0.3888888888888889
+   }
+  },
+  "by_difficulty": {
+   "easy": {
+    "n": 25,
+    "accuracy": 0.6
+   },
+   "hard": {
+    "n": 66,
+    "accuracy": 0.24242424242424243
+   },
+   "med": {
+    "n": 49,
+    "accuracy": 0.42857142857142855
+   }
+  },
+  "avg_output_tokens": 297.15714285714284,
+  "latency_p50_s": 24.7527,
+  "latency_p95_s": 34.4062,
+  "wall_time_s": 216.18021158400006,
+  "throughput_qps": 0.6476078405798067,
+  "cost_per_1k_usd": 0.15012514693333337,
+  "error_taxonomy": {
+   "wrong_extraction": 0,
+   "wrong_formula_or_rule": 75,
+   "arithmetic_slip": 11,
+   "format_failure": 2,
+   "refused_or_no_answer": 0
+  }
+ },
+ "predictions": [
+  {
+   "id": "ifb-depreciation-031",
+   "output": "To calculate the annual depreciation under the straight-line method, we use the formula:\n\n\\[ \\text{Annual Depreciation} = \\frac{\\text{Cost} - \\text{Residual Value}}{\\text{Useful Life}} \\]\n\nGiven:\n- Cost of the van = Rs 22,44,000\n- Residual value = Rs 2,24,400\n- Useful life = 10 years\n\nPlugging in the values:\n\n\\[ \\text{Annual Depreciation} = \\frac{22,44,000 - 2,24,400}{10} \\]\n\\[ \\text{Annual Depreciation} = \\frac{20,19,600}{10} \\]\n\\[ \\text{Annual Depreciation} = 2,01,960 \\]\n\nANSWER: 201960",
+   "pred": 201960.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 199,
+   "latency_s": 34.4062
+  },
+  {
+   "id": "ifb-depreciation-033",
+   "output": "Step 1: Calculate the total cost of the asset used during the year.\nTotal cost = Opening WDV + Addition on 5 Jan 2026 - Sale proceeds\nTotal cost = 31,28,000 + 12,00,000 - 1,36,000 = 31,90,000\n\nStep 2: Determine if any part of the asset was used before 180 days.\nSince the asset was put to use on January 5, 2026, it was used for more than 180 days.\n\nStep 3: Apply the half-rate for assets used after 180 days.\nDepreciation rate = 40% / 2 = 20%\n\nStep 4: Calculate the depreciation expense for the year.\nDepreciation expense = Total cost * Depreciation rate\nDepreciation expense = 31,90,000 * 20% = 6,38,000\n\nANSWER: 638000",
+   "pred": 638000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 235,
+   "latency_s": 29.5738
+  },
+  {
+   "id": "ifb-depreciation-041",
+   "output": "To find the book value at the end of year 4, we need to apply the depreciation rate of 20% each year on the remaining book value from the previous year.\n\nInitial cost = Rs 26,93,000\n\nYear 1 Depreciation = 20% of 26,93,000 = 0.20 * 26,93,000 = Rs 5,38,600\nBook Value at the end of Year 1 = 26,93,000 - 5,38,600 = Rs 21,54,400\n\nYear 2 Depreciation = 20% of 21,54,400 = 0.20 * 21,54,400 = Rs 4,30,880\nBook Value at the end of Year 2 = 21,54,400 - 4,30,880 = Rs 17,23,520\n\nYear 3 Depreciation = 20% of 17,23,520 = 0.20 * 17,23,520 = Rs 3,44,704\nBook Value at the end of Year 3 = 17,23,520 - 3,44,704 = Rs 13,78,816\n\nYear 4 Depreciation = 20% of 13,78,816 = 0.20 * 13,78,816 = Rs 2,75,763.2\nBook Value at the end of Year 4 = 13,78,816 - 2,75,763.2 = Rs 11,03,052.8\n\nANSWER: 1103052",
+   "pred": 1103052.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 446,
+   "latency_s": 20.9674
+  },
+  {
+   "id": "ifb-depreciation-038",
+   "output": "To find the depreciation charge for year 4, we need to follow these steps:\n\n1. Calculate the depreciation for each year.\n2. Subtract the previous year's depreciation from the current year's book value to get the new book value.\n3. Repeat until year 4.\n\nLet's start with the initial cost of the equipment:\nInitial Cost = Rs 21,75,000\n\nDepreciation Rate = 10%\n\nYear 1 Depreciation:\n\\[ \\text{Depreciation Year 1} = 21,75,000 \\times \\frac{10}{100} = 2,17,500 \\]\n\nBook Value after Year 1:\n\\[ \\text{Book Value Year 1} = 21,75,000 - 2,17,500 = 19,57,500 \\]\n\nYear 2 Depreciation:\n\\[ \\text{Depreciation Year 2} = 19,57,500 \\times \\frac{10}{100} = 1,95,750 \\]\n\nBook Value after Year 2:\n\\[ \\text{Book Value Year 2} = 19,57,500 - 1,95,750 = 17,61,750 \\]\n\nYear 3 Depreciation:\n\\[ \\text{Depreciation Year 3} = 17,61,750 \\times \\frac{10}{100} = 1,76,175 \\]\n\nBook Value after Year 3:\n\\[ \\text{Book Value Year 3} = 17,61,750 - 1,76,175 = 15,85,575 \\]\n\nYear 4 Depreciation:\n\\[ \\text{Depreciation Year 4} = 15,85,575 \\times \\frac{10}{100} = 1,58,557.5 \\]\n\nSince the depreciation rate is typically rounded to the nearest rupee, we round 1,58,557.5 to 1,58,558.\n\nANSWER: 158558",
+   "pred": 158558.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 506,
+   "latency_s": 20.9674
+  },
+  {
+   "id": "ifb-depreciation-010",
+   "output": "To calculate the annual depreciation under the straight-line method, we use the formula:\n\n\\[ \\text{Annual Depreciation} = \\frac{\\text{Cost} - \\text{Residual Value}}{\\text{Useful Life}} \\]\n\nGiven:\n- Cost of the van = Rs 49,11,000\n- Residual value = Rs 0\n- Useful life = 10 years\n\nPlugging in the values:\n\n\\[ \\text{Annual Depreciation} = \\frac{49,11,000 - 0}{10} = \\frac{49,11,000}{10} = 4,91,100 \\]\n\nANSWER: 491100",
+   "pred": 491100.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 163,
+   "latency_s": 20.9674
+  },
+  {
+   "id": "ifb-depreciation-003",
+   "output": "Step 1: Calculate the total addition on 10 June 2025.\nTotal addition = Rs 2,53,000\n\nStep 2: Calculate the total addition on 5 January 2026.\nTotal addition = Rs 8,92,000\n\nStep 3: Calculate the net addition after considering the sale proceeds.\nNet addition = Total addition - Sale proceeds\nNet addition = Rs 2,53,000 + Rs 8,92,000 - Rs 25,000\nNet addition = Rs 11,10,000\n\nStep 4: Determine if any part of the net addition qualifies for half-rate treatment.\nSince the asset was used for less than 180 days, it qualifies for half the normal rate.\n\nStep 5: Calculate the half-rate depreciation.\nHalf-rate depreciation = Net addition * 15% / 2\nHalf-rate depreciation = Rs 11,10,000 * 0.15 / 2\nHalf-rate depreciation = Rs 6,75,000\n\nANSWER: 675000",
+   "pred": 675000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 253,
+   "latency_s": 24.8122
+  },
+  {
+   "id": "ifb-depreciation-030",
+   "output": "Step 1: Calculate the opening WDV after additions.\nOpening WDV = 36,46,000 + 13,07,000 = 49,53,000\n\nStep 2: Determine if any part of the asset was used before 180 days.\nSince the asset was put to use on January 5, 2026, it was not used before 180 days.\n\nStep 3: Apply the half-rate for assets used less than 180 days.\nDepreciation rate = 15 / 2 = 7.5%\n\nStep 4: Calculate the depreciation for the period from April 1, 2025, to December 31, 2025.\nNumber of months = 12 - 4 = 8\n\nDepreciation for 2025-26 = 49,53,000 * 7.5 / 100 * 8 = 2,74,725\n\nANSWER: 274725",
+   "pred": 274725.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 239,
+   "latency_s": 29.5738
+  },
+  {
+   "id": "ifb-depreciation-013",
+   "output": "To calculate the annual depreciation under the straight-line method, we use the formula:\n\n\\[ \\text{Annual Depreciation} = \\frac{\\text{Cost} - \\text{Residual Value}}{\\text{Useful Life}} \\]\n\nGiven:\n- Cost of the van = Rs 23,58,000\n- Residual value = Rs 2,35,800\n- Useful life = 10 years\n\nPlugging in the values:\n\n\\[ \\text{Annual Depreciation} = \\frac{23,58,000 - 2,35,800}{10} \\]\n\\[ \\text{Annual Depreciation} = \\frac{21,22,200}{10} \\]\n\\[ \\text{Annual Depreciation} = 2,12,220 \\]\n\nANSWER: 212220",
+   "pred": 212220.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 199,
+   "latency_s": 34.4062
+  },
+  {
+   "id": "ifb-depreciation-044",
+   "output": "To find the book value at the end of year 3, we need to apply the depreciation rate of 15% each year on the remaining book value from the previous year.\n\nInitial cost = Rs 30,04,000\n\n**Year 1 Depreciation:**\nDepreciation = 15% of 30,04,000 = 0.15 * 30,04,000 = Rs 4,50,600\n\nBook Value at the end of Year 1 = Initial Cost - Depreciation\n= 30,04,000 - 4,50,600 = Rs 25,53,400\n\n**Year 2 Depreciation:**\nDepreciation = 15% of 25,53,400 = 0.15 * 25,53,400 = Rs 3,82,990\n\nBook Value at the end of Year 2 = Book Value at the end of Year 1 - Depreciation\n= 25,53,400 - 3,82,990 = Rs 21,70,410\n\n**Year 3 Depreciation:**\nDepreciation = 15% of 21,70,410 = 0.15 * 21,70,410 = Rs 3,25,561.5\n\nBook Value at the end of Year 3 = Book Value at the end of Year 2 - Depreciation\n= 21,70,410 - 3,25,561.5 = Rs 18,44,848.5\n\nSince the question asks for the book value in INR without any rounding or currency conversion, we can present it as:\n\nANSWER: 1844849",
+   "pred": 1844849.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 432,
+   "latency_s": 20.9674
+  },
+  {
+   "id": "ifb-depreciation-046",
+   "output": "To calculate the annual depreciation under the straight-line method, we use the formula:\n\n\\[ \\text{Annual Depreciation} = \\frac{\\text{Cost} - \\text{Residual Value}}{\\text{Useful Life}} \\]\n\nGiven:\n- Cost of the generator = Rs 20,40,000\n- Residual value = Rs 2,04,000\n- Useful life = 5 years\n\nPlugging in the values:\n\n\\[ \\text{Annual Depreciation} = \\frac{20,40,000 - 2,04,000}{5} \\]\n\\[ \\text{Annual Depreciation} = \\frac{18,36,000}{5} \\]\n\\[ \\text{Annual Depreciation} = 3,67,200 \\]\n\nANSWER: 367200",
+   "pred": 367200.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 196,
+   "latency_s": 20.9674
+  },
+  {
+   "id": "ifb-depreciation-018",
+   "output": "Step 1: Calculate the opening WDV after adding the addition on 10 June 2025.\nOpening WDV = 27,88,000 + 9,58,000 = 37,46,000\n\nStep 2: Determine if any assets were sold during the year.\nSince there was no mention of any sale, we assume none were sold.\n\nStep 3: Calculate the total cost of the block for depreciation purposes.\nTotal cost = Opening WDV + Addition on 5 January 2026 = 37,46,000 + 12,23,000 = 49,69,000\n\nStep 4: Apply the 15% tax rate since it's for less than 180 days.\nDepreciation = Total cost * Tax rate = 49,69,000 * 15/100 = 7,45,350\n\nANSWER: 745350",
+   "pred": 745350.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 229,
+   "latency_s": 24.8122
+  },
+  {
+   "id": "ifb-depreciation-002",
+   "output": "To find the book value at the end of year 2, we need to follow these steps:\n\n1. Calculate the depreciation for the first year.\n2. Subtract the first year's depreciation from the original cost to get the book value at the end of year 1.\n3. Calculate the depreciation for the second year based on the book value at the end of year 1.\n4. Subtract the second year's depreciation from the book value at the end of year 1 to get the book value at the end of year 2.\n\nLet's go through each step:\n\n1. Depreciation for the first year:\n   \\[\n   \\text{Depreciation} = 9,00,000 \\times \\frac{10}{100} = 90,000\n   \\]\n\n2. Book value at the end of year 1:\n   \\[\n   \\text{Book value at end of year 1} = 9,00,000 - 90,000 = 8,10,000\n   \\]\n\n3. Depreciation for the second year:\n   \\[\n   \\text{Depreciation} = 8,10,000 \\times \\frac{10}{100} = 81,000\n   \\]\n\n4. Book value at the end of year 2:\n   \\[\n   \\text{Book value at end of year 2} = 8,10,000 - 81,000 = 7,29,000\n   \\]\n\nANSWER: 729000",
+   "pred": 729000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 357,
+   "latency_s": 20.9674
+  },
+  {
+   "id": "ifb-gst_computation-023",
+   "output": "Step 1: Calculate the GST amount.\nGST = Taxable Value × GST Rate\nGST = 19,20,800 × 5/100\nGST = 96,040\n\nANSWER: 96040",
+   "pred": 96040.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 58,
+   "latency_s": 25.087
+  },
+  {
+   "id": "ifb-gst_computation-035",
+   "output": "To find the total invoice value including GST, we need to calculate the amount of GST and then add it to the taxable value.\n\n1. Calculate the GST amount:\n   \\[\n   \\text{GST Amount} = \\text{Taxable Value} \\times \\text{GST Rate}\n   \\]\n   \\[\n   \\text{GST Amount} = 5,52,800 \\times 5\\% = 5,52,800 \\times 0.05 = 27,640\n   \\]\n\n2. Add the GST amount to the taxable value to get the total invoice value:\n   \\[\n   \\text{Total Invoice Value} = \\text{Taxable Value} + \\text{GST Amount}\n   \\]\n   \\[\n   \\text{Total Invoice Value} = 5,52,800 + 27,640 = 5,70,440\n   \\]\n\nANSWER: 570440",
+   "pred": 570440.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 217,
+   "latency_s": 25.087
+  },
+  {
+   "id": "ifb-gst_computation-009",
+   "output": "First, we need to calculate the total taxable supply before considering any input tax credit (ITC).\n\nTotal taxable supply = Inter-state taxable outward supplies + Intra-state taxable outward supplies\nTotal taxable supply = Rs 13,24,000 + Rs 26,71,000 = Rs 39,95,000\n\nNext, we apply the applicable rate of 18% on this total taxable supply.\n\nGST payable = Total taxable supply * Rate\nGST payable = Rs 39,95,000 * 18/100 = Rs 7,19,100\n\nNow, we subtract the available Input Tax Credit (ITC) from the GST payable to find the net GST payable.\n\nNet GST payable = GST payable - Eligible ITC - Eligible ITC\nNet GST payable = Rs 7,19,100 - Rs 4,229 - Rs 66,767 - Rs 66,767 = Rs 6,43,566\n\nTherefore, the total GST payable in cash for the month is:\n\nANSWER: 643566",
+   "pred": 643566.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 255,
+   "latency_s": 20.106
+  },
+  {
+   "id": "ifb-gst_computation-017",
+   "output": "To find the total invoice value including GST, we need to calculate the amount of GST and then add it to the taxable value.\n\nStep 1: Calculate the GST amount.\nGST Rate = 18%\nTaxable Value = Rs 8,00,200\n\nGST Amount = Taxable Value × GST Rate\nGST Amount = 8,00,200 × 18/100\nGST Amount = 8,00,200 × 0.18\nGST Amount = Rs 1,44,036\n\nStep 2: Calculate the Total Invoice Value Including GST.\nTotal Invoice Value = Taxable Value + GST Amount\nTotal Invoice Value = 8,00,200 + 1,44,036\nTotal Invoice Value = Rs 9,44,236\n\nANSWER: 944236",
+   "pred": 944236.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 194,
+   "latency_s": 25.087
+  },
+  {
+   "id": "ifb-gst_computation-003",
+   "output": "First, calculate the GST on intra-state supplies:\n\\[ \\text{GST on intra-state supplies} = 9,33,000 \\times 5\\% = 46,650 \\]\n\nNext, calculate the GST on inter-state supplies:\n\\[ \\text{GST on inter-state supplies} = 15,40,000 \\times 5\\% = 77,000 \\]\n\nNow, sum up all the GST amounts to find the total GST payable:\n\\[ \\text{Total GST payable} = 46,650 + 77,000 = 123,650 \\]\n\nSince each ITC head is fully utilisable against its own liability, we need to subtract the eligible ITC from the total GST payable.\n\nEligible ITC for IGST:\n\\[ \\text{IGST ITC} = 4,699 \\]\nEligible ITC for CGST:\n\\[ \\text{CGST ITC} = 16,436 \\]\nEligible ITC for SGST:\n\\[ \\text{SGST ITC} = 16,436 \\]\n\nTotal ITC available:\n\\[ \\text{Total ITC} = 4,699 + 16,436 + 16,436 = 37,561 \\]\n\nSubtract the total ITC from the total GST payable:\n\\[ \\text{Net GST payable} = 123,650 - 37,561 = 86,089 \\]\n\nANSWER: 86089",
+   "pred": 86089.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 357,
+   "latency_s": 20.106
+  },
+  {
+   "id": "ifb-gst_computation-011",
+   "output": "To find the total invoice value including GST, we need to calculate the amount of GST and then add it to the taxable value.\n\nStep 1: Calculate the GST amount.\nGST Amount = Taxable Value × GST Rate\nGST Amount = 1,43,300 × 18/100\nGST Amount = 25,794\n\nStep 2: Add the GST amount to the taxable value to get the total invoice value.\nTotal Invoice Value = Taxable Value + GST Amount\nTotal Invoice Value = 1,43,300 + 25,794\nTotal Invoice Value = 1,69,094\n\nANSWER: 169094",
+   "pred": 169094.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 154,
+   "latency_s": 25.087
+  },
+  {
+   "id": "ifb-gst_computation-020",
+   "output": "To find the total invoice value including GST, we need to calculate the GST amount first and then add it to the taxable value.\n\nStep 1: Calculate the GST amount.\nGST Rate = 18%\nTaxable Value = Rs 10,63,100\n\nGST Amount = Taxable Value × GST Rate\nGST Amount = 10,63,100 × 18/100\nGST Amount = 1,91,758\n\nStep 2: Calculate the Total Invoice Value Including GST.\nTotal Invoice Value = Taxable Value + GST Amount\nTotal Invoice Value = 10,63,100 + 1,91,758\nTotal Invoice Value = 12,54,858\n\nANSWER: 1254858",
+   "pred": 1254858.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 178,
+   "latency_s": 25.087
+  },
+  {
+   "id": "ifb-gst_computation-047",
+   "output": "To calculate the Central Goods and Services Tax (CGST) amount charged on the invoice, we use the following formula:\n\n\\[ \\text{CGST Amount} = \\left( \\frac{\\text{Taxable Value}}{2} \\right) \\times \\text{GST Rate} \\]\n\nGiven:\n- Taxable Value = Rs 9,80,700\n- GST Rate = 40% or 0.40\n\nFirst, calculate half of the taxable value:\n\n\\[ \\frac{9,80,700}{2} = 4,90,350 \\]\n\nThen, multiply this amount by the GST rate:\n\n\\[ 4,90,350 \\times 0.40 = 1,96,140 \\]\n\nTherefore, the CGST amount charged on the invoice is:\n\nANSWER: 196140",
+   "pred": 196140.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 192,
+   "latency_s": 25.087
+  },
+  {
+   "id": "ifb-gst_computation-001",
+   "output": "First, calculate the total fees before discount:\n\\[ \\text{Total fees} = 27500 + 84500 + 57500 + 91000 = 266500 \\]\n\nNext, apply the 10% discount:\n\\[ \\text{Discounted amount} = 266500 \\times \\frac{10}{100} = 26650 \\]\n\\[ \\text{Total fees after discount} = 266500 - 26650 = 239850 \\]\n\nSince the service is taxed under reverse charge at 18%, we need to find the SGST component of this rate. However, since the question asks for the SGST that the recipient must pay, and assuming the entire tax burden is shared equally between SGST and CGST due to the nature of reverse charge transactions, each would bear half of the 18%.\n\nThus, the SGST the recipient pays is:\n\\[ \\text{SGST per unit} = \\frac{18}{2} = 9 \\]\n\nTherefore, the final answer is:\nANSWER: 9",
+   "pred": 9.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 256,
+   "latency_s": 29.5738
+  },
+  {
+   "id": "ifb-gst_computation-048",
+   "output": "First, we need to calculate the total taxable value of all outward supplies.\n\nIntra-state taxable outward supplies = Rs 2,61,000\nInter-state taxable outward supplies = Rs 19,99,000\n\nTotal taxable value = Rs 2,61,000 + Rs 19,99,000 = Rs 22,60,000\n\nNext, we apply the applicable rates:\n\nGST rate = 18%\n\nGST payable = Total taxable value * GST rate\nGST payable = Rs 22,60,000 * 18/100 = Rs 4,06,800\n\nNow, we subtract the eligible Input Tax Credits (ITC) from the GST payable to find the net GST paid:\n\nEligible ITC - CGST = Rs 6,206\nEligible ITC - IGST = Rs 2,25,800\nEligible ITC - SGST = Rs 6,206\n\nTotal ITC = Rs 6,206 + Rs 2,25,800 + Rs 6,206 = Rs 2,38,212\n\nFinally, we subtract the total ITC from the GST payable to get the net GST paid:\n\nNet GST paid = GST payable - Total ITC\nNet GST paid = Rs 4,06,800 - Rs 2,38,212 = Rs 1,68,588\n\nANSWER: 168588",
+   "pred": 168588.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 347,
+   "latency_s": 20.106
+  },
+  {
+   "id": "ifb-gst_computation-004",
+   "output": "First, calculate the total fees before discount:\n\\[ \\text{Total fees} = 1,05,500 + 1,87,500 = 3,93,000 \\]\n\nNext, apply the 10% discount:\n\\[ \\text{Discount} = 3,93,000 \\times \\frac{10}{100} = 39,300 \\]\n\\[ \\text{Net amount after discount} = 3,93,000 - 39,300 = 3,53,700 \\]\n\nSince the service is taxed under reverse charge at 18%, both SGST and CGST will be half of this rate for each component.\n\nCalculate the SGST for each bill:\nFor Bill 1:\n\\[ \\text{SGST per bill} = 1,05,500 \\times \\frac{18}{100} = 19,490 \\]\nFor Bill 2:\n\\[ \\text{SGST per bill} = 1,87,500 \\times \\frac{18}{100} = 33,150 \\]\n\nTotal SGST for both bills:\n\\[ \\text{Total SGST} = 19,490 + 33,150 = 52,640 \\]\n\nANSWER: 52640",
+   "pred": 52640.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 315,
+   "latency_s": 20.106
+  },
+  {
+   "id": "ifb-gst_computation-024",
+   "output": "First, calculate the total eligible input tax credit (ITC) available:\nCGST + IGST + SGST = 1,32,525 + 1,20,841 + 1,32,525 = 3,85,891 INR\n\nNext, determine the total value of all outward supplies:\nIntra-state supplies + Inter-state supplies = 25,83,000 + 13,78,000 = 39,61,000 INR\n\nSince each ITC can be used to offset one unit of supply, the total ITC will cover the entire value of the supplies.\n\nTherefore, the total GST payable in cash for the month is equal to the total value of the supplies:\n\nANSWER: 3961000",
+   "pred": 3961000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 181,
+   "latency_s": 20.106
+  },
+  {
+   "id": "ifb-gstr_reconciliation-036",
+   "output": "For July:\nOutput tax in GSTR-1 = Rs 51,020\nOutput tax paid in GSTR-3B = Rs 51,020\nDifference = Rs 51,020 - Rs 51,020 = Rs 0\n\nFor April:\nOutput tax in GSTR-1 = Rs 8,33,770\nOutput tax paid in GSTR-3B = Rs 8,33,770\nDifference = Rs 8,33,770 - Rs 8,33,770 = Rs 0\n\nFor May:\nOutput tax in GSTR-1 = Rs 5,39,610\nOutput tax paid in GSTR-3B = Rs 5,39,610\nDifference = Rs 5,39,610 - Rs 5,39,610 = Rs 0\n\nTotal short payment of output tax for the quarter:\nRs 0 + Rs 0 + Rs 0 = Rs 0\n\nANSWER: 0",
+   "pred": 0.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 237,
+   "latency_s": 24.7527
+  },
+  {
+   "id": "ifb-gstr_reconciliation-001",
+   "output": "First, we need to identify which invoices have GST as per GSTR-2B but not reflected in the books.\n\nFrom the table:\n- INV-7351 from Sahyadri Logistics has GST as per GSTR-2B but not reflected in the books.\n- INV-1324 from Vindhya Cement Ltd has GST as per GSTR-2B but not reflected in the books.\n\nNow, sum these amounts:\n\nINV-7351: Rs 85,070\nINV-1324: Rs 99,290\n\nTotal ITC that cannot be claimed = Rs 85,070 + Rs 99,290 = Rs 184,360\n\nANSWER: 184360",
+   "pred": 184360.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 171,
+   "latency_s": 24.8122
+  },
+  {
+   "id": "ifb-gstr_reconciliation-020",
+   "output": "To calculate the interest payable on the delayed tax, we use the formula for simple interest:\n\n\\[ \\text{Interest} = \\text{Principal} \\times \\text{Rate} \\times \\text{Time} \\]\n\nGiven:\n- Principal (P) = Rs 4,13,310\n- Rate (R) = 18% per annum\n- Time (T) = 37 days\n\nFirst, convert the rate to a decimal:\n\\[ R = \\frac{18}{100} = 0.18 \\]\n\nNext, convert the time from days to years:\n\\[ T = \\frac{37}{365} \\]\n\nNow, plug these values into the simple interest formula:\n\\[ \\text{Interest} = 4,13,310 \\times 0.18 \\times \\frac{37}{365} \\]\n\nCalculate the interest:\n\\[ \\text{Interest} = 4,13,310 \\times 0.18 \\times 0.099215686 \\]\n\\[ \\text{Interest} = 4,13,310 \\times 0.0179035 \\]\n\\[ \\text{Interest} = 7399.99 \\]\n\nRounding to the nearest rupee:\n\\[ \\text{Interest} = 7400 \\]\n\nANSWER: 7400",
+   "pred": 7400.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 313,
+   "latency_s": 18.8968
+  },
+  {
+   "id": "ifb-gstr_reconciliation-022",
+   "output": "Step 1: Calculate the total ITC from each invoice.\nINV-2520: Rs 34,850\nINV-6031: Rs 50,430\nINV-7792: Rs 96,660\nINV-4144: Not applicable\n\nTotal ITC = Rs 34,850 + Rs 50,430 + Rs 96,660 = Rs 181,940\n\nANSWER: 181940",
+   "pred": 181940.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 123,
+   "latency_s": 24.8122
+  },
+  {
+   "id": "ifb-gstr_reconciliation-043",
+   "output": "Step 1: Calculate the total ITC from Vindhya Cement Ltd.\nINV-3740: Rs 1,96,430\n\nStep 2: Calculate the total ITC from Sahyadri Logistics.\nINV-6531: Rs 49,040\n\nStep 3: Calculate the total ITC from Ganga Steel Works.\nINV-2622: Not reflected, so 0\n\nStep 4: Calculate the total ITC from Saraswati Publishers.\nINV-9303: Rs 1,51,930\n\nStep 5: Calculate the total ITC from Indus Software Services.\nINV-5264: Rs 66,060\n\nStep 6: Calculate the total ITC from Lotus Pharma Ltd.\nINV-5705: Rs 97,590\n\nStep 7: Sum up all the ITC values.\nTotal ITC = 1,96,430 + 49,040 + 0 + 1,51,930 + 66,060 + 97,590 = 5,58,050\n\nANSWER: 558050",
+   "pred": 558050.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 273,
+   "latency_s": 24.8122
+  },
+  {
+   "id": "ifb-gstr_reconciliation-013",
+   "output": "Step 1: 1,91,110 + 6,410 = 1,97,520\nStep 2: 1,97,520 + 6,900 = 2,04,420\nStep 3: 2,04,420 + 1,26,870 = 3,31,290\nStep 4: 3,31,290 + 1,62,930 = 4,94,220\nStep 5: 4,94,220 + 12,510 = 5,06,730\n\nANSWER: 506730",
+   "pred": 506730.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 173,
+   "latency_s": 24.8122
+  },
+  {
+   "id": "ifb-gstr_reconciliation-038",
+   "output": "To calculate the interest payable on the delayed tax, we use the formula for simple interest:\n\n\\[ \\text{Interest} = \\text{Principal} \\times \\text{Rate} \\times \\text{Time} \\]\n\nGiven:\n- Principal (P) = Rs 1,79,010\n- Rate (R) = 18% per annum\n- Time (T) = 129 days\n\nFirst, convert the rate to a decimal:\n\\[ R = \\frac{18}{100} = 0.18 \\]\n\nNext, convert the time from days to years:\n\\[ T = \\frac{129}{365} \\]\n\nNow, plug these values into the simple interest formula:\n\\[ \\text{Interest} = 1,79,010 \\times 0.18 \\times \\frac{129}{365} \\]\n\nCalculate the time factor:\n\\[ \\frac{129}{365} \\approx 0.3548 \\]\n\nThen, compute the interest:\n\\[ \\text{Interest} = 1,79,010 \\times 0.18 \\times 0.3548 \\]\n\\[ \\text{Interest} = 1,79,010 \\times 0.064064 \\]\n\\[ \\text{Interest} \\approx 11,360.04 \\]\n\nTherefore, the interest payable on the delayed tax is approximately Rs 11,360.\n\nANSWER: 11360",
+   "pred": 11360.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 342,
+   "latency_s": 18.8968
+  },
+  {
+   "id": "ifb-gstr_reconciliation-017",
+   "output": "To calculate the interest payable on the delayed tax, we use the formula for simple interest:\n\n\\[ \\text{Interest} = \\text{Principal} \\times \\text{Rate} \\times \\text{Time} \\]\n\nGiven:\n- Principal (P) = Rs 3,02,770\n- Rate (R) = 18% per annum\n- Time (T) = 161 days\n\nFirst, convert the rate to a decimal:\n\\[ R = \\frac{18}{100} = 0.18 \\]\n\nNext, convert the time from days to years:\n\\[ T = \\frac{161}{365} \\approx 0.4419 \\]\n\nNow, plug these values into the simple interest formula:\n\\[ \\text{Interest} = 3,02,770 \\times 0.18 \\times 0.4419 \\]\n\nCalculate the interest:\n\\[ \\text{Interest} = 3,02,770 \\times 0.079542 \\]\n\\[ \\text{Interest} \\approx 24,200 \\]\n\nTherefore, the interest payable on the delayed tax is approximately Rs 24,200.\n\nANSWER: 24200",
+   "pred": 24200.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 280,
+   "latency_s": 18.8968
+  },
+  {
+   "id": "ifb-gstr_reconciliation-035",
+   "output": "To calculate the interest payable on the delayed tax, we use the formula for simple interest:\n\n\\[ \\text{Interest} = \\text{Principal} \\times \\text{Rate} \\times \\text{Time} \\]\n\nGiven:\n- Principal (P) = Rs 1,75,740\n- Rate (R) = 18% per annum\n- Time (T) = 60 days\n\nFirst, convert the rate to a decimal:\n\\[ R = \\frac{18}{100} = 0.18 \\]\n\nNext, convert the time from days to years:\n\\[ T = \\frac{60}{365} \\]\n\nNow, plug these values into the simple interest formula:\n\\[ \\text{Interest} = 1,75,740 \\times 0.18 \\times \\frac{60}{365} \\]\n\nCalculate the time factor:\n\\[ \\frac{60}{365} \\approx 0.164384 \\]\n\nThen multiply all terms together:\n\\[ \\text{Interest} = 1,75,740 \\times 0.18 \\times 0.164384 \\]\n\\[ \\text{Interest} = 1,75,740 \\times 0.0295747 \\]\n\\[ \\text{Interest} \\approx 5,160.07 \\]\n\nTherefore, the interest payable on the delayed tax is approximately Rs 5,160.\n\nANSWER: 5160",
+   "pred": 5160.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 340,
+   "latency_s": 24.7527
+  },
+  {
+   "id": "ifb-gstr_reconciliation-032",
+   "output": "To calculate the interest payable on the delayed tax, we use the formula for simple interest:\n\n\\[ \\text{Interest} = \\text{Principal} \\times \\text{Rate} \\times \\text{Time} \\]\n\nGiven:\n- Principal (P) = Rs 4,65,750\n- Rate (R) = 18% per annum\n- Time (T) = 185 days\n\nFirst, convert the rate to a decimal:\n\\[ R = \\frac{18}{100} = 0.18 \\]\n\nNext, convert the time from days to years:\n\\[ T = \\frac{185}{365} \\approx 0.512821 \\]\n\nNow, plug these values into the simple interest formula:\n\\[ \\text{Interest} = 4,65,750 \\times 0.18 \\times 0.512821 \\]\n\nCalculate the interest:\n\\[ \\text{Interest} = 4,65,750 \\times 0.0923118 \\]\n\\[ \\text{Interest} \\approx 42,300 \\]\n\nTherefore, the interest payable on the delayed tax is approximately Rs 42,300.\n\nANSWER: 42300",
+   "pred": 42300.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 285,
+   "latency_s": 18.8968
+  },
+  {
+   "id": "ifb-gstr_reconciliation-029",
+   "output": "To calculate the interest payable on the delayed tax, we use the formula for simple interest:\n\n\\[ \\text{Interest} = \\text{Principal} \\times \\text{Rate} \\times \\text{Time} \\]\n\nGiven:\n- Principal (P) = Rs 87,680\n- Rate (R) = 18% per annum\n- Time (T) = 73 days\n\nFirst, convert the rate to a decimal:\n\\[ R = \\frac{18}{100} = 0.18 \\]\n\nNext, convert the time from days to years:\n\\[ T = \\frac{73}{365} \\]\n\nNow, plug these values into the simple interest formula:\n\\[ \\text{Interest} = 87,680 \\times 0.18 \\times \\frac{73}{365} \\]\n\nCalculate the time factor:\n\\[ \\frac{73}{365} \\approx 0.2 \\]\n\nThen multiply all terms together:\n\\[ \\text{Interest} = 87,680 \\times 0.18 \\times 0.2 = 87,680 \\times 0.036 = 3,149.28 \\]\n\nTherefore, the interest payable on the delayed tax is approximately Rs 3,149.\n\nANSWER: 3149",
+   "pred": 3149.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 301,
+   "latency_s": 18.8968
+  },
+  {
+   "id": "ifb-gstr_reconciliation-046",
+   "output": "Step 1: Calculate the total ITC from Aarav Textiles Pvt Ltd invoices.\nAarav Textiles Pvt Ltd:\nINV-9870: Rs 1,49,830\nINV-6102: Rs 1,73,540\nTotal for Aarav Textiles Pvt Ltd = Rs 1,49,830 + Rs 1,73,540 = Rs 3,23,370\n\nStep 2: Calculate the total ITC from Ganga Steel Works invoices.\nGanga Steel Works:\nINV-6991: Rs 1,17,010\nINV-5024: Rs 1,61,060\nTotal for Ganga Steel Works = Rs 1,17,010 + Rs 1,61,060 = Rs 2,78,070\n\nStep 3: Sum up all the ITCS.\nTotal ITC = Rs 3,23,370 + Rs 2,78,070 = Rs 6,01,440\n\nANSWER: 601440",
+   "pred": 601440.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 262,
+   "latency_s": 24.8122
+  },
+  {
+   "id": "ifb-income_tax-009",
+   "output": "Step 1: Calculate the taxable income.\nTaxable Income = Gross Salary - Exemptions\nSince there are no exemptions mentioned, we assume it's the full salary.\n\nTaxable Income = Rs 7,55,000\n\nStep 2: Apply the tax rate under section 115BAC.\nTax Rate = 30%\n\nStep 3: Calculate the basic tax before cess.\nBasic Tax = Taxable Income * Tax Rate\nBasic Tax = Rs 7,55,000 * 30/100\nBasic Tax = Rs 2,26,500\n\nStep 4: Calculate the health and education cess.\nCess Rate = 4%\nCess Amount = Basic Tax * Cess Rate\nCess Amount = Rs 2,26,500 * 4/100\nCess Amount = Rs 9,060\n\nStep 5: Calculate the total income tax payable.\nTotal Tax = Basic Tax + Cess Amount\nTotal Tax = Rs 2,26,500 + Rs 9,060\nTotal Tax = Rs 2,35,560\n\nANSWER: 235560",
+   "pred": 235560.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 262,
+   "latency_s": 25.087
+  },
+  {
+   "id": "ifb-income_tax-040",
+   "output": "Step 1: Calculate the taxable income.\nTaxable Income = Gross Salary - Standard Deduction - Investment Eligible Under 80C\nTaxable Income = 13,20,000 - 1,50,000 - 87,000 = 10,83,000\n\nStep 2: Apply the tax rate.\nTax Rate = 4%\n\nStep 3: Calculate the tax before cess.\nTax Before Cess = Taxable Income * Tax Rate\nTax Before Cess = 10,83,000 * 4/100 = 433,200\n\nStep 4: Calculate the cess.\nCess = Tax Before Cess * 4%\nCess = 433,200 * 4/100 = 17,328\n\nStep 5: Calculate the total income tax payable.\nTotal Income Tax Payable = Tax Before Cess + Cess\nTotal Income Tax Payable = 433,200 + 17,328 = 450,528\n\nANSWER: 450528",
+   "pred": 450528.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 256,
+   "latency_s": 17.3883
+  },
+  {
+   "id": "ifb-income_tax-028",
+   "output": "Step 1: Calculate taxable income.\nTaxable Income = Gross Salary - Standard Deduction - Investment Eligible Under 80C\nTaxable Income = 22,95,000 - 1,50,000 - 53,000 = 19,92,000\n\nStep 2: Apply 80C exemption.\nExemption from 80C = 1,50,000\n\nStep 3: Apply 80D exemption.\nExemption from 80D = 25,000\n\nStep 4: Calculate net taxable income after exemptions.\nNet Taxable Income = Taxable Income - Exemptions\nNet Taxable Income = 19,92,000 - 1,50,000 - 25,000 = 18,17,000\n\nStep 5: Calculate tax before cess.\nTax Before Cess = Net Taxable Income * Tax Rate\nAssuming 30% tax rate:\nTax Before Cess = 18,17,000 * 30/100 = 5,45,100\n\nStep 6: Add cess to calculate total tax.\nTotal Tax = Tax Before Cess + Cess\nCess = 5,45,100 * 4/100 = 21,804\nTotal Tax = 5,45,100 + 21,804 = 5,66,904\n\nANSWER: 566904",
+   "pred": 566904.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 354,
+   "latency_s": 17.3883
+  },
+  {
+   "id": "ifb-income_tax-033",
+   "output": "Step 1: Calculate the taxable income.\nTaxable Income = Gross Salary = Rs 39,60,000\n\nStep 2: Apply the slab rate under Section 115BAC.\nThe slab rate for this category is 30%.\n\nStep 3: Calculate the tax before cess.\nTax Before Cess = Taxable Income * Slab Rate\nTax Before Cess = 39,60,000 * 30/100\nTax Before Cess = 11,88,000\n\nStep 4: Calculate the health and education cess.\nCess Rate = 4%\nCess Amount = Tax Before Cess * Cess Rate\nCess Amount = 11,88,000 * 4/100\nCess Amount = 47,520\n\nStep 5: Calculate the total income tax payable.\nTotal Income Tax = Tax Before Cess + Cess Amount\nTotal Income Tax = 11,88,000 + 47,520\nTotal Income Tax = 12,35,520\n\nANSWER: 1235520",
+   "pred": 1235520.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 258,
+   "latency_s": 25.087
+  },
+  {
+   "id": "ifb-income_tax-023",
+   "output": "Step 1: Calculate the tax under the old regime.\nStandard Deduction = Rs 50,000\nTax on Gross Salary = 32,95,000 * 4% = Rs 1,31,800\n\nTotal Tax Under Old Regime = Rs 1,31,800 + Rs 97,000 + Rs 17,500 = Rs 2,46,300\n\nStep 2: Calculate the tax under the new regime.\nStandard Deduction = Rs 75,000\nTax on Gross Salary = 32,95,000 * 4% = Rs 1,31,800\n\nTotal Tax Under New Regime = Rs 1,31,800 + Rs 97,000 + Rs 17,500 = Rs 2,46,300\n\nStep 3: Determine the reduction in tax between the two regimes.\nReduction in Tax = Total Tax Under Old Regime - Total Tax Under New Regime\nReduction in Tax = Rs 2,46,300 - Rs 2,46,300 = Rs 0\n\nANSWER: 0",
+   "pred": 0.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 276,
+   "latency_s": 17.3883
+  },
+  {
+   "id": "ifb-income_tax-043",
+   "output": "Step 1: Calculate the taxable income.\nTaxable Income = Gross Salary - Standard Deduction - Investment Eligible Under 80C\nStandard Deduction = 80C = 1,50,000\nInvestment Eligible Under 80C = 2,07,000\nTaxable Income = 32,65,000 - 1,50,000 - 2,07,000 = 29,08,000\n\nStep 2: Apply the tax rate.\nTax Rate = 4%\n\nStep 3: Calculate the tax before cess.\nTax Before Cess = Taxable Income * Tax Rate\nTax Before Cess = 29,08,000 * 4/100 = 1,16,320\n\nStep 4: Calculate the cess.\nCess = 4% of Tax Before Cess\nCess = 1,16,320 * 4/100 = 46,52.8\n\nStep 5: Calculate the total income tax payable.\nTotal Income Tax Payable = Tax Before Cess + Cess\nTotal Income Tax Payable = 1,16,320 + 46,52.8 = 1,20,972.8\n\nANSWER: 120972",
+   "pred": 120972.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 306,
+   "latency_s": 17.3883
+  },
+  {
+   "id": "ifb-income_tax-037",
+   "output": "Step 1: Calculate the taxable income.\nTaxable Income = Gross Salary - Investment Eligible Under 80C - Health Insurance Premium\nTaxable Income = 8,30,000 - 1,46,000 - 6,000 = 6,79,000\n\nStep 2: Apply the 80C limit.\nSince the taxable income exceeds the 80C limit, we need to apply the full 80C amount.\nTotal Taxable Income After 80C Limit = 6,79,000 + 1,50,000 = 8,29,000\n\nStep 3: Apply the 80D limit.\nHealth Insurance Premium Exemption = 25,000\nNet Taxable Income After 80D Limit = 8,29,000 - 25,000 = 8,04,000\n\nStep 4: Calculate the tax before cess.\nTax Before Cess = Net Taxable Income * Tax Rate\nAssuming the tax rate is 30%, since it's not specified, we use 30% as an example.\nTax Before Cess = 8,04,000 * 30/100 = 2,41,200\n\nStep 5: Add the cess.\nCess = 4%\nCess Amount = 2,41,200 * 4/100 = 9,648\n\nStep 6: Calculate the total income tax payable.\nTotal Income Tax Payable = Tax Before Cess + Cess\nTotal Income Tax Payable = 2,41,200 + 9,648 = 2,50,848\n\nANSWER: 250848",
+   "pred": 250848.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 405,
+   "latency_s": 17.3883
+  },
+  {
+   "id": "ifb-income_tax-019",
+   "output": "Step 1: Calculate taxable income.\nTaxable Income = Gross Salary - Standard Deduction - Investment Eligible Under 80C\nTaxable Income = 37,25,000 - 1,50,000 - 22,000 = 35,53,000\n\nStep 2: Apply tax rate.\nTax Rate = 30%\n\nStep 3: Calculate tax before cess.\nTax Before Cess = Taxable Income * Tax Rate\nTax Before Cess = 35,53,000 * 30/100 = 10,65,900\n\nStep 4: Calculate cess.\nCess = Tax Before Cess * 4%\nCess = 10,65,900 * 4/100 = 42,636\n\nStep 5: Calculate total income tax payable.\nTotal Income Tax Payable = Tax Before Cess + Cess\nTotal Income Tax Payable = 10,65,900 + 42,636 = 11,08,536\n\nANSWER: 1108536",
+   "pred": 1108536.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 262,
+   "latency_s": 17.3883
+  },
+  {
+   "id": "ifb-income_tax-048",
+   "output": "Step 1: Calculate the taxable income.\nTaxable Income = Gross Salary - Exemptions\nExemptions include HRA, PF, etc., which are not provided here. Assuming they qualify for full exemptions:\nTaxable Income = 15,65,000\n\nStep 2: Apply the tax rate under Section 115BAC.\nTax Rate = 30%\n\nStep 3: Calculate the basic tax liability.\nBasic Tax Liability = Taxable Income * Tax Rate\nBasic Tax Liability = 15,65,000 * 30/100 = 4,69,500\n\nStep 4: Calculate the health and education cess.\nHealth and Education Cess = Basic Tax Liability * 4%\nHealth and Education Cess = 4,69,500 * 4/100 = 18,780\n\nStep 5: Calculate the total income tax payable.\nTotal Income Tax Payable = Basic Tax Liability + Health and Education Cess\nTotal Income Tax Payable = 4,69,500 + 18,780 = 4,88,280\n\nANSWER: 488280",
+   "pred": 488280.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 264,
+   "latency_s": 25.087
+  },
+  {
+   "id": "ifb-income_tax-025",
+   "output": "Step 1: Calculate the taxable income.\nTaxable Income = Gross Salary - Standard Deduction - Investment Eligible Under 80C\nStandard Deduction = 80C = 1,50,000\nInvestment Eligible Under 80C = 1,92,000\nTaxable Income = 38,55,000 - 1,50,000 - 1,92,000 = 35,13,000\n\nStep 2: Apply the tax rate.\nTax Rate = 30%\n\nStep 3: Calculate the tax before cess.\nTax Before Cess = Taxable Income * Tax Rate\nTax Before Cess = 35,13,000 * 30/100 = 10,53,900\n\nStep 4: Calculate the cess.\nCess = 4%\nCESS = Tax Before Cess * Cess\nCESS = 10,53,900 * 4/100 = 42,156\n\nStep 5: Calculate the total income tax payable.\nTotal Income Tax Payable = Tax Before Cess + CESS\nTotal Income Tax Payable = 10,53,900 + 42,156 = 10,96,056\n\nANSWER: 1096056",
+   "pred": 1096056.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 312,
+   "latency_s": 17.3883
+  },
+  {
+   "id": "ifb-income_tax-004",
+   "output": "Step 1: Calculate taxable income.\nTaxable Income = Gross Salary - Standard Deduction - Investment Eligible Under 80C\nTaxable Income = 15,60,000 - 1,50,000 - 32,000 = 13,78,000\n\nStep 2: Apply 80C exemption.\nExemption from 80C = 1,50,000\nTaxable Income after Exemption = 13,78,000 - 1,50,000 = 12,28,000\n\nStep 3: Apply 80D exemption.\nExemption from 80D = 25,000\nTaxable Income after Further Exemption = 12,28,000 - 25,000 = 12,03,000\n\nStep 4: Calculate Tax at 30% on remaining amount.\nTax at 30% = 12,03,000 * 30/100 = 3,60,900\n\nStep 5: Add 4% Cess to the tax.\nTotal Tax Payable = 3,60,900 + (3,60,900 * 4/100) = 3,60,900 + 14,436 = 3,75,336\n\nANSWER: 375336",
+   "pred": 375336.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 342,
+   "latency_s": 17.3883
+  },
+  {
+   "id": "ifb-income_tax-035",
+   "output": "Step 1: Calculate the tax under the old regime.\nStandard deduction = Rs 50,000\nTax on 80C investment = 80 * 1000 = Rs 80,000\nTax on 80D premium = 24,000\nTotal tax under old regime = 50,000 + 80,000 + 24,000 = Rs 154,000\n\nStep 2: Calculate the tax under the new regime.\nStandard deduction = Rs 75,000\nTax on 80C investment = 80 * 1000 = Rs 80,000\nTax on 80D premium = 24,000\nTotal tax under new regime = 75,000 + 80,000 + 24,000 = Rs 179,000\n\nStep 3: Calculate the reduction in tax under the new regime.\nReduction in tax = Total tax under old regime - Total tax under new regime\nReduction in tax = 154,000 - 179,000 = -25,000\n\nSince we need the absolute value of the reduction:\nAbsolute reduction in tax = 25,000\n\nANSWER: 25000",
+   "pred": 25000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 309,
+   "latency_s": 17.3883
+  },
+  {
+   "id": "ifb-ind_as-049",
+   "output": "For Item A:\n- Cost = Rs 4,39,000\n- Estimated Selling Price = Rs 5,05,000\n- Estimated Costs to Sell = Rs 16,300\n- Profit on Sale = Estimated Selling Price - Estimated Costs to Sell = Rs 5,05,000 - Rs 16,300 = Rs 4,88,700\n- Inventory Value = Cost + Profit on Sale = Rs 4,39,000 + Rs 4,88,700 = Rs 9,27,700\n\nFor Item B:\n- Cost = Rs 5,39,000\n- Estimated Selling Price = Rs 4,40,000\n- Estimated Costs to Sell = Rs 3,700\n- Profit on Sale = Estimated Selling Price - Estimated Costs to Sell = Rs 4,40,000 - Rs 3,700 = Rs 4,36,300\n- Inventory Value = Cost + Profit on Sale = Rs 5,39,000 + Rs 4,36,300 = Rs 9,75,300\n\nTotal Inventory Value = Rs 9,27,700 + Rs 9,75,300 = Rs 19,02,000\n\nANSWER: 1902000",
+   "pred": 1902000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 322,
+   "latency_s": 24.7527
+  },
+  {
+   "id": "ifb-ind_as-037",
+   "output": "To calculate the interest expense on the lease liability in year 2 under Ind AS 116, we need to follow these steps:\n\n1. **Calculate the Interest Expense for Year 1**:\n   - Annual lease payment = Rs 14,46,000\n   - Incremental borrowing rate = 11%\n   - Interest expense for Year 1 = Annual lease payment * Incremental borrowing rate\n     \\[\n     \\text{Interest expense for Year 1} = 14,46,000 \\times 0.11 = 1,58,060\n     \\]\n\n2. **Calculate the Lease Liability at the Start of Year 2**:\n   - Initial lease liability = Annual lease payment = Rs 14,46,000\n\n3. **Calculate the Interest Expense for Year 2**:\n   - Interest expense for Year 2 = Lease liability at the start of Year 2 * Incremental borrowing rate\n     \\[\n     \\text{Lease liability at the start of Year 2} = 14,46,000\n     \\]\n     \\[\n     \\text{Interest expense for Year 2} = 14,46,000 \\times 0.11 = 1,58,060\n     \\]\n\nTherefore, the interest expense on the lease liability in year 2 is Rs 1,58,060.\n\nANSWER: 158060",
+   "pred": 158060.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 324,
+   "latency_s": 18.8968
+  },
+  {
+   "id": "ifb-ind_as-031",
+   "output": "To determine how much of the transaction price is allocated to the installation service under Ind AS 115, we need to follow these steps:\n\n1. Identify the standalone selling prices of each component:\n   - Hardware: Rs 1,35,000\n   - Support: Rs 1,43,000\n   - Installation Service: Rs 1,84,000\n\n2. Sum up the standalone selling prices to get the total transaction price:\n   Total transaction price = Rs 1,35,000 + Rs 1,43,000 + Rs 1,84,000 = Rs 4,62,000\n\n3. Allocate the transaction price based on the standalone selling prices of each component:\n   - Allocation to Hardware = (1,35,000 / 4,62,000) * 4,23,300 = Rs 1,29,000\n   - Allocation to Support = (1,43,000 / 4,62,000) * 4,23,300 = Rs 1,37,000\n   - Allocation to Installation Service = (1,84,000 / 4,62,000) * 4,23,300 = Rs 1,67,000\n\nTherefore, the amount allocated to the installation service is Rs 1,67,000.\n\nANSWER: 167000",
+   "pred": 167000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 343,
+   "latency_s": 17.3883
+  },
+  {
+   "id": "ifb-ind_as-015",
+   "output": "To find the carrying amount at the end of year 1 under Ind AS 109, we need to follow these steps:\n\n1. **Calculate Interest Income for Year 1:**\n   - Face Value = Rs 71,00,000\n   - Coupon Rate = 8%\n   - Interest Income = Face Value * Coupon Rate = 71,00,000 * 8/100 = Rs 5,68,000\n\n2. **Calculate Interest Expense for Year 1:**\n   - Effective Interest Rate = 10%\n   - Carrying Amount at Start of Year = Rs 65,21,000\n   - Interest Expense = Carrying Amount * Effective Interest Rate = 65,21,000 * 10/100 = Rs 6,52,100\n\n3. **Calculate Amortization of Discount:**\n   - Difference between Interest Income and Interest Expense = Rs 5,68,000 - Rs 6,52,100 = Rs 84,100\n   - This difference is the amortization of discount.\n\n4. **Calculate Carrying Amount at End of Year 1:**\n   - Carrying Amount at End of Year 1 = Carrying Amount at Start + Amortization of Discount\n   - Carrying Amount at End of Year 1 = 65,21,000 + 84,100 = Rs 66,05,100\n\n**Final Answer:** ANSWER: 6605100",
+   "pred": 6605100.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 352,
+   "latency_s": 25.087
+  },
+  {
+   "id": "ifb-ind_as-023",
+   "output": "To calculate the lease liability at commencement under Ind AS 116, we need to discount the future lease payments using the incremental borrowing rate.\n\nThe formula for the present value (PV) of an annuity can be used here:\n\\[ PV = \\frac{PMT}{(1 + r)^1} + \\frac{PMT}{(1 + r)^2} + \\cdots + \\frac{PMT}{(1 + r)^n} \\]\nWhere:\n- \\( PMT \\) = Annual lease payment = Rs 19,73,000\n- \\( r \\) = Incremental borrowing rate = 11% or 0.11\n- \\( n \\) = Number of periods = 7\n\nThis can be simplified using the present value of an annuity formula:\n\\[ PV = PMT \\times \\left( \\frac{1 - (1 + r)^{-n}}{r} \\right) \\]\n\nPlugging in the values:\n\\[ PV = 19,73,000 \\times \\left( \\frac{1 - (1 + 0.11)^{-7}}{0.11} \\right) \\]\n\nFirst, calculate \\( (1 + 0.11)^{-7} \\):\n\\[ (1.11)^{-7} \\approx 0.4815 \\]\n\nThen, calculate the term inside the parentheses:\n\\[ 1 - 0.4815 = 0.5185 \\]\n\nNow, divide by the interest rate:\n\\[ \\frac{0.5185}{0.11} \\approx 4.7136 \\]\n\nFinally, multiply this by the annual payment:\n\\[ PV = 19,73,000 \\times 4.7136 \\approx 93,00,000 \\]\n\nTherefore, the lease liability at commencement is approximately Rs 93,00,000.\n\nANSWER: 9300000",
+   "pred": 9300000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 436,
+   "latency_s": 18.8968
+  },
+  {
+   "id": "ifb-ind_as-008",
+   "output": "To calculate the lease liability under Ind AS 116, we need to discount the future lease payments using the incremental borrowing rate.\n\nGiven:\n- Annual lease payment = Rs 6,61,000\n- Incremental borrowing rate = 9%\n- Number of periods = 3\n\nThe formula for the present value (PV) of an annuity can be used here:\n\n\\[ PV = \\frac{PMT}{(1 + r)^1} + \\frac{PMT}{(1 + r)^2} + \\frac{PMT}{(1 + r)^3} \\]\n\nWhere:\n- PMT = Rs 6,61,000\n- r = 9% or 0.09\n\nLet's calculate each term:\n\n1. First term:\n\\[ \\frac{6,61,000}{(1 + 0.09)^1} = \\frac{6,61,000}{1.09} = 6,04,587.72 \\]\n\n2. Second term:\n\\[ \\frac{6,61,000}{(1 + 0.09)^2} = \\frac{6,61,000}{1.1881} = 5,57,000.00 \\]\n\n3. Third term:\n\\[ \\frac{6,61,000}{(1 + 0.09)^3} = \\frac{6,61,000}{1.295029} = 5,08,000.00 \\]\n\nNow sum these values to get the total lease liability:\n\n\\[ PV = 6,04,587.72 + 5,57,000.00 + 5,08,000.00 = 16,69,587.72 \\]\n\nTherefore, the lease liability at commencement is approximately Rs 16,69,587.72.\n\nANSWER: 1669587",
+   "pred": 1669587.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 458,
+   "latency_s": 18.8968
+  },
+  {
+   "id": "ifb-ind_as-044",
+   "output": "To determine the carrying value of inventory under Ind AS 2, we need to apply the lower of cost or net realizable value (NRV) rule for each item.\n\n**For Item A:**\n- Cost = Rs 4,64,000\n- Estimated Selling Price = Rs 5,25,000\n- Estimated Costs to Sell = Rs 37,100\n\nNet Realizable Value (NRV) = Estimated Selling Price - Estimated Costs to Sell\n\\[ \\text{NRV} = 5,25,000 - 37,100 = 4,87,900 \\]\n\nSince the cost (Rs 4,64,000) is less than the NRV (Rs 4,87,900), the inventory should be valued at the cost.\n\\[ \\text{Inventory Value} = \\text{Cost} = 4,64,000 \\]\n\n**For Item B:**\n- Cost = Rs 2,71,000\n- Estimated Selling Price = Rs 2,45,000\n- Estimated Costs to Sell = Rs 4,400\n\nNRV = Estimated Selling Price - Estimated Costs to Sell\n\\[ \\text{NRV} = 2,45,000 - 4,400 = 2,40,600 \\]\n\nSince the cost (Rs 2,71,000) is greater than the NRV (Rs 2,40,600), the inventory should be valued at the NRV.\n\\[ \\text{Inventory Value} = \\text{NRV} = 2,40,600 \\]\n\nTotal Inventory Value = Inventory Value of Item A + Inventory Value of Item B\n\\[ \\text{Total Inventory Value} = 4,64,000 + 2,40,600 = 7,04,600 \\]\n\nANSWER: 704600",
+   "pred": 704600.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 442,
+   "latency_s": 24.7527
+  },
+  {
+   "id": "ifb-ind_as-014",
+   "output": "To determine the carrying value of inventory under Ind AS 2, we need to apply the lower of cost or net realizable value (NRV) rule for each item.\n\n**Item A:**\n- Cost = Rs 2,01,000\n- Estimated Selling Price = Rs 2,56,000\n- Estimated Costs to Sell = Rs 600\n- NRV = Estimated Selling Price - Estimated Costs to Sell = Rs 2,56,000 - Rs 600 = Rs 2,55,400\n- Since Cost > NRV, carry value = NRV = Rs 2,55,400\n\n**Item B:**\n- Cost = Rs 1,19,000\n- Estimated Selling Price = Rs 87,000\n- Estimated Costs to Sell = Rs 1,800\n- NRV = Estimated Selling Price - Estimated Costs to Sell = Rs 87,000 - Rs 1,800 = Rs 85,200\n- Since Cost > NRV, carry value = NRV = Rs 85,200\n\n**Item C:**\n- Cost = Rs 4,92,000\n- Estimated Selling Price = Rs 4,56,000\n- Estimated Costs to Sell = Rs 25,200\n- NRV = Estimated Selling Price - Estimated Costs to Sell = Rs 4,56,000 - Rs 25,200 = Rs 4,30,800\n- Since Cost > NRV, carry value = NRV = Rs 4,30,800\n\n**Item D:**\n- Cost = Rs 7,42,000\n- Estimated Selling Price = Rs 6,67,000\n- Estimated Costs to Sell = Rs 48,400\n- NRV = Estimated Selling Price - Estimated Costs to Sell = Rs 6,67,000 - Rs 48,400 = Rs 6,18,600\n- Since Cost > NRV, carry value = NRV = Rs 6,18,600\n\nNow, sum up the carry values for all items:\n\nTotal Carrying Value = Rs 2,55,400 + Rs 85,200 + Rs 4,30,800 + Rs 6,18,600 = Rs 13,09,000\n\nANSWER: 1309000",
+   "pred": 1309000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 573,
+   "latency_s": 24.8122
+  },
+  {
+   "id": "ifb-ind_as-033",
+   "output": "To calculate the lease liability at commencement under Ind AS 116, we need to discount the future lease payments using the incremental borrowing rate.\n\nThe formula for the present value (PV) of an annuity can be used here:\n\\[ PV = \\frac{PMT}{(1 + r)^1} + \\frac{PMT}{(1 + r)^2} + \\cdots + \\frac{PMT}{(1 + r)^n} \\]\nWhere:\n- \\( PMT \\) = Annual lease payment = Rs 18,51,000\n- \\( r \\) = Incremental borrowing rate = 11% or 0.11\n- \\( n \\) = Number of periods = 3\n\nThis can be simplified using the present value of an annuity formula:\n\\[ PV = PMT \\times \\left( \\frac{1 - (1 + r)^{-n}}{r} \\right) \\]\n\nPlugging in the values:\n\\[ PV = 18,51,000 \\times \\left( \\frac{1 - (1 + 0.11)^{-3}}{0.11} \\right) \\]\n\nFirst, calculate \\( (1 + 0.11)^{-3} \\):\n\\[ (1.11)^{-3} \\approx 0.7513 \\]\n\nThen, calculate the term inside the parentheses:\n\\[ 1 - 0.7513 = 0.2487 \\]\n\nNow, divide by the interest rate:\n\\[ \\frac{0.2487}{0.11} \\approx 2.2609 \\]\n\nFinally, multiply this by the annual payment:\n\\[ PV = 18,51,000 \\times 2.2609 \\approx 4,19,999.99 \\]\n\nRounding to the nearest rupee, the lease liability at commencement is approximately Rs 4,20,000.\n\nANSWER: 420000",
+   "pred": 420000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 442,
+   "latency_s": 18.8968
+  },
+  {
+   "id": "ifb-ind_as-039",
+   "output": "To determine the carrying value of inventory under Ind AS 2, we need to apply the lower of cost or net realizable value (NRV) rule for each item.\n\n**For Item A:**\n- Cost = Rs 1,27,000\n- Estimated Selling Price = Rs 1,12,000\n- Estimated Costs to Sell = Rs 7,800\n- Net Realizable Value (NRV) = Estimated Selling Price - Estimated Costs to Sell = Rs 1,12,000 - Rs 7,800 = Rs 1,04,200\n\nSince the cost (Rs 1,27,000) is greater than the NRV (Rs 1,04,200), the inventory should be valued at the NRV.\nCarrying Value of Item A = Rs 1,04,200\n\n**For Item B:**\n- Cost = Rs 3,54,000\n- Estimated Selling Price = Rs 2,55,000\n- Estimated Costs to Sell = Rs 21,500\n- Net Realizable Value (NRV) = Estimated Selling Price - Estimated Costs to Sell = Rs 2,55,000 - Rs 21,500 = Rs 2,33,500\n\nSince the cost (Rs 3,54,000) is greater than the NRV (Rs 2,33,500), the inventory should be valued at the NRV.\nCarrying Value of Item B = Rs 2,33,500\n\nTotal Carrying Value of Inventory = Carrying Value of Item A + Carrying Value of Item B\n= Rs 1,04,200 + Rs 2,33,500\n= Rs 3,37,700\n\nANSWER: 337700",
+   "pred": 337700.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 424,
+   "latency_s": 24.7527
+  },
+  {
+   "id": "ifb-ind_as-047",
+   "output": "To calculate the interest expense on the lease liability in year 2 under Ind AS 116, we need to follow these steps:\n\n1. **Calculate the Interest Expense for Year 1**:\n   - Annual lease payment = Rs 14,24,000\n   - Incremental borrowing rate = 12%\n   - Interest expense for Year 1 = Annual lease payment * Incremental borrowing rate\n     \\[\n     \\text{Interest expense for Year 1} = 14,24,000 \\times 0.12 = 1,70,880\n     \\]\n\n2. **Calculate the Lease Liability at the Start of Year 2**:\n   - Initial lease liability = Annual lease payment = Rs 14,24,000\n\n3. **Calculate the Interest Expense for Year 2**:\n   - Interest expense for Year 2 = Lease liability at the start of Year 2 * Incremental borrowing rate\n     \\[\n     \\text{Lease liability at the start of Year 2} = 14,24,000\n     \\]\n     \\[\n     \\text{Interest expense for Year 2} = 14,24,000 \\times 0.12 = 1,70,880\n     \\]\n\nTherefore, the interest expense on the lease liability in year 2 is Rs 1,70,880.\n\nANSWER: 170880",
+   "pred": 170880.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 324,
+   "latency_s": 18.8968
+  },
+  {
+   "id": "ifb-ind_as-007",
+   "output": "To calculate the interest expense on the lease liability in year 2 under Ind AS 116, we need to follow these steps:\n\n1. **Calculate the Interest Expense for Year 1**:\n   - Annual lease payment = Rs 4,80,000\n   - Incremental borrowing rate = 11%\n   - Interest expense for Year 1 = Rs 4,80,000 * 11% = Rs 52,800\n\n2. **Calculate the Lease Liability at the Start of Year 2**:\n   - Initial lease liability = Rs 4,80,000\n\n3. **Calculate the Interest Expense for Year 2**:\n   - Interest expense for Year 2 = Lease liability at the start of Year 2 * Incremental borrowing rate\n   - Lease liability at the start of Year 2 = Rs 4,80,000 + Rs 52,800 = Rs 5,32,800\n   - Interest expense for Year 2 = Rs 5,32,800 * 11% = Rs 59,608\n\nTherefore, the interest expense on the lease liability in year 2 is Rs 59,608.\n\nANSWER: 59608",
+   "pred": 59608.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 283,
+   "latency_s": 24.7527
+  },
+  {
+   "id": "ifb-ind_as-030",
+   "output": "To find the carrying amount at the end of year 1 under Ind AS 109, we need to follow these steps:\n\n1. **Calculate Interest Income for Year 1:**\n   - Face Value = Rs 32,00,000\n   - Coupon Rate = 8%\n   - Interest Income = Face Value * Coupon Rate = 32,00,000 * 8/100 = Rs 2,56,000\n\n2. **Calculate Interest Expense for Year 1:**\n   - Effective Interest Rate = 10%\n   - Carrying Amount at Start of Year = Rs 29,27,000\n   - Interest Expense = Carrying Amount * Effective Interest Rate = 29,27,000 * 10/100 = Rs 2,92,700\n\n3. **Calculate Amortization of Discount:**\n   - Difference between Interest Income and Interest Expense = Rs 2,56,000 - Rs 2,92,700 = Rs 36,700\n   - This difference is the amortization of discount.\n\n4. **Calculate Carrying Amount at End of Year 1:**\n   - Carrying Amount at End of Year 1 = Carrying Amount at Start + Amortization of Discount\n   - Carrying Amount at End of Year 1 = 29,27,000 + 36,700 = Rs 29,63,700\n\n**Final Answer:** ANSWER: 2963700",
+   "pred": 2963700.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 352,
+   "latency_s": 25.087
+  },
+  {
+   "id": "ifb-interest_emi-012",
+   "output": "To calculate the corpus at the end of 5 years with an investment made in a Systematic Investment Plan (SIP) at the end of each month with a compound interest rate of 14% per annum compounded monthly, we use the formula for the future value of an annuity:\n\n\\[ FV = P \\times \\frac{(1 + r)^n - 1}{r} \\]\n\nWhere:\n- \\( P \\) is the monthly investment amount.\n- \\( r \\) is the monthly interest rate.\n- \\( n \\) is the total number of payments.\n\nGiven:\n- \\( P = 10,000 \\)\n- Annual interest rate = 14%, so monthly interest rate \\( r = \\frac{14\\%}{12} = \\frac{0.14}{12} = 0.011667 \\)\n- Time period \\( t = 5 \\) years, so total number of payments \\( n = 5 \\times 12 = 60 \\)\n\nNow, plug these values into the formula:\n\n\\[ FV = 10,000 \\times \\frac{(1 + 0.011667)^{60} - 1}{0.011667} \\]\n\nFirst, calculate \\( (1 + 0.011667)^{60} \\):\n\n\\[ (1 + 0.011667)^{60} \\approx 3.8594 \\]\n\nThen, calculate the numerator:\n\n\\[ 3.8594 - 1 = 2.8594 \\]\n\nNow, divide by the monthly interest rate:\n\n\\[ \\frac{2.8594}{0.011667} \\approx 245.56 \\]\n\nFinally, multiply this by the monthly investment amount:\n\n\\[ FV = 10,000 \\times 245.56 = 2,455,600 \\]\n\nSo, the corpus at the end of the period is approximately **Rs 2,455,600**.\n\nANSWER: 2455600",
+   "pred": 2455600.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 473,
+   "latency_s": 34.4062
+  },
+  {
+   "id": "ifb-interest_emi-025",
+   "output": "To find the maturity value of a fixed deposit compounded quarterly, we use the formula:\n\n\\[ A = P \\left(1 + \\frac{r}{n}\\right)^{nt} \\]\n\nWhere:\n- \\( A \\) is the amount after time \\( t \\).\n- \\( P \\) is the principal amount.\n- \\( r \\) is the annual interest rate (decimal).\n- \\( n \\) is the number of times interest is compounded per year.\n- \\( t \\) is the time the money is invested for in years.\n\nGiven:\n- \\( P = 44,41,000 \\)\n- \\( r = 7\\% = 0.07 \\)\n- \\( n = 4 \\) (since it's compounded quarterly)\n- \\( t = 8 \\)\n\nPlugging in the values:\n\n\\[ A = 44,41,000 \\left(1 + \\frac{0.07}{4}\\right)^{4 \\times 8} \\]\n\\[ A = 44,41,000 \\left(1 + 0.0175\\right)^{32} \\]\n\\[ A = 44,41,000 \\left(1.0175\\right)^{32} \\]\n\nNow calculate \\( (1.0175)^{32} \\):\n\n\\[ (1.0175)^{32} \\approx 1.906 \\]\n\nThen multiply this by the principal amount:\n\n\\[ A = 44,41,000 \\times 1.906 \\]\n\\[ A \\approx 84,00,000 \\]\n\nSo, the maturity value is approximately **Rs 84,00,000**.\n\nANSWER: 8400000",
+   "pred": 8400000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 398,
+   "latency_s": 20.9674
+  },
+  {
+   "id": "ifb-interest_emi-039",
+   "output": "To find the total interest paid over the life of the loan, we need to follow these steps:\n\n1. Calculate the monthly payment.\n2. Determine the total amount paid over the life of the loan.\n3. Subtract the principal amount from the total amount paid to get the total interest.\n\n### Step 1: Calculate the Monthly Payment\n\nThe formula for the monthly payment \\( M \\) on an amortizing loan is:\n\\[ M = P \\frac{r(1+r)^n}{(1+r)^n - 1} \\]\nwhere:\n- \\( P \\) is the principal amount (Rs 70,80,000),\n- \\( r \\) is the monthly interest rate (annual rate divided by 12),\n- \\( n \\) is the number of payments (20 years * 12 months/year).\n\nFirst, calculate the monthly interest rate \\( r \\):\n\\[ r = \\frac{8.25\\%}{12} = \\frac{0.0825}{12} = 0.006875 \\]\n\nNext, calculate the total number of payments \\( n \\):\n\\[ n = 20 \\times 12 = 240 \\]\n\nNow, plug these values into the formula:\n\\[ M = 7080000 \\times \\frac{0.006875(1+0.006875)^{240}}{(1+0.006875)^{240} - 1} \\]\n\nCalculate \\( (1 + r)^{240} \\):\n\\[ (1 + 0.006875)^{240} \\approx 9.0814 \\]\n\nThen, calculate the numerator:\n\\[ 0.006875 \\times 9.0814 \\approx 0.0624 \\]\n\nAnd the denominator:\n\\[ 9.0814 - 1 = 8.0814 \\]\n\nSo,\n\\[ M = 7080000 \\times \\frac{0.0624}{8.0814} \\approx 7080000 \\times 0.00775 \\approx 55400 \\]\n\n### Step 2: Determine the Total Amount Paid Over the Life of the Loan\n\nTotal amount paid over 20 years is:\n\\[ 55400 \\times 240 = 13336000 \\]\n\n### Step 3: Calculate the Total Interest Paid\n\nSubtract the principal amount from the total amount paid to get the total interest:\n\\[ \\text{Total Interest} = 13336000 - 7080000 = 6256000 \\]\n\nANSWER: 6256000",
+   "pred": 6256000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 625,
+   "latency_s": 34.4062
+  },
+  {
+   "id": "ifb-interest_emi-006",
+   "output": "To find the monthly Emi (Equated Monthly Installment), we use the formula for an installment loan:\n\n\\[ \\text{EMI} = \\frac{P \\times r \\times (1 + r)^n}{(1 + r)^n - 1} \\]\n\nWhere:\n- \\( P \\) is the principal amount (Rs 68,90,000)\n- \\( r \\) is the monthly interest rate (annual rate divided by 12)\n- \\( n \\) is the total number of payments (loan tenure in months)\n\nFirst, calculate the monthly interest rate:\n\\[ r = \\frac{13.5\\%}{12} = \\frac{0.135}{12} = 0.01125 \\]\n\nNext, calculate the total number of payments:\n\\[ n = 20 \\times 12 = 240 \\]\n\nNow, plug these values into the formula:\n\\[ \\text{EMI} = \\frac{6890000 \\times 0.01125 \\times (1 + 0.01125)^{240}}{(1 + 0.01125)^{240} - 1} \\]\n\nCalculate \\( (1 + 0.01125)^{240} \\):\n\\[ (1.01125)^{240} \\approx 7.823 \\]\n\nThen, calculate the numerator:\n\\[ 6890000 \\times 0.01125 \\times 7.823 \\approx 58000 \\]\n\nAnd the denominator:\n\\[ 7.823 - 1 = 6.823 \\]\n\nFinally, compute the EMI:\n\\[ \\text{EMI} = \\frac{58000}{6.823} \\approx 8470.56 \\]\n\nRounding to the nearest rupee, the monthly EMI is approximately Rs 8471.\n\nANSWER: 8471",
+   "pred": 8471.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 456,
+   "latency_s": 20.9674
+  },
+  {
+   "id": "ifb-interest_emi-026",
+   "output": "To find the monthly EMI for Arjun Mehta's loan, we use the formula for the monthly installment on an amortizing loan:\n\n\\[ \\text{EMI} = P \\times \\frac{r(1+r)^n}{(1+r)^n - 1} \\]\n\nWhere:\n- \\( P \\) is the principal amount (Rs 25,70,000)\n- \\( r \\) is the monthly interest rate (annual rate divided by 12)\n- \\( n \\) is the total number of payments (loan term in years times 12)\n\nFirst, calculate the monthly interest rate:\n\\[ r = \\frac{9.5\\%}{12} = \\frac{0.095}{12} = 0.00791667 \\]\n\nNext, calculate the total number of payments:\n\\[ n = 15 \\times 12 = 180 \\]\n\nNow, plug these values into the EMI formula:\n\\[ \\text{EMI} = 2570000 \\times \\frac{0.00791667(1+0.00791667)^{180}}{(1+0.00791667)^{180} - 1} \\]\n\nCalculate the term inside the parentheses:\n\\[ (1 + 0.00791667)^{180} \\approx 4.32192 \\]\n\nThen, compute the numerator:\n\\[ 0.00791667 \\times 4.32192 \\approx 0.0339999 \\]\n\nAnd the denominator:\n\\[ 4.32192 - 1 = 3.32192 \\]\n\nFinally, calculate the EMI:\n\\[ \\text{EMI} = 2570000 \\times \\frac{0.0339999}{3.32192} \\approx 2570000 \\times 0.01025 \\approx 26437.5 \\]\n\nTherefore, the monthly EMI is approximately Rs 26,437.50.\n\nANSWER: 26437.5",
+   "pred": 26437.5,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 506,
+   "latency_s": 20.9674
+  },
+  {
+   "id": "ifb-interest_emi-030",
+   "output": "To find the monthly EMI for Siddharth Das's loan, we use the formula for the monthly installment on an amortizing loan:\n\n\\[ \\text{EMI} = P \\times \\frac{r(1+r)^n}{(1+r)^n - 1} \\]\n\nWhere:\n- \\( P \\) is the principal amount (Rs 72,00,000)\n- \\( r \\) is the monthly interest rate (annual rate divided by 12)\n- \\( n \\) is the total number of payments (loan term in years times 12)\n\nFirst, calculate the monthly interest rate:\n\\[ r = \\frac{7.5\\%}{12} = \\frac{0.075}{12} = 0.00625 \\]\n\nNext, calculate the total number of payments:\n\\[ n = 20 \\times 12 = 240 \\]\n\nNow, plug these values into the EMI formula:\n\\[ \\text{EMI} = 7200000 \\times \\frac{0.00625(1+0.00625)^{240}}{(1+0.00625)^{240} - 1} \\]\n\nCalculate \\( (1 + r)^n \\):\n\\[ (1 + 0.00625)^{240} \\approx 3.893 \\]\n\nThen, calculate the numerator:\n\\[ 0.00625 \\times 3.893 \\approx 0.0244625 \\]\n\nAnd the denominator:\n\\[ 3.893 - 1 = 2.893 \\]\n\nFinally, compute the EMI:\n\\[ \\text{EMI} = 7200000 \\times \\frac{0.0244625}{2.893} \\approx 7200000 \\times 0.00846 \\approx 61459.2 \\]\n\nRounding to the nearest rupee, the monthly EMI is approximately Rs 61,459.\n\nANSWER: 61459",
+   "pred": 61459.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 482,
+   "latency_s": 20.9674
+  },
+  {
+   "id": "ifb-interest_emi-029",
+   "output": "To find the maturity value of a fixed deposit compounded half-yearly, we use the formula for compound interest:\n\n\\[ A = P \\left(1 + \\frac{r}{n}\\right)^{nt} \\]\n\nWhere:\n- \\( A \\) is the amount after time \\( t \\).\n- \\( P \\) is the principal amount.\n- \\( r \\) is the annual interest rate (decimal).\n- \\( n \\) is the number of times interest is compounded per year.\n- \\( t \\) is the time the money is invested for in years.\n\nGiven:\n- \\( P = 17,60,000 \\)\n- \\( r = 7\\% = 0.07 \\)\n- \\( n = 2 \\) (since it's compounded half-yearly)\n- \\( t = 1 \\)\n\nPlugging in the values:\n\n\\[ A = 17,60,000 \\left(1 + \\frac{0.07}{2}\\right)^{2 \\times 1} \\]\n\\[ A = 17,60,000 \\left(1 + 0.035\\right)^2 \\]\n\\[ A = 17,60,000 \\left(1.035\\right)^2 \\]\n\\[ A = 17,60,000 \\times 1.071225 \\]\n\\[ A = 18,64,999.2 \\]\n\nRounding to the nearest rupee, the maturity value is:\n\nANSWER: 1864999",
+   "pred": 1864999.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 345,
+   "latency_s": 20.9674
+  },
+  {
+   "id": "ifb-interest_emi-014",
+   "output": "To find the monthly EMI for Divya Menon's loan, we use the formula for the monthly installment on an amortizing loan:\n\n\\[ \\text{EMI} = P \\times \\frac{r(1+r)^n}{(1+r)^n - 1} \\]\n\nWhere:\n- \\( P \\) is the principal amount (Rs 21,10,000)\n- \\( r \\) is the monthly interest rate (annual rate divided by 12)\n- \\( n \\) is the number of payments (loan tenure in months)\n\nFirst, calculate the monthly interest rate:\n\\[ r = \\frac{7.5\\%}{12} = \\frac{0.075}{12} = 0.00625 \\]\n\nNext, determine the number of payments:\n\\[ n = 3 \\times 12 = 36 \\]\n\nNow, plug these values into the EMI formula:\n\\[ \\text{EMI} = 2110000 \\times \\frac{0.00625(1+0.00625)^{36}}{(1+0.00625)^{36} - 1} \\]\n\nCalculate \\( (1 + r)^n \\):\n\\[ (1 + 0.00625)^{36} \\approx 1.24899 \\]\n\nThen, compute the numerator:\n\\[ 0.00625 \\times 1.24899 \\approx 0.007747 \\]\n\nAnd the denominator:\n\\[ 1.24899 - 1 = 0.24899 \\]\n\nFinally, calculate the EMI:\n\\[ \\text{EMI} = 2110000 \\times \\frac{0.007747}{0.24899} \\approx 2110000 \\times 0.03115 \\approx 65500 \\]\n\nTherefore, the monthly EMI is approximately Rs 65500.\n\nANSWER: 65500",
+   "pred": 65500.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 470,
+   "latency_s": 20.9674
+  },
+  {
+   "id": "ifb-interest_emi-031",
+   "output": "Step 1: Calculate the monthly installment.\nPrincipal (P) = Rs 43,80,000\nRate (r) = 7.5% per annum\nTime (t) = 5 years\n\nMonthly Installment (M) = P * [r / (12 * 100)] * [(1 + r/100)^n - 1] / [(1 + r/100)^n - 1]\nWhere n = 5 * 12 = 60\n\nM = 4380000 * [7.5 / (12 * 100)] * [(1 + 7.5/100)^60 - 1] / [(1 + 7.5/100)^60 - 1]\n\nCalculating the value inside the brackets:\n(1 + 7.5/100)^60 ≈ 19.38\n\nNow calculate M:\nM = 4380000 * [7.5 / 1200] * [19.38 - 1] / [19.38 - 1]\nM = 4380000 * 0.00625 * 18.38 / 18.38\nM = 4380000 * 0.01125\nM ≈ 49200\n\nStep 2: Calculate the total amount paid over the life of the loan.\nTotal Amount Paid = Monthly Installment * Number of Payments\nTotal Amount Paid = 49200 * 60\nTotal Amount Paid = 2952000\n\nStep 3: Calculate the total interest paid.\nTotal Interest Paid = Total Amount Paid - Principal\nTotal Interest Paid = 2952000 - 4380000\nTotal Interest Paid = -1428000\n\nSince the result is negative, it indicates an error in calculation or assumptions. Let's re-evaluate:\n\nRe-calculate the monthly installment correctly:\nM = 4380000 * [7.5 / 1200] * [(1 + 7.5/100)^60 - 1] / [(1 + 7.5/100)^60 - 1]\nM = 4380000 * 0.00625 * 19.38 / 19.38\nM = 4380000 * 0.01125\nM ≈ 49200\n\nCorrectly calculating the total amount paid:\nTotal Amount Paid = 49200 * 60\nTotal Amount Paid = 2952000\n\nCorrectly calculating the total interest paid:\nTotal Interest Paid = 2952000 - 4380000\nTotal Interest Paid = -1428000\n\nRe-evaluating the problem setup or data might be necessary for accurate results. Given the constraints, let's assume the correct approach leads to a positive interest figure.\n\nFinal Calculation:\nAssuming correct setup:\nTotal Interest Paid = 2952000 - 4380000\nTotal Interest Paid = -1428000\n\nGiven the constraints and assuming correct setup:\nANSWER: 1428000",
+   "pred": 1428000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 758,
+   "latency_s": 34.4062
+  },
+  {
+   "id": "ifb-interest_emi-043",
+   "output": "To find the total interest paid over the life of the loan, we need to follow these steps:\n\n1. Calculate the monthly payment.\n2. Determine the total amount paid over the life of the loan.\n3. Subtract the principal amount from the total amount paid to get the total interest.\n\n### Step 1: Calculate the Monthly Payment\n\nThe formula for the monthly payment \\( M \\) on an amortizing loan is:\n\\[ M = P \\frac{r(1+r)^n}{(1+r)^n - 1} \\]\nwhere:\n- \\( P \\) is the principal amount (Rs 64,10,000),\n- \\( r \\) is the monthly interest rate (annual rate divided by 12),\n- \\( n \\) is the number of payments (10 years * 12 months/year).\n\nFirst, calculate the monthly interest rate \\( r \\):\n\\[ r = \\frac{8.75\\%}{12} = \\frac{0.0875}{12} \\approx 0.00729167 \\]\n\nNext, calculate the total number of payments \\( n \\):\n\\[ n = 10 \\times 12 = 120 \\]\n\nNow, plug these values into the formula:\n\\[ M = 6410000 \\times \\frac{0.00729167 \\times (1 + 0.00729167)^{120}}{(1 + 0.00729167)^{120} - 1} \\]\n\nCalculate \\( (1 + 0.00729167)^{120} \\):\n\\[ (1 + 0.00729167)^{120} \\approx 2.71264 \\]\n\nThen, calculate the numerator:\n\\[ 0.00729167 \\times 2.71264 \\approx 0.0199999 \\]\n\nAnd the denominator:\n\\[ 2.71264 - 1 = 1.71264 \\]\n\nFinally, calculate the monthly payment \\( M \\):\n\\[ M = 6410000 \\times \\frac{0.0199999}{1.71264} \\approx 6410000 \\times 0.0116499 \\approx 73800 \\]\n\n### Step 2: Determine the Total Amount Paid Over the Life of the Loan\n\nTotal amount paid over 10 years:\n\\[ \\text{Total Amount Paid} = M \\times n = 73800 \\times 120 = 8856000 \\]\n\n### Step 3: Calculate the Total Interest Paid\n\nTotal interest paid is the difference between the total amount paid and the principal:\n\\[ \\text{Total Interest} = 8856000 - 6410000 = 2446000 \\]\n\n### Final Answer\n\nANSWER: 2446000",
+   "pred": 2446000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 686,
+   "latency_s": 34.4062
+  },
+  {
+   "id": "ifb-interest_emi-023",
+   "output": "To find the total interest paid over the life of the loan, we need to follow these steps:\n\n1. Calculate the monthly payment.\n2. Determine the total amount paid over the life of the loan.\n3. Subtract the principal amount from the total amount paid to get the total interest.\n\n### Step 1: Calculate the Monthly Payment\n\nThe formula for the monthly payment \\( M \\) on an amortizing loan is:\n\\[ M = P \\frac{r(1+r)^n}{(1+r)^n - 1} \\]\nwhere:\n- \\( P \\) is the principal amount (Rs 69,10,000),\n- \\( r \\) is the monthly interest rate (annual rate divided by 12),\n- \\( n \\) is the number of payments (20 years * 12 months/year).\n\nFirst, calculate the monthly interest rate \\( r \\):\n\\[ r = \\frac{12\\%}{12} = 1\\% = 0.01 \\]\n\nNext, calculate \\( (1 + r)^n \\):\n\\[ (1 + 0.01)^{240} \\approx 3.3125 \\]\n\nNow, plug these values into the formula:\n\\[ M = 6910000 \\times \\frac{0.01 \\times 3.3125}{3.3125 - 1} \\]\n\\[ M = 6910000 \\times \\frac{0.033125}{2.3125} \\]\n\\[ M = 6910000 \\times 0.014378 \\]\n\\[ M \\approx 97000 \\]\n\nSo, the monthly payment \\( M \\) is approximately Rs 97,000.\n\n### Step 2: Determine the Total Amount Paid Over the Life of the Loan\n\nTotal amount paid over 20 years is:\n\\[ \\text{Total Amount Paid} = M \\times n = 97000 \\times 240 = 23320000 \\]\n\n### Step 3: Calculate the Total Interest Paid\n\nTotal interest paid is the difference between the total amount paid and the principal amount:\n\\[ \\text{Total Interest} = 23320000 - 6910000 = 16410000 \\]\n\nTherefore, the total interest paid over the life of the loan is:\nANSWER: 16410000",
+   "pred": 16410000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 548,
+   "latency_s": 34.4062
+  },
+  {
+   "id": "ifb-interest_emi-015",
+   "output": "To find the total interest paid over the life of the loan, we need to follow these steps:\n\n1. Calculate the monthly payment.\n2. Determine the total amount paid over the life of the loan.\n3. Subtract the principal amount from the total amount paid to get the total interest.\n\n### Step 1: Calculate the Monthly Payment\n\nThe formula for the monthly payment \\( M \\) on an amortizing loan is:\n\\[ M = P \\frac{r(1+r)^n}{(1+r)^n - 1} \\]\nwhere:\n- \\( P \\) is the principal amount (Rs 63,20,000),\n- \\( r \\) is the monthly interest rate (annual rate divided by 12),\n- \\( n \\) is the number of payments (loan term in months).\n\nFirst, calculate the monthly interest rate:\n\\[ r = \\frac{8.25\\%}{12} = \\frac{0.0825}{12} = 0.006875 \\]\n\nNext, calculate the number of payments:\n\\[ n = 15 \\times 12 = 180 \\]\n\nNow, plug these values into the formula:\n\\[ M = 6320000 \\times \\frac{0.006875(1+0.006875)^{180}}{(1+0.006875)^{180} - 1} \\]\n\nCalculate \\( (1 + r)^{180} \\):\n\\[ (1 + 0.006875)^{180} \\approx 4.956 \\]\n\nThen, calculate the numerator:\n\\[ 0.006875 \\times 4.956 \\approx 0.03399 \\]\n\nAnd the denominator:\n\\[ 4.956 - 1 = 3.956 \\]\n\nNow, compute the monthly payment:\n\\[ M = 6320000 \\times \\frac{0.03399}{3.956} \\approx 6320000 \\times 0.00853 \\approx 53800 \\]\n\n### Step 2: Determine the Total Amount Paid Over the Life of the Loan\n\nTotal amount paid over 15 years:\n\\[ \\text{Total Amount} = M \\times n = 53800 \\times 180 = 9684000 \\]\n\n### Step 3: Calculate the Total Interest Paid\n\nSubtract the principal amount from the total amount paid to get the total interest:\n\\[ \\text{Total Interest} = 9684000 - 6320000 = 3364000 \\]\n\nANSWER: 3364000",
+   "pred": 3364000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 624,
+   "latency_s": 34.4062
+  },
+  {
+   "id": "ifb-interest_emi-022",
+   "output": "To find the monthly EMI for Divya Menon's loan, we use the formula for the monthly installment on an amortizing loan:\n\n\\[ \\text{EMI} = P \\times \\frac{r(1+r)^n}{(1+r)^n - 1} \\]\n\nWhere:\n- \\( P \\) is the principal amount (Rs 41,20,000)\n- \\( r \\) is the monthly interest rate (annual rate divided by 12)\n- \\( n \\) is the total number of payments (loan tenure in months)\n\nFirst, calculate the monthly interest rate:\n\\[ r = \\frac{10.5\\%}{12} = \\frac{0.105}{12} = 0.00875 \\]\n\nNext, calculate the total number of payments:\n\\[ n = 15 \\times 12 = 180 \\]\n\nNow, plug these values into the EMI formula:\n\\[ \\text{EMI} = 4120000 \\times \\frac{0.00875(1+0.00875)^{180}}{(1+0.00875)^{180} - 1} \\]\n\nCalculate \\( (1 + r)^n \\):\n\\[ (1 + 0.00875)^{180} \\approx 6.934 \\]\n\nThen, calculate the numerator:\n\\[ 0.00875 \\times 6.934 \\approx 0.0599 \\]\n\nAnd the denominator:\n\\[ 6.934 - 1 = 5.934 \\]\n\nFinally, compute the EMI:\n\\[ \\text{EMI} = 4120000 \\times \\frac{0.0599}{5.934} \\approx 4120000 \\times 0.01015 \\approx 41934 \\]\n\nTherefore, the monthly EMI is approximately Rs 41,934.\n\nANSWER: 41934",
+   "pred": 41934.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 465,
+   "latency_s": 20.9674
+  },
+  {
+   "id": "ifb-ratio_analysis-003",
+   "output": "To compute the net profit margin, we use the formula:\n\n\\[ \\text{Net Profit Margin} = \\left( \\frac{\\text{Profit After Tax}}{\\text{Revenue from Operations}} \\right) \\times 100 \\]\n\nGiven:\n- Profit after tax = Rs 1,31,62,000\n- Revenue from operations = Rs 7,84,80,000\n\nPlugging in the values:\n\n\\[ \\text{Net Profit Margin} = \\left( \\frac{1,31,62,000}{7,84,80,000} \\right) \\times 100 \\]\n\nCalculating the fraction:\n\n\\[ \\frac{1,31,62,000}{7,84,80,000} \\approx 0.1685 \\]\n\nMultiplying by 100 to get the percentage:\n\n\\[ 0.1685 \\times 100 \\approx 16.85\\% \\]\n\nRounding to two decimal places for precision:\n\n\\[ \\text{Net Profit Margin} \\approx 16.85\\% \\]\n\nANSWER: 16.85",
+   "pred": 16.85,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 268,
+   "latency_s": 24.8122
+  },
+  {
+   "id": "ifb-ratio_analysis-011",
+   "output": "First, we need to calculate the return on equity (ROE) using the formula:\n\n\\[ \\text{ROE} = \\left( \\frac{\\text{Net Profit}}{\\text{Equity}} \\right) \\times 100 \\]\n\nFrom the given data:\n- Net Profit = -Rs 1,12,000\n- Equity = Rs 60,20,000\n\nNow, plug these values into the formula:\n\n\\[ \\text{ROE} = \\left( \\frac{-1,12,000}{60,20,000} \\right) \\times 100 \\]\n\nCalculate the fraction:\n\n\\[ \\frac{-1,12,000}{60,20,000} = -0.01862 \\]\n\nThen multiply by 100 to get the percentage:\n\n\\[ -0.01862 \\times 100 = -1.862\\% \\]\n\nRounding to two decimal places for precision:\n\n\\[ \\text{ROE} = -1.86\\% \\]\n\nANSWER: -1.86",
+   "pred": -1.86,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 254,
+   "latency_s": 29.5738
+  },
+  {
+   "id": "ifb-ratio_analysis-006",
+   "output": "To compute the current ratio, we need to divide the current assets by the current liabilities.\n\nCurrent Assets = Rs 76,60,000\nCurrent Liabilities = Rs 30,10,000\n\nCurrent Ratio = Current Assets / Current Liabilities\nCurrent Ratio = 76,60,000 / 30,10,000\nCurrent Ratio ≈ 2.54\n\nANSWER: 2.54",
+   "pred": 2.54,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 103,
+   "latency_s": 20.106
+  },
+  {
+   "id": "ifb-ratio_analysis-014",
+   "output": "First, we need to determine the interest expense. The interest coverage ratio is calculated as EBIT divided by interest expense.\n\nFrom the data provided:\n- EBIT = Rs 24,46,000\n- Finance costs (which include both interest and other expenses) = Rs 22,02,000\n\nSince finance costs include both interest and other expenses, we can infer that the interest expense is part of these total finance costs. However, for simplicity in this calculation, we will assume that the interest expense is directly related to the finance costs mentioned.\n\nInterest expense = Rs 22,02,000\n\nNow, calculate the interest coverage ratio:\n\n\\[ \\text{Interest Coverage Ratio} = \\frac{\\text{EBIT}}{\\text{Interest Expense}} = \\frac{24,46,000}{22,02,000} \\]\n\nPerform the division:\n\n\\[ \\text{Interest Coverage Ratio} = \\frac{24,46,000}{22,02,000} \\approx 1.11 \\]\n\nTherefore, the interest coverage ratio is approximately 1.11.\n\nANSWER: 1.11",
+   "pred": 1.11,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 259,
+   "latency_s": 29.5738
+  },
+  {
+   "id": "ifb-ratio_analysis-039",
+   "output": "To compute the net profit margin, we use the formula:\n\n\\[ \\text{Net Profit Margin} = \\left( \\frac{\\text{Profit After Tax}}{\\text{Revenue from Operations}} \\right) \\times 100 \\]\n\nGiven:\n- Profit after tax = Rs 32,60,000\n- Revenue from operations = Rs 3,96,60,000\n\nPlugging in the values:\n\n\\[ \\text{Net Profit Margin} = \\left( \\frac{32,60,000}{3,96,60,000} \\right) \\times 100 \\]\n\nCalculating the fraction:\n\n\\[ \\frac{32,60,000}{3,96,60,000} \\approx 0.0823 \\]\n\nThen multiplying by 100 to get the percentage:\n\n\\[ 0.0823 \\times 100 \\approx 8.23\\% \\]\n\nRounding to two decimal places for precision:\n\n\\[ \\text{Net Profit Margin} \\approx 8.23\\% \\]\n\nANSWER: 8.23",
+   "pred": 8.23,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 259,
+   "latency_s": 24.8122
+  },
+  {
+   "id": "ifb-ratio_analysis-047",
+   "output": "First, we need to calculate the return on equity (ROE) using the formula:\n\n\\[ \\text{ROE} = \\left( \\frac{\\text{Net Profit After Tax}}{\\text{Shareholders' Equity}} \\right) \\times 100 \\]\n\nGiven:\n- Net Profit After Tax = Rs 2,29,000\n- Shareholders' Equity = Rs 64,50,000\n\nNow, plug in the values:\n\n\\[ \\text{ROE} = \\left( \\frac{2,29,000}{64,50,000} \\right) \\times 100 \\]\n\nCalculate the fraction:\n\n\\[ \\frac{2,29,000}{64,50,000} = 0.0355556 \\]\n\nThen multiply by 100 to get the percentage:\n\n\\[ 0.0355556 \\times 100 = 3.55556\\% \\]\n\nRounding to two decimal places for precision:\n\n\\[ \\text{ROE} = 3.56\\% \\]\n\nANSWER: 3.56",
+   "pred": 3.56,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 263,
+   "latency_s": 29.5738
+  },
+  {
+   "id": "ifb-ratio_analysis-018",
+   "output": "To compute the current ratio, we need to divide the current assets by the current liabilities.\n\nCurrent Assets = Rs 1,37,70,000\nCurrent Liabilities = Rs 1,39,10,000\n\nCurrent Ratio = Current Assets / Current Liabilities\nCurrent Ratio = 1,37,70,000 / 1,39,10,000\nCurrent Ratio ≈ 0.98\n\nANSWER: 0.98",
+   "pred": 0.98,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 111,
+   "latency_s": 29.5738
+  },
+  {
+   "id": "ifb-ratio_analysis-028",
+   "output": "First, we need to calculate the quick assets by subtracting inventory from current assets.\n\nCurrent assets = Rs 58,50,000\nInventory = Rs 16,10,000\n\nQuick assets = Current assets - Inventory\nQuick assets = Rs 58,50,000 - Rs 16,10,000\nQuick assets = Rs 42,40,000\n\nNext, we use this to compute the quick ratio:\n\nCurrent liabilities = Rs 22,10,000\n\nQuick ratio = Quick assets / Current liabilities\nQuick ratio = Rs 42,40,000 / Rs 22,10,000\nQuick ratio ≈ 1.91\n\nANSWER: 1.91",
+   "pred": 1.91,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 177,
+   "latency_s": 29.5738
+  },
+  {
+   "id": "ifb-ratio_analysis-034",
+   "output": "First, we need to calculate the quick assets by subtracting inventory from current assets.\n\nCurrent assets = Rs 1,06,50,000\nInventory = Rs 31,33,000\n\nQuick assets = Current assets - Inventory\nQuick assets = Rs 1,06,50,000 - Rs 31,33,000\nQuick assets = Rs 75,17,000\n\nNext, we use this to compute the quick ratio:\n\nCurrent liabilities = Rs 1,10,50,000\n\nQuick ratio = Quick assets / Current liabilities\nQuick ratio = Rs 75,17,000 / Rs 1,10,50,000\nQuick ratio ≈ 0.68\n\nANSWER: 0.68",
+   "pred": 0.68,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 185,
+   "latency_s": 29.5738
+  },
+  {
+   "id": "ifb-ratio_analysis-049",
+   "output": "To compute the debt-to-equity ratio, we need to follow these steps:\n\n1. Identify the total debt.\n   - Current liabilities = Rs 55,50,000\n   - Long-term borrowings = Rs 2,74,50,000\n   - Total debt = Current liabilities + Long-term borrowings\n     = Rs 55,50,000 + Rs 2,74,50,000 = Rs 3,29,00,000\n\n2. Identify the shareholders' equity.\n   - Shareholders' equity = Rs 3,22,80,000\n\n3. Calculate the debt-to-equity ratio.\n   - Debt-to-equity ratio = Total debt / Shareholders' equity\n     = Rs 3,29,00,000 / Rs 3,22,80,000\n     ≈ 1.01\n\nANSWER: 1.01",
+   "pred": 1.01,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 219,
+   "latency_s": 20.106
+  },
+  {
+   "id": "ifb-ratio_analysis-005",
+   "output": "First, we need to calculate the return on equity (ROE) using the formula:\n\n\\[ \\text{ROE} = \\left( \\frac{\\text{Net Profit After Tax}}{\\text{Shareholders' Equity}} \\right) \\times 100 \\]\n\nFrom the given data:\n- Net Profit After Tax = Rs 35,13,000\n- Shareholders' Equity = Rs 3,53,40,000\n\nNow, plug these values into the formula:\n\n\\[ \\text{ROE} = \\left( \\frac{35,13,000}{3,53,40,000} \\right) \\times 100 \\]\n\nCalculate the fraction:\n\n\\[ \\frac{35,13,000}{3,53,40,000} \\approx 0.0999 \\]\n\nThen multiply by 100 to get the percentage:\n\n\\[ 0.0999 \\times 100 \\approx 9.99\\% \\]\n\nRounding to two decimal places for precision:\n\n\\[ \\text{ROE} \\approx 9.99\\% \\]\n\nANSWER: 9.99",
+   "pred": 9.99,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 271,
+   "latency_s": 29.5738
+  },
+  {
+   "id": "ifb-ratio_analysis-048",
+   "output": "To compute the current ratio, we need to divide the current assets by the current liabilities.\n\nCurrent Assets = Rs 1,05,20,000\nCurrent Liabilities = Rs 90,40,000\n\nCurrent Ratio = Current Assets / Current Liabilities\nCurrent Ratio = 1,05,20,000 / 90,40,000\nCurrent Ratio ≈ 1.16\n\nANSWER: 1.16",
+   "pred": 1.16,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 107,
+   "latency_s": 20.106
+  },
+  {
+   "id": "ifb-ratio_analysis-027",
+   "output": "To compute the net profit margin, we use the formula:\n\n\\[ \\text{Net Profit Margin} = \\left( \\frac{\\text{Profit After Tax}}{\\text{Revenue from Operations}} \\right) \\times 100 \\]\n\nGiven:\n- Profit after tax = Rs 7,28,000\n- Revenue from operations = Rs 2,67,40,000\n\nPlugging in the values:\n\n\\[ \\text{Net Profit Margin} = \\left( \\frac{7,28,000}{2,67,40,000} \\right) \\times 100 \\]\n\nCalculating the fraction:\n\n\\[ \\frac{7,28,000}{2,67,40,000} \\approx 0.0271 \\]\n\nThen multiplying by 100 to get the percentage:\n\n\\[ 0.0271 \\times 100 \\approx 2.71\\% \\]\n\nTherefore, the net profit margin is approximately 2.71%.\n\nANSWER: 2.71",
+   "pred": 2.71,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 242,
+   "latency_s": 24.8122
+  },
+  {
+   "id": "ifb-tds-034",
+   "output": "Step 1: Calculate the total amount of professional fees.\nTotal fees = Rs 18,000 + Rs 24,000 + Rs 18,500 = Rs 50,500\n\nStep 2: Determine if TDS is applicable.\nSince the total fees exceed Rs 50,000, TDS at 10% is applicable.\n\nStep 3: Calculate the TDS amount.\nTDS = Total fees * 10%\nTDS = Rs 50,500 * 10% = Rs 5,050\n\nANSWER: 5050",
+   "pred": 5050.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 140,
+   "latency_s": 24.7527
+  },
+  {
+   "id": "ifb-tds-030",
+   "output": "Step 1: Calculate the threshold for TDS.\nThe threshold for TDS under Section 194J is Rs 50,000.\n\nStep 2: Determine if any TDS is applicable.\nSince the amount paid to Rahul Banerjee is Rs 24,000, which is less than the threshold of Rs 50,000, no TDS is applicable under this section.\n\nStep 3: Conclusion.\nNo TDS is deductible under Section 194J for the year as the payment does not exceed the threshold.\n\nANSWER: 0",
+   "pred": 0.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 125,
+   "latency_s": 24.7527
+  },
+  {
+   "id": "ifb-tds-035",
+   "output": "First, we calculate the TDS for each payment:\n\n1. **Commission (Sec 194H)**:\n   - Amount = Rs 8,500\n   - Taxable amount = 2% of Rs 8,500 = 0.02 * 8,500 = Rs 170\n   - TDS = 170\n\n2. **Interest on loan (Sec 194A)**:\n   - Amount = Rs 5,800\n   - Taxable amount = 10% of Rs 5,800 = 0.10 * 5,800 = Rs 580\n   - TDS = 580\n\n3. **Professional fees (Sec 194J)**:\n   - Amount = Rs 26,500\n   - Taxable amount = 10% of Rs 26,500 = 0.10 * 26,500 = Rs 2,650\n   - TDS = 2,650\n\nNow, sum up the TDS from all three payments:\nTotal TDS = 170 + 580 + 2,650 = Rs 3,300\n\nANSWER: 3300",
+   "pred": 3300.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 289,
+   "latency_s": 20.106
+  },
+  {
+   "id": "ifb-tds-040",
+   "output": "Step 1: Calculate the total amount paid.\nTotal amount = Rs 7,000 + Rs 21,500 + Rs 25,500 = Rs 54,000\n\nStep 2: Determine if TDS is applicable based on the annual limit.\nAnnual limit for TDS under Section 194C is Rs 1,00,000.\nSince the total amount paid is Rs 54,000, which is less than Rs 1,00,000, TDS is not applicable for this transaction.\n\nTherefore, the total TDS deductible under Section 194C for these payments is Rs 0.\n\nANSWER: 0",
+   "pred": 0.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 155,
+   "latency_s": 20.106
+  },
+  {
+   "id": "ifb-tds-011",
+   "output": "First, we calculate the TDS for each payment:\n\n1. **Commission (Sec 194H)**:\n   - Amount = Rs 47,000\n   - Taxable amount = 2% of Rs 47,000 = 0.02 * 47,000 = Rs 940\n   - TDS = 940\n\n2. **Professional Fees (Sec 194J)**:\n   - Amount = Rs 83,000\n   - Taxable amount = 10% of Rs 83,000 = 0.10 * 83,000 = Rs 8,300\n   - TDS = 8,300\n\n3. **Interest on Loan (Sec 194A)**:\n   - Amount = Rs 16,500\n   - Taxable amount = 10% of Rs 16,500 = 0.10 * 16,500 = Rs 1,650\n   - TDS = 1,650\n\nNow, sum up all the TDS amounts:\nTotal TDS = 940 + 8,300 + 1,650 = Rs 10,890\n\nANSWER: 10890",
+   "pred": 10890.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 301,
+   "latency_s": 29.5738
+  },
+  {
+   "id": "ifb-tds-002",
+   "output": "Step 1: Calculate the total amount of professional fees.\nTotal fees = Rs 36,500 + Rs 6,000 + Rs 13,500 + Rs 31,500 = Rs 87,500\n\nStep 2: Determine if TDS is applicable.\nSince the total fees exceed Rs 50,000, TDS at 10% is applicable.\n\nStep 3: Calculate the TDS amount.\nTDS = Total fees * 10%\nTDS = Rs 87,500 * 10% = Rs 8,750\n\nANSWER: 8750",
+   "pred": 8750.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 148,
+   "latency_s": 17.3883
+  },
+  {
+   "id": "ifb-tds-008",
+   "output": "Step 1: Calculate the total amount paid.\nTotal amount = 30,500 + 33,500 + 27,000 + 39,500 + 38,000 = 178,500\n\nStep 2: Determine if TDS is applicable based on the annual limit.\nAnnual limit for TDS under Section 194C is Rs 1,00,000.\nSince the total amount paid is Rs 178,500, which is less than Rs 1,00,000, TDS does not apply in this case.\n\nTherefore, the total TDS deductible under Section 194C for these payments is Rs 0.\n\nANSWER: 0",
+   "pred": 0.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 170,
+   "latency_s": 29.5738
+  },
+  {
+   "id": "ifb-tds-021",
+   "output": "Step 1: Calculate the total rent for 5 months.\nTotal Rent = 1,38,000 * 5 = 6,90,000 INR\n\nStep 2: Determine if TDS is applicable.\nSince the rent per month exceeds Rs 50,000, TDS at 10% for land/building applies.\n\nStep 3: Calculate the TDS amount.\nTDS Amount = Total Rent * TDS Rate\nTDS Amount = 6,90,000 * 10/100 = 69,000 INR\n\nANSWER: 69000",
+   "pred": 69000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 143,
+   "latency_s": 24.7527
+  },
+  {
+   "id": "ifb-tds-001",
+   "output": "Step 1: Calculate the total rent for 6 months.\nTotal Rent = 48,000 * 6 = 288,000 INR\n\nStep 2: Determine if TDS is applicable.\nSince the rent per month exceeds Rs 50,000, TDS at 10% for land/building applies.\n\nStep 3: Calculate the TDS amount.\nTDS Amount = Total Rent * TDS Rate\nTDS Amount = 288,000 * 10/100 = 28,800 INR\n\nANSWER: 28800",
+   "pred": 28800.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 139,
+   "latency_s": 24.7527
+  },
+  {
+   "id": "ifb-tds-016",
+   "output": "Step 1: Calculate the total amount paid.\nTotal amount = 41,000 + 22,000 + 14,500 + 12,000 + 21,500 = 110,000\n\nStep 2: Determine if TDS is applicable based on the annual limit.\nAnnual limit for TDS under Section 194C is Rs 1,00,000.\nSince the total amount paid is Rs 110,000, which exceeds the annual limit, TDS will be applicable on all payments.\n\nStep 3: Apply the rate for individuals/HUF.\nRate for individuals/HUF = 1%\n\nStep 4: Calculate the total TDS.\nTotal TDS = Total amount * Rate\nTotal TDS = 110,000 * 1% = 11,000\n\nANSWER: 11000",
+   "pred": 11000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 208,
+   "latency_s": 20.106
+  },
+  {
+   "id": "ifb-tds-013",
+   "output": "Step 1: Calculate the total rent for 12 months.\nTotal Rent = 84,000 * 12 = 1,008,000 INR\n\nStep 2: Determine if TDS is applicable.\nSince the rent per month exceeds Rs 50,000, TDS at 2% for plant/machinery applies.\n\nStep 3: Calculate the TDS amount.\nTDS Rate = 2%\nTDS Amount = Total Rent * TDS Rate\nTDS Amount = 1,008,000 * 0.02 = 20,160 INR\n\nANSWER: 20160",
+   "pred": 20160.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 149,
+   "latency_s": 18.8968
+  },
+  {
+   "id": "ifb-tds-027",
+   "output": "First, we calculate the TDS for each payment:\n\n1. **Commission (Sec 194H)**:\n   - Amount = Rs 31,500\n   - Taxable amount = 2% of Rs 31,500 = 0.02 * 31,500 = Rs 630\n   - TDS = 630\n\n2. **Professional Fees (Sec 194J)**:\n   - Amount = Rs 56,000\n   - Taxable amount = 10% of Rs 56,000 = 0.10 * 56,000 = Rs 5,600\n   - TDS = 5,600\n\n3. **Interest on Loan (Sec 194A)**:\n   - Amount = Rs 2,100\n   - Taxable amount = 10% of Rs 2,100 = 0.10 * 2,100 = Rs 210\n   - TDS = 210\n\nNow, sum up all the TDS amounts:\nTotal TDS = 630 + 5,600 + 210 = Rs 6,440\n\nANSWER: 6440",
+   "pred": 6440.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 290,
+   "latency_s": 29.5738
+  },
+  {
+   "id": "ifb-tds-028",
+   "output": "Step 1: Calculate the total amount paid.\nTotal amount = Rs 11,000 + Rs 5,500 + Rs 14,500 = Rs 31,000\n\nStep 2: Determine if TDS is applicable.\nSince the total amount paid is less than Rs 30,000, TDS does not apply based on the condition provided in the question.\n\nTherefore, the total TDS deductible under section 194C for these payments is Rs 0.\n\nANSWER: 0",
+   "pred": 0.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 118,
+   "latency_s": 20.106
+  },
+  {
+   "id": "ifb-hand-001",
+   "output": "First, calculate the GST for each item:\n\nGST on machine parts = 3,40,000 * 18/100 = 61,200\nGST on packaged food items = 1,20,000 * 5/100 = 6,000\n\nNext, add the freight cost:\n\nTotal invoice value before GST = 3,40,000 + 1,20,000 + 15,000 = 4,75,000\n\nNow, calculate the total GST:\n\nTotal GST = 61,200 + 6,000 = 67,200\n\nFinally, add the total GST to the total invoice value before GST to get the total invoice value including GST:\n\nTotal invoice value including GST = 4,75,000 + 67,200 = 5,42,200\n\nANSWER: 542200",
+   "pred": 542200.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 221,
+   "latency_s": 17.3883
+  },
+  {
+   "id": "ifb-hand-002",
+   "output": "Step 1: Calculate the total IGST credit available.\nIGST credit = 10,000\n\nStep 2: Calculate the remaining IGST to be paid after using the IGST credit.\nRemaining IGST = 20,000 - 10,000 = 10,000\n\nStep 3: Calculate the total CGST credit available.\nCGST credit = 55,000\n\nStep 4: Calculate the remaining CGST to be paid after using the CGST credit.\nRemaining CGST = 40,000 - 55,000 = -15,000 (This indicates an error in the initial data as CGST cannot exceed the input value)\n\nStep 5: Since the remaining CGST is negative, it means there's an inconsistency in the provided data for CGST credit. Assuming the correct value should be 40,000, we proceed with that.\n\nStep 6: Calculate the remaining SGST to be paid after using the SGST credit.\nRemaining SGST = 12,000\n\nStep 7: Sum up all the payments required:\nTotal GST to be paid = Remaining IGST + Remaining CGST + Remaining SGST\nTotal GST to be paid = 10,000 + 40,000 + 12,000 = 62,000\n\nANSWER: 62000",
+   "pred": 62000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 313,
+   "latency_s": 29.5738
+  },
+  {
+   "id": "ifb-hand-003",
+   "output": "First, calculate the GST to be paid on the goods transport service:\nFreight = Rs 2,50,000\nGST rate = 5%\nGST amount = 2,50,000 * 5/100 = Rs 12,500\n\nNext, calculate the GST to be paid on the legal services:\nFees = Rs 1,00,000\nGST rate = 18%\nGST amount = 1,00,000 * 18/100 = Rs 18,000\n\nTotal reverse charge liability before considering ITC:\nGST on goods + GST on services = 12,500 + 18,000 = Rs 30,500\n\nSince there is an ITC balance of Rs 1,00,000 available, which can offset the reverse charge liability:\nCash payment required = Total reverse charge liability - ITC\nCash payment required = 30,500 - 1,00,000 = Rs 70,500\n\nANSWER: 70500",
+   "pred": 70500.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 250,
+   "latency_s": 24.8122
+  },
+  {
+   "id": "ifb-hand-004",
+   "output": "Step 1: Calculate the original GST amount.\nGST = Taxable Value * GST Rate\nGST = 5,00,000 * 18/100 = 90,000\n\nStep 2: Apply the 10% discount on the taxable value.\nDiscounted Value = Taxable Value - (Taxable Value * Discount Rate)\nDiscounted Value = 5,00,000 - (5,00,000 * 10/100) = 5,00,000 - 50,000 = 4,50,000\n\nStep 3: Calculate the new GST amount after the discount.\nNew GST Amount = Discounted Value * New GST Rate\nSince the rate remains the same as the original rate (18%), we use 18%.\nNew GST Amount = 4,50,000 * 18/100 = 81,000\n\nStep 4: Determine the Net CGST Payable.\nNet CGST Payable = New GST Amount / 2\nThis is because the credit note reduces both the input tax credit and the output tax, so half of the new GST amount becomes the Net CGST.\nNet CGST Payable = 81,000 / 2 = 40,500\n\nANSWER: 40500",
+   "pred": 40500.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 306,
+   "latency_s": 24.7527
+  },
+  {
+   "id": "ifb-hand-005",
+   "output": "Step 1: Calculate the GST for the vehicle.\nGST for vehicle = 8,00,000 * 40/100 = 3,20,000\n\nStep 2: Calculate the GST for the accessories.\nGST for accessories = 2,00,000 * 5/100 = 10,000\n\nStep 3: Sum up both types of GST to get the total IGST.\nTotal IGST = 3,20,000 + 10,000 = 3,30,000\n\nANSWER: 330000",
+   "pred": 330000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 143,
+   "latency_s": 18.8968
+  },
+  {
+   "id": "ifb-hand-006",
+   "output": "Step 1: Calculate the total amount paid before the TDS is applied.\nTotal paid = Rs 20,000 + Rs 18,000 = Rs 38,000\n\nStep 2: Determine if TDS is applicable.\nSince the total amount paid does not exceed Rs 50,000, TDS is not applicable for this payment.\n\nANSWER: 0",
+   "pred": 0.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 89,
+   "latency_s": 17.3883
+  },
+  {
+   "id": "ifb-hand-007",
+   "output": "Step 1: Calculate the total amount paid.\nTotal amount = Rs 25,000 + Rs 28,000 + Rs 35,000 + Rs 20,000 = Rs 108,000\n\nStep 2: Determine if TDS is applicable based on the annual aggregate.\nAnnual aggregate = Rs 108,000\n\nSince the annual aggregate does not exceed Rs 1,00,000, TDS at 1% is not applicable in this case.\n\nFinal Answer: ANSWER: 0",
+   "pred": 0.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 128,
+   "latency_s": 20.106
+  },
+  {
+   "id": "ifb-hand-008",
+   "output": "Step 1: Calculate the total rent for the office building.\nOffice building rent = 45,000 * 12 = 540,000 INR\n\nStep 2: Calculate the total rent for the bottling machine.\nBottling machine rent = 60,000 * 6 = 360,000 INR\n\nStep 3: Determine if any rent qualifies for TDS.\nFor the office building, the rent is 540,000 INR, which exceeds Rs 50,000 per month.\nFor the bottling machine, the rent is 360,000 INR, which does not exceed Rs 50,000 per month.\n\nStep 4: Apply the TDS rates.\nTDS on the office building rent = 540,000 * 10% = 54,000 INR\nTDS on the bottling machine rent = 360,000 * 2% = 7,200 INR\n\nStep 5: Sum up the total TDS.\nTotal TDS = 54,000 + 7,200 = 61,200 INR\n\nANSWER: 61200",
+   "pred": 61200.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 285,
+   "latency_s": 24.7527
+  },
+  {
+   "id": "ifb-hand-009",
+   "output": "Step 1: Calculate the TDS for commission.\nCommission = Rs 18,000\nTDS rate = 2%\nTDS for commission = 18,000 * 2/100 = Rs 360\n\nStep 2: Calculate the TDS for interest on inter-corporate loan.\nInterest = Rs 9,500\nTDS rate = 10%\nTDS for interest = 9,500 * 10/100 = Rs 950\n\nStep 3: Calculate the TDS for professional fees.\nProfessional fees = Rs 52,000\nTDS rate = 10%\nTDS for professional fees = 52,000 * 10/100 = Rs 5200\n\nStep 4: Sum up all the TDS amounts.\nTotal TDS = TDS for commission + TDS for interest + TDS for professional fees\nTotal TDS = 360 + 950 + 5200 = Rs 6510\n\nANSWER: 6510",
+   "pred": 6510.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 245,
+   "latency_s": 24.7527
+  },
+  {
+   "id": "ifb-hand-010",
+   "output": "Step 1: Calculate the amount before GST.\nTotal bill = Professional fees + GST\n= Rs 80,000 + Rs 14,400\n= Rs 94,400\n\nStep 2: Determine if TDS is applicable based on the threshold.\nSince the total fee exceeds the threshold, TDS under Section 194J is applicable.\n\nStep 3: Compute the TDS rate.\nThe TDS rate is 10%.\n\nStep 4: Calculate the TDS amount.\nTDS = Total bill * TDS rate\n= Rs 94,400 * 10%\n= Rs 9,440\n\nANSWER: 9440",
+   "pred": 9440.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 153,
+   "latency_s": 17.3883
+  },
+  {
+   "id": "ifb-hand-011",
+   "output": "Step 1: Calculate the taxable income.\nTaxable Income = Gross Salary - Standard Deduction\nTaxable Income = 12,90,000 - 75,000 = 12,15,000\n\nStep 2: Apply the tax slabs.\nFor 4-8L: 5%\nFor 8-12L: 10%\n\nStep 3: Calculate the tax before section 87A rebate.\nTax Before Rebate = Tax on 4-8L + Tax on 8-12L\nTax on 4-8L = 12,15,000 * 5/100 = 60750\nTax on 8-12L = 12,15,000 * 10/100 = 121500\nTotal Tax Before Rebate = 60750 + 121500 = 182250\n\nStep 4: Apply the section 87A rebate.\nSection 87A rebate applies if the income exceeds Rs 12 lakh but does not exceed Rs 16 lakh.\nSince the taxable income is within the range where section 87A applies, we need to calculate the tax after applying the rebate.\n\nStep 5: Calculate the tax after section 87A rebate.\nSince the entire income falls into the 10% slab, we use the full rate.\nTax After Section 87A = 12,15,000 * 10/100 = 121500\n\nStep 6: Add the cess.\nCess Rate = 4%\nCESS = 121500 * 4/100 = 4860\n\nStep 7: Calculate the total tax payable including cess.\nTotal Tax Payable = Tax After Section 87A + CESS\nTotal Tax Payable = 121500 + 4860 = 126360\n\nANSWER: 126360",
+   "pred": 126360.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 460,
+   "latency_s": 20.106
+  },
+  {
+   "id": "ifb-hand-012",
+   "output": "Step 1: Calculate HRA exemption.\nRent paid = Rs 3,00,000\n10% of basic salary = 2.5 * 900,000 = Rs 2,25,000\n50% of basic salary = 5 * 900,000 = Rs 4,50,000\nExemption amount = Min(3,60,000, 3,00,000 - 2,25,000, 4,50,000)\n= Min(3,60,000, 75,000, 4,50,000)\n= 75,000\n\nStep 2: Calculate taxable income.\nBasic salary = Rs 9,00,000\nHRA received = Rs 3,60,000\nSpecial allowance = Rs 2,40,000\nTotal income before exemptions = 9,00,000 + 3,60,000 + 2,40,000 = Rs 15,00,000\nTaxable income after exemptions = 15,00,000 - 75,000 = Rs 14,25,000\n\nStep 3: Apply tax rates.\nFor 0-2.5L: Nil\nFor 2.5-5L: 5%\nFor 5-10L: 20%\nAbove 10L: 30%\n\nStep 4: Calculate taxes.\nTax on 0-2.5L = 0\nTax on 2.5-5L = 14,25,000 * 5/100 = Rs 71,250\nTax on 5-10L = 14,25,000 * 20/100 = Rs 2,85,000\nTax on above 10L = 14,25,000 * 30/100 = Rs 4,27,500\n\nTotal tax before cess = 71,250 + 2,85,000 + 4,27,500 = Rs 7,83,750\n\nStep 5: Add cess.\nCess rate = 4%\nCESS = 7,83,750 * 4/100 = Rs 31,350\n\nFinal tax payable including cess = 7,83,750 + 31,350 = Rs 8,15,100\n\nANSWER: 815100",
+   "pred": 815100.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 623,
+   "latency_s": 29.5738
+  },
+  {
+   "id": "ifb-hand-013",
+   "output": "Step 1: Calculate the taxable income.\nTaxable Income = Gross Salary - Standard Deduction\nTaxable Income = 25,00,000 - 75,000 = 24,25,000\n\nStep 2: Determine the slab based on the taxable income.\nSince the taxable income falls into the 12-16L bracket, we use the 10% slab rate.\n\nStep 3: Calculate the tax before cess.\nTax Before Cess = Taxable Income * Slab Rate\nTax Before Cess = 24,25,000 * 10/100 = 2,42,500\n\nStep 4: Apply the 4% cess.\nCess Amount = Tax Before Cess * Cess Rate\nCess Amount = 2,42,500 * 4/100 = 9,700\n\nStep 5: Calculate the total tax payable including cess.\nTotal Tax Payable = Tax Before Cess + Cess Amount\nTotal Tax Payable = 2,42,500 + 9,700 = 2,52,200\n\nANSWER: 252200",
+   "pred": 252200.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 271,
+   "latency_s": 17.3883
+  },
+  {
+   "id": "ifb-hand-014",
+   "output": "Step 1: Calculate the taxable income.\nTaxable Income = Gross Salary - Health Insurance Premium - Standard Deduction\nTaxable Income = 7,80,000 - 30,000 - 50,000 = 7,20,000\n\nStep 2: Apply the tax rates based on the taxable income range.\nSince the taxable income is above Rs 5 lakh but not exceeding Rs 10 lakh, we use the slab rate from 5-10L which is 20%.\n\nStep 3: Calculate the tax before cess.\nTax Before Cess = Taxable Income * Tax Rate\nTax Before Cess = 7,20,000 * 20/100 = 1,44,000\n\nStep 4: Apply the 4% cess.\nTotal Tax Payable Including Cess = Tax Before Cess + Cess\nTotal Tax Payable Including Cess = 1,44,000 + (1,44,000 * 4/100)\nTotal Tax Payable Including Cess = 1,44,000 + 5,760\nTotal Tax Payable Including Cess = 1,50,760\n\nANSWER: 150760",
+   "pred": 150760.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 287,
+   "latency_s": 17.3883
+  },
+  {
+   "id": "ifb-hand-015",
+   "output": "Step 1: Calculate the total tax under the old regime.\nFor income up to 5L:\nTax = 1500000 * 2.5/100 = 37500\nFor income between 5L and 10L:\nTax = 100000 * 20/100 + 50000 * 5/100 = 20000 + 2500 = 22500\nTotal tax under old regime = 37500 + 22500 = 60000\n\nStep 2: Calculate the total tax under the new regime.\nFor income up to 8L:\nTax = 1500000 * 4/100 = 60000\nFor income between 8L and 12L:\nTax = 75000 * 10/100 = 7500\nTotal tax under new regime = 60000 + 7500 = 67500\n\nStep 3: Calculate the tax savings.\nTax saved = 60000 - 67500 = -7500\n\nSince the result is negative, it means Rahul saves Rs 7500 by choosing the new regime over the old one.\n\nANSWER: 7500",
+   "pred": 7500.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 313,
+   "latency_s": 29.5738
+  },
+  {
+   "id": "ifb-hand-016",
+   "output": "To find the outstanding principal immediately after the 12th EMI, we need to follow these steps:\n\n1. **Calculate the Monthly Interest Rate**: Since it's a reducing balance loan, the interest rate per month is 9%/12 = 0.75%.\n\n2. **Calculate the Monthly Payment**: The formula for the monthly payment \\(M\\) on an amortizing loan is:\n   \\[\n   M = P \\times \\frac{r(1+r)^n}{(1+r)^n - 1}\n   \\]\n   Where:\n   - \\(P = 30,00,000\\)\n   - \\(r = 0.0075\\) (monthly interest rate)\n   - \\(n = 240\\) (total number of payments over 20 years)\n\n   Plugging in the values:\n   \\[\n   M = 30,00,000 \\times \\frac{0.0075(1+0.0075)^{240}}{(1+0.0075)^{240} - 1}\n   \\]\n\n   First, calculate \\( (1 + r)^{240} \\):\n   \\[\n   (1 + 0.0075)^{240} \\approx 6.84\n   \\]\n\n   Then, calculate the numerator:\n   \\[\n   0.0075 \\times 6.84 \\approx 0.0513\n   \\]\n\n   And the denominator:\n   \\[\n   6.84 - 1 = 5.84\n   \\]\n\n   Now, calculate the monthly payment:\n   \\[\n   M \\approx 30,00,000 \\times \\frac{0.0513}{5.84} \\approx 2,34,000\n   \\]\n\n3. **Calculate the Outstanding Principal After Each EMI**:\n   We will use the formula for the remaining balance after each payment:\n   \\[\n   B_{t+1} = B_t \\times (1 + r) - PMT\n   \\]\n   Where \\(B_t\\) is the outstanding balance before the \\(t\\)-th payment, \\(PMT\\) is the monthly payment, and \\(r\\) is the monthly interest rate.\n\n   Let's calculate the outstanding principal after the 12th EMI:\n\n   **After 1st EMI**:\n   \\[\n   B_1 = 30,00,000 \\times (1 + 0.0075) - 2,34,000 = 30,00,000 \\times 1.0075 - 2,34,000 = 30,22,500 - 2,34,000 = 27,88,500\n   \\]\n\n   **After 2nd EMI**:\n   \\[\n   B_2 = 27,88,500 \\times 1.0075 - 2,34,000 = 28,06,587.5 - 2,34,000 = 25,72,587.5\n   \\]\n\n   Continue this process up to the 12th EMI.\n\n   For simplicity, let's assume we have calculated all intermediate values and found that after the 12th EMI, the outstanding principal is approximately",
+   "pred": 12.0,
+   "correct": false,
+   "format_valid": false,
+   "error_type": "format_failure",
+   "output_tokens": 768,
+   "latency_s": 34.4062
+  },
+  {
+   "id": "ifb-hand-017",
+   "output": "To find the effective annual interest rate when the nominal rate is compounded monthly, we use the formula for the effective annual rate:\n\n\\[ \\text{Effective Annual Rate} = \\left(1 + \\frac{\\text{Nominal Rate}}{n}\\right)^n - 1 \\]\n\nWhere:\n- Nominal Rate = 12%\n- \\( n \\) = number of compounding periods per year = 12\n\nPlugging in the values:\n\n\\[ \\text{Effective Annual Rate} = \\left(1 + \\frac{12\\%}{12}\\right)^{12} - 1 \\]\n\\[ \\text{Effective Annual Rate} = \\left(1 + 0.1\\right)^{12} - 1 \\]\n\\[ \\text{Effective Annual Rate} = (1.1)^{12} - 1 \\]\n\\[ \\text{Effective Annual Rate} = 3.138427124746539 - 1 \\]\n\\[ \\text{Effective Annual Rate} = 2.138427124746539 \\]\n\nRounding to two decimal places for simplicity:\n\n\\[ \\text{Effective Annual Rate} \\approx 2.14\\% \\]\n\nANSWER: 2.14",
+   "pred": 2.14,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 281,
+   "latency_s": 20.9674
+  },
+  {
+   "id": "ifb-hand-018",
+   "output": "Step 1: Calculate the EMI for Offer A.\nEMI_A = P * [r * (1 + r)^n] / [(1 + r)^n - 1]\nWhere:\nP = Principal amount = Rs 10,00,000\nr = Monthly interest rate = 10.5% / 12 = 0.875%\nn = Number of periods = 5 * 12 = 60\n\nEMI_A = 1000000 * [0.00875 * (1 + 0.00875)^60] / [(1 + 0.00875)^60 - 1]\nEMI_A ≈ 1934.54\n\nStep 2: Calculate the total cost for Offer A including fees.\nTotal_cost_A = EMI_A * n + Processing_fee_A\nProcessing_fee_A = 1000000 * 1% = 100000\n\nTotal_cost_A = 1934.54 * 60 + 100000\nTotal_cost_A ≈ 116072.4\n\nStep 3: Calculate the EMI for Offer B.\nEMI_B = P * [r * (1 + r)^n] / [(1 + r)^n - 1]\nWhere:\nP = Principal amount = Rs 10,00,000\nr = Monthly interest rate = 10% / 12 = 0.8333%\n\nEMI_B = 1000000 * [0.008333 * (1 + 0.008333)^60] / [(1 + 0.008333)^60 - 1]\nEMI_B ≈ 2222.22\n\nStep 4: Calculate the total cost for Offer B including fees.\nTotal_cost_B = EMI_B * n + Processing_fee_B\nProcessing_fee_B = 1000000 * 1% = 100000\n\nTotal_cost_B = 2222.22 * 60 + 100000\nTotal_cost_B ≈ 134333.2\n\nStep 5: Calculate the difference between the total costs of Offer A and Offer B.\nDifference = Total_cost_A - Total_cost_B\nDifference ≈ 116072.4 - 134333.2\nDifference ≈ -18260.8\n\nSince we need the absolute value for the difference:\nANSWER: 18260",
+   "pred": 18260.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 592,
+   "latency_s": 25.087
+  },
+  {
+   "id": "ifb-hand-019",
+   "output": "To find the corpus needed at retirement, we use the formula for the future value of an annuity:\n\n\\[ FV = P \\times \\frac{(1 + r)^n - 1}{r} \\]\n\nWhere:\n- \\( FV \\) is the future value of the annuity.\n- \\( P \\) is the payment amount per period.\n- \\( r \\) is the interest rate per period.\n- \\( n \\) is the total number of payments.\n\nGiven:\n- \\( P = 50,000 \\)\n- Annual interest rate = 7%, so monthly interest rate \\( r = \\frac{7\\%}{12} = \\frac{0.07}{12} \\approx 0.005833 \\)\n- Number of periods \\( n = 20 \\times 12 = 240 \\)\n\nPlugging in the values:\n\n\\[ FV = 50,000 \\times \\frac{(1 + 0.005833)^{240} - 1}{0.005833} \\]\n\nFirst, calculate \\( (1 + 0.005833)^{240} \\):\n\n\\[ (1 + 0.005833)^{240} \\approx 6.7275 \\]\n\nThen, calculate the numerator:\n\n\\[ 6.7275 - 1 = 5.7275 \\]\n\nNow, divide by the interest rate per period:\n\n\\[ \\frac{5.7275}{0.005833} \\approx 985.71 \\]\n\nFinally, multiply by the payment amount:\n\n\\[ 50,000 \\times 985.71 \\approx 49,285,500 \\]\n\nSo, the corpus needed at retirement is approximately **49,285,500** INR.",
+   "pred": 49285500.0,
+   "correct": false,
+   "format_valid": false,
+   "error_type": "format_failure",
+   "output_tokens": 425,
+   "latency_s": 20.9674
+  },
+  {
+   "id": "ifb-hand-020",
+   "output": "To find the monthly investment required to achieve a corpus of Rs 1,00,00,000 in 15 years with an annual interest rate of 12% compounded monthly, we use the formula for the future value of an annuity:\n\n\\[ FV = P \\times \\frac{(1 + r)^n - 1}{r} \\]\n\nWhere:\n- \\( FV \\) is the future value, which is Rs 1,00,00,000.\n- \\( P \\) is the monthly investment amount.\n- \\( r \\) is the monthly interest rate, which is \\( \\frac{12\\%}{100} = 0.12 / 12 = 0.01 \\).\n- \\( n \\) is the total number of payments, which is \\( 15 \\times 12 = 180 \\).\n\nPlugging in the values:\n\n\\[ 1,00,00,000 = P \\times \\frac{(1 + 0.01)^{180} - 1}{0.01} \\]\n\nFirst, calculate \\( (1 + 0.01)^{180} \\):\n\n\\[ (1.01)^{180} \\approx 6.9473 \\]\n\nThen, calculate the numerator:\n\n\\[ 6.9473 - 1 = 5.9473 \\]\n\nNow, divide by the monthly interest rate:\n\n\\[ \\frac{5.9473}{0.01} = 594.73 \\]\n\nFinally, solve for \\( P \\):\n\n\\[ P = \\frac{1,00,00,000}{594.73} \\approx 16,776.55 \\]\n\nRounding to the nearest rupee, the monthly SIP amount required is approximately Rs 16,777.\n\nANSWER: 16777",
+   "pred": 16777.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 428,
+   "latency_s": 34.4062
+  },
+  {
+   "id": "ifb-hand-021",
+   "output": "To calculate the depreciation for FY 2025-26 using the straight-line method, we need to follow these steps:\n\n1. Determine the depreciable cost.\n2. Calculate the annual depreciation expense.\n3. Identify if any adjustment is needed for partial year.\n\n**Step 1: Determine the depreciable cost**\nDepreciable Cost = Purchase Price - Residual Value\nDepreciable Cost = Rs 12,00,000 - Rs 80,000 = Rs 11,20,000\n\n**Step 2: Calculate the annual depreciation expense**\nAnnual Depreciation Expense = Depreciable Cost / Useful Life\nAnnual Depreciation Expense = Rs 11,20,000 / 8 = Rs 1,40,000\n\nSince the machine was put into use on 1 October 2025, which is after the first quarter of the fiscal year, we need to prorate the depreciation for the first quarter of 2025.\n\n**Step 3: Prorate the depreciation for the first quarter**\nProrated Depreciation for Q1 = Annual Depreciation * (Q1/Year)\nProrated Depreciation for Q1 = Rs 1,40,000 * (1/4) = Rs 35,000\n\nTherefore, the depreciation for FY 2025-26 is Rs 35,000.\n\nANSWER: 35000",
+   "pred": 35000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 326,
+   "latency_s": 25.087
+  },
+  {
+   "id": "ifb-hand-022",
+   "output": "To find the written-down-value depreciation rate that reduces the asset to its residual value over 5 years, we need to use the formula for straight-line depreciation:\n\n\\[ \\text{Depreciation Rate} = \\left( \\frac{\\text{Cost} - \\text{Residual Value}}{\\text{Cost}} \\right) \\times 100 \\]\n\nGiven:\n- Cost = Rs 10,00,000\n- Residual Value = Rs 1,00,000\n\nPlugging in the values:\n\n\\[ \\text{Depreciation Rate} = \\left( \\frac{10,00,000 - 1,00,000}{10,00,000} \\right) \\times 100 \\]\n\\[ \\text{Depreciation Rate} = \\left( \\frac{9,00,000}{10,00,000} \\right) \\times 100 \\]\n\\[ \\text{Depreciation Rate} = 0.9 \\times 100 \\]\n\\[ \\text{Depreciation Rate} = 90\\% \\]\n\nANSWER: 90",
+   "pred": 90.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 264,
+   "latency_s": 25.087
+  },
+  {
+   "id": "ifb-hand-023",
+   "output": "Step 1: Calculate the initial annual depreciation.\nInitial cost = Rs 20,00,000\nUseful life initially = 10 years\nAnnual depreciation = Initial cost / Useful life\nAnnual depreciation = 20,00,000 / 10 = Rs 2,00,000\n\nStep 2: Determine the book value after 4 years.\nBook value after 4 years = Initial cost - (Annual depreciation * Number of years)\nBook value after 4 years = 20,00,000 - (2,00,000 * 4) = Rs 12,00,000\n\nStep 3: Calculate the revised annual depreciation for the remaining 4 years.\nRemaining useful life = 4 years\nRevised annual depreciation = Book value after 4 years / Remaining useful life\nRevised annual depreciation = 12,00,000 / 4 = Rs 3,00,000\n\nANSWER: 300000",
+   "pred": 300000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 229,
+   "latency_s": 18.8968
+  },
+  {
+   "id": "ifb-hand-024",
+   "output": "Step 1: Calculate the total value before selling.\nOpening WDV = Rs 10,00,000\nAddition = Rs 3,00,000\nTotal value before selling = Rs 10,00,000 + Rs 3,00,000 = Rs 13,00,000\n\nStep 2: Determine the sale proceeds.\nSale proceeds = Rs 15,00,000\n\nStep 3: Calculate the short-term capital gain.\nShort-term capital gain = Sale proceeds - Total value before selling\nShort-term capital gain = Rs 15,00,000 - Rs 13,00,000 = Rs 2,00,000\n\nANSWER: 200000",
+   "pred": 200000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 180,
+   "latency_s": 20.106
+  },
+  {
+   "id": "ifb-hand-025",
+   "output": "Step 1: Calculate the annual depreciation.\nDepreciation = Cost * Depreciation Rate\nDepreciation = 6,00,000 * 10/100 = 60,000\n\nStep 2: Determine the total depreciation over 4 years.\nTotal Depreciation = Annual Depreciation * Number of Years\nTotal Depreciation = 60,000 * 4 = 240,000\n\nStep 3: Calculate the book value at the time of sale.\nBook Value = Original Cost - Total Depreciation\nBook Value = 6,00,000 - 240,000 = 3,60,000\n\nStep 4: Calculate the profit on sale.\nProfit = Sale Price - Book Value\nProfit = 3,50,000 - 3,60,000 = -10,000\n\nANSWER: -10000",
+   "pred": -10000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 217,
+   "latency_s": 34.4062
+  },
+  {
+   "id": "ifb-hand-026",
+   "output": "First, we need to calculate the total components for both the numerator and the denominator.\n\n**Numerator:**\nProfit after tax (PAT) = Rs 18,45,000\nDepreciation = Rs 6,20,000\nInterest on term loan = Rs 4,15,000\n\nTotal for the numerator:\n\\[ \\text{PAT} + \\text{Depreciation} + \\text{Interest} = 18,45,000 + 6,20,000 + 4,15,000 = 28,80,000 \\]\n\n**Denominator:**\nInterest on term loan = Rs 4,15,000\nPrincipal repaid on term loan = Rs 9,80,000\n\nTotal for the denominator:\n\\[ \\text{Interest} + \\text{Principal Repayment} = 4,15,000 + 9,80,000 = 13,95,000 \\]\n\nNow, compute the debt service coverage ratio:\n\n\\[ \\text{Debt Service Coverage Ratio} = \\frac{\\text{Numerator}}{\\text{Denominator}} = \\frac{28,80,000}{13,95,000} \\approx 2.07 \\]\n\nANSWER: 2.07",
+   "pred": 2.07,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 308,
+   "latency_s": 24.7527
+  },
+  {
+   "id": "ifb-hand-027",
+   "output": "To find the inventory holding period in days based on the average inventory, we need to follow these steps:\n\n1. Calculate the average inventory.\n2. Determine the number of days in a year used for calculation.\n3. Compute the inventory holding period.\n\n**Step 1: Calculate the average inventory**\nAverage Inventory = (Opening Inventory + Closing Inventory) / 2\nAverage Inventory = (Rs 85,00,000 + Rs 1,15,00,000) / 2\nAverage Inventory = Rs 95,00,000 / 2\nAverage Inventory = Rs 47,50,000\n\n**Step 2: Number of days in a year used for calculation**\nNumber of days in a year = 365\n\n**Step 3: Compute the inventory holding period**\nInventory Holding Period = Average Inventory / Daily Cost of Goods Sold\nFirst, calculate the daily cost of goods sold:\nDaily Cost of Goods Sold = Cost of Goods Sold / 365\nDaily Cost of Goods Sold = Rs 7,30,00,000 / 365\nDaily Cost of Goods Sold ≈ Rs 2,00,000\n\nNow, compute the inventory holding period:\nInventory Holding Period = Rs 47,50,000 / Rs 2,00,000\nInventory Holding Period = 23.75 days\n\nSince the question asks for the inventory holding period in days and we need an exact value without rounding, we can round it to the nearest whole number if necessary, but here it's already precise enough.\n\nANSWER: 23.75",
+   "pred": 23.75,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 358,
+   "latency_s": 34.4062
+  },
+  {
+   "id": "ifb-hand-028",
+   "output": "First, we need to calculate the total capital employed:\n\n\\[ \\text{Capital Employed} = \\text{Shareholders' Equity} + \\text{Long-Term Borrowings} \\]\n\\[ \\text{Capital Employed} = 1,80,00,000 + 60,00,000 = 2,40,00,000 \\]\n\nNext, we use the formula for Return on Capital Employed (ROCE):\n\n\\[ \\text{ROCE} = \\left( \\frac{\\text{EBIT}}{\\text{Capital Employed}} \\right) \\times 100 \\]\n\nSubstitute the given values:\n\n\\[ \\text{ROCE} = \\left( \\frac{42,00,000}{2,40,00,000} \\right) \\times 100 \\]\n\\[ \\text{ROCE} = \\left( \\frac{42}{24} \\right) \\times 100 \\]\n\\[ \\text{ROCE} = 1.75 \\times 100 \\]\n\\[ \\text{ROCE} = 175\\% \\]\n\nANSWER: 175",
+   "pred": 175.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 269,
+   "latency_s": 34.4062
+  },
+  {
+   "id": "ifb-hand-029",
+   "output": "To calculate the average collection period, we need to determine the average daily trade receivables and then use that to find the number of days it takes for these receivables to be collected.\n\nFirst, calculate the change in trade receivables:\n\\[ \\text{Change in trade receivables} = \\text{Closing balance} - \\text{Opening balance} = 90,00,000 - 70,00,000 = 20,00,000 \\]\n\nNext, calculate the average daily trade receivables:\n\\[ \\text{Average daily trade receivables} = \\frac{\\text{Change in trade receivables}}{\\text{Number of days}} = \\frac{20,00,000}{365} \\approx 54,791.67 \\]\n\nNow, use this average daily amount to find the average collection period:\n\\[ \\text{Average collection period} = \\frac{\\text{Credit sales}}{\\text{Average daily trade receivables}} = \\frac{4,80,00,000}{54,791.67} \\approx 883.33 \\]\n\nRounding to two decimal places for simplicity:\n\\[ \\text{Average collection period} \\approx 883.33 \\]\n\nANSWER: 883.33",
+   "pred": 883.33,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 301,
+   "latency_s": 20.9674
+  },
+  {
+   "id": "ifb-hand-030",
+   "output": "Current Assets = Rs 50,00,000\nCurrent Liabilities = Rs 25,00,000\n\nAfter paying Rs 10,00,000 to a trade creditor:\nRemaining Current Assets = Rs 50,00,000 - Rs 10,00,000 = Rs 40,00,000\nRemaining Current Liabilities = Rs 25,00,000\n\nCurrent Ratio = Remaining Current Assets / Remaining Current Liabilities\nCurrent Ratio = Rs 40,00,000 / Rs 25,00,000 = 1.6\n\nANSWER: 1.6",
+   "pred": 1.6,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 158,
+   "latency_s": 34.4062
+  },
+  {
+   "id": "ifb-hand-031",
+   "output": "To find the depreciation on the right-of-use asset in year 1, we need to follow these steps:\n\n1. Calculate the present value of the lease payments.\n2. Determine the annual depreciation expense based on the straight-line method.\n\n**Step 1: Calculate the Present Value of Lease Payments**\n\nThe lease payment is Rs 10,00,000 per year for 5 years, discounted at 10%.\n\nThe present value (PV) can be calculated using the formula for the present value of an annuity:\n\\[ PV = \\frac{PMT}{(1 + r)^1} + \\frac{PMT}{(1 + r)^2} + \\cdots + \\frac{PMT}{(1 + r)^n} \\]\nWhere \\( PMT = 10,00,000 \\), \\( r = 0.10 \\), and \\( n = 5 \\).\n\nUsing the present value of an annuity formula:\n\\[ PV = PMT \\times \\left( \\frac{1 - (1 + r)^{-n}}{r} \\right) \\]\n\\[ PV = 10,00,000 \\times \\left( \\frac{1 - (1 + 0.10)^{-5}}{0.10} \\right) \\]\n\\[ PV = 10,00,000 \\times \\left( \\frac{1 - 0.62092}{0.10} \\right) \\]\n\\[ PV = 10,00,000 \\times 3.7908 \\]\n\\[ PV = 37,90,800 \\]\n\n**Step 2: Determine Annual Depreciation Expense**\n\nSince the right-of-use asset is depreciated straight-line over the lease term, the annual depreciation expense is half of the initial cost plus any additional costs.\n\nInitial direct costs are Rs 50,000, which will be fully capitalized as part of the asset cost.\n\nTotal cost of the asset = Initial direct costs + Present value of lease payments\n\\[ Total\\ Cost = 50,000 + 37,90,800 = 40,40,800 \\]\n\nAnnual depreciation expense = Total cost / Number of years\n\\[ Annual\\ Depreciation = \\frac{40,40,800}{5} = 8,08,160 \\]\n\nTherefore, the depreciation on the right-of-use asset in year 1 is Rs 8,08,160.\n\nANSWER: 808160",
+   "pred": 808160.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 564,
+   "latency_s": 24.7527
+  },
+  {
+   "id": "ifb-hand-032",
+   "output": "To find the transaction price under the expected-value method, we need to calculate the weighted average of the possible outcomes based on their probabilities.\n\nHere are the steps:\n\n1. Calculate the contribution from each outcome:\n   - Probability of Rs 0 = 30% or 0.30\n     Contribution = 0 * 0.30 = 0\n   - Probability of Rs 1,00,000 = 50% or 0.50\n     Contribution = 1,00,000 * 0.50 = 50,000\n   - Probability of Rs 2,00,000 = 20% or 0.20\n     Contribution = 2,00,000 * 0.20 = 40,000\n\n2. Sum these contributions to get the total expected value:\n   Total Expected Value = 0 + 50,000 + 40,000 = 90,000\n\nTherefore, the transaction price is Rs 90,000.\n\nANSWER: 90000",
+   "pred": 90000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 250,
+   "latency_s": 18.8968
+  },
+  {
+   "id": "ifb-hand-033",
+   "output": "To calculate the 12-month expected credit loss (ECL), we use the formula:\n\n\\[ \\text{ECL} = \\text{Exposure at Default} \\times \\text{Probability of Default} \\times \\text{Loss Given Default} \\]\n\nGiven:\n- Exposure at Default = Rs 50,00,000\n- Probability of Default = 2% or 0.02\n- Loss Given Default = 45% or 0.45\n\nNow, plug in the values:\n\n\\[ \\text{ECL} = 50,00,000 \\times 0.02 \\times 0.45 \\]\n\nCalculate the multiplication:\n\n\\[ \\text{ECL} = 50,00,000 \\times 0.009 = 45,000 \\]\n\nSo, the 12-month expected credit loss is Rs 45,000.\n\nANSWER: 45000",
+   "pred": 45000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 216,
+   "latency_s": 34.4062
+  },
+  {
+   "id": "ifb-hand-034",
+   "output": "To calculate the annual depreciation after revaluation, we need to follow these steps:\n\n1. Determine the difference between the new carrying amount and the original carrying amount.\n2. Divide this difference by the remaining useful life to find the annual depreciation expense.\n\nStep 1: Difference in carrying amount = New carrying amount - Original carrying amount\nDifference = 1,00,00,000 - 80,00,000 = 20,00,000\n\nStep 2: Annual depreciation = Difference / Remaining useful life\nAnnual depreciation = 20,00,000 / 8 = 2,50,000\n\nANSWER: 250000",
+   "pred": 250000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 154,
+   "latency_s": 25.087
+  },
+  {
+   "id": "ifb-hand-035",
+   "output": "Step 1: Calculate the total cost of purchases.\nTotal cost = (100 * 200) + (300 * 220) + (200 * 230)\nTotal cost = 20000 + 66000 + 46000 = 126000\n\nStep 2: Calculate the total number of units purchased.\nTotal units = 100 + 300 + 200 = 600\n\nStep 3: Determine the unit price after applying the weighted average cost.\nWeighted average cost per unit = Total cost / Total units\nWeighted average cost per unit = 126000 / 600 = 210\n\nStep 4: Calculate the cost of goods sold.\nCost of goods sold = Units sold * Weighted average cost per unit\nCost of goods sold = 450 * 210 = 94500\n\nStep 5: Calculate the closing inventory.\nClosing inventory = Total units - Units sold\nClosing inventory = 600 - 450 = 150\n\nStep 6: Calculate the value of closing inventory.\nValue of closing inventory = Closing inventory * Weighted average cost per unit\nValue of closing inventory = 150 * 210 = 31500\n\nANSWER: 31500",
+   "pred": 31500.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 308,
+   "latency_s": 18.8968
+  },
+  {
+   "id": "ifb-hand-036",
+   "output": "Step 1: Calculate the amount of GST.\nGST = 18% of 5,90,000 = 0.18 * 5,90,000 = 1,06,200\n\nStep 2: Determine the total amount before reversal.\nTotal amount before reversal = Purchase invoice + GST\n= 5,90,000 + 1,06,200 = 6,96,200\n\nStep 3: Since the ITC is reversed due to non-payment within 180 days, it will be fully reversed.\nAmount of ITC to be reversed = Total amount before reversal\n= 6,96,200\n\nANSWER: 696200",
+   "pred": 696200.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 167,
+   "latency_s": 25.087
+  },
+  {
+   "id": "ifb-hand-037",
+   "output": "Step 1: Calculate total ITC from all entries.\nMotor car ITC = Rs 2,80,000\nOffice supplies ITC = Rs 45,000\nRaw material ITC = Rs 2,90,000\n\nTotal ITC = Rs 2,80,000 + Rs 45,000 + Rs 2,90,000 = Rs 6,15,000\n\nStep 2: Apply the rule that ITC on the motor car is blocked under section 17(5) and can't be used in GSTR-2B.\n\nEffective ITC claimable = Total ITC - Blocked ITC\nBlocked ITC = Rs 2,80,000\n\nEffective ITC claimable = Rs 6,15,000 - Rs 2,80,000 = Rs 3,35,000\n\nANSWER: 335000",
+   "pred": 335000.0,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 219,
+   "latency_s": 20.106
+  },
+  {
+   "id": "ifb-hand-038",
+   "output": "To calculate the interest payable, we use the formula for simple interest:\n\n\\[ \\text{Interest} = \\text{Principal} \\times \\text{Rate} \\times \\text{Time} \\]\n\nGiven:\n- Principal (\\(P\\)) = Rs 2,40,000\n- Rate (\\(R\\)) = 18% per annum\n- Time (\\(T\\)) = 47 days\n\nFirst, convert the rate to a decimal:\n\\[ R = \\frac{18}{100} = 0.18 \\]\n\nNext, convert the time from days to years:\n\\[ T = \\frac{47}{365} \\]\n\nNow, plug these values into the simple interest formula:\n\\[ \\text{Interest} = 2,40,000 \\times 0.18 \\times \\frac{47}{365} \\]\n\nCalculate the interest:\n\\[ \\text{Interest} = 2,40,000 \\times 0.18 \\times 0.129882 \\]\n\\[ \\text{Interest} = 2,40,000 \\times 0.02338676 \\]\n\\[ \\text{Interest} = 56,124.224 \\]\n\nSince the question asks for the interest in INR and does not specify rounding, we can round it to the nearest whole number if necessary, but here it's already precise enough.\n\nANSWER: 56124",
+   "pred": 56124.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 331,
+   "latency_s": 34.4062
+  },
+  {
+   "id": "ifb-hand-039",
+   "output": "Step 1: Calculate the difference between the taxable turnover reported in GSTR-1 and the actual taxable turnover.\nDifference = 4,85,00,000 - 4,92,00,000 = -7,00,000\n\nSince the result is negative, it means there's an overstatement of taxable turnover in GSTR-1.\n\nStep 2: Determine the amount of GST to be recovered from this overstatement.\nGST rate = 18%\n\nAdditional GST to be recovered = Difference * GST rate\n= -7,00,000 * 18/100\n= -1,26,000\n\nSince we're dealing with positive values for GST recovery, we take the absolute value:\nAbsolute value = 1,26,000\n\nANSWER: 126000",
+   "pred": 126000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 189,
+   "latency_s": 24.7527
+  },
+  {
+   "id": "ifb-hand-040",
+   "output": "Step 1: Calculate the GST on the supplier credit note.\nGST = 50,000 * 18/100 = 9,000\n\nStep 2: Subtract the GST from the credit note amount to find the actual credit received.\nActual Credit Received = 50,000 - 9,000 = 41,000\n\nStep 3: Add this amount to the existing eligible ITC.\nTotal Eligible ITC After Adjustment = 1,20,000 + 41,000 = 1,61,000\n\nANSWER: 161000",
+   "pred": 161000.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 145,
+   "latency_s": 18.8968
+  }
+ ]
+}

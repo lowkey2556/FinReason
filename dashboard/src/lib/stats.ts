@@ -53,7 +53,7 @@ export function takeaway(data: DashboardData): string | null {
     if (L && !L.is_smoke) {
       const vs = g.metrics.accuracy >= L.metrics.accuracy ? "matching or beating" : "behind";
       const sigL = !overlaps(ciOf(g), ciOf(L));
-      s += `, ${vs} the 5× larger model at ${p(L.metrics.accuracy)}${sigL ? "" : " (the gap is within noise)"}`;
+      s += `, ${vs} the 5× larger model at ${p(L.metrics.accuracy)}${sigL ? "" : " (their 95% intervals overlap)"}`;
     }
     return s + ".";
   }
