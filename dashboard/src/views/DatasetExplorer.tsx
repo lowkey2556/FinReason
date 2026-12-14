@@ -156,7 +156,7 @@ export function DatasetExplorer({ data }: { data: DashboardData }) {
                 <dd className="min-w-0 text-ink">
                   {current.source_url ? (
                     <a
-                      className="inline-flex items-center gap-1 break-all text-brand underline-offset-2 hover:underline"
+                      className="inline-flex items-center gap-1 break-all text-link underline-offset-2 hover:underline"
                       href={current.source_url}
                       target="_blank"
                       rel="noreferrer"

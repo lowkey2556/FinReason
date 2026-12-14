@@ -27,13 +27,13 @@
 <!-- RESULTS:START -->
 | System | Model | Accuracy | Format valid | Avg tokens | p50 latency | Cost / 1k Q |
 |---|---|---|---|---|---|---|
-| `base_small` | Qwen2.5-1.5B-Instruct (no tuning) | Not run yet | | | | |
-| `base_large` | Qwen2.5-7B-Instruct, 4-bit | Not run yet | | | | |
-| `sft_small` | 1.5B + LoRA SFT | Not run yet | | | | |
 | `grpo_small` | 1.5B + SFT + GRPO | Not run yet | | | | |
+| `sft_small` | 1.5B + LoRA SFT | Not run yet | | | | |
 | `agent_small_mcp` | 1.5B + MCP calculator tools | Not run yet | | | | |
 | `grpo_small_int4` | GRPO model, 4-bit serving | Not run yet | | | | |
 | `grpo_small_fp16_serving` | GRPO model, fp16 serving | Not run yet | | | | |
+| `base_small` | Qwen2.5-1.5B-Instruct (no tuning) | Not run yet | | | | |
+| `base_large` | Qwen2.5-7B-Instruct, 4-bit | Not run yet | | | | |
 
 <sub>Eval set: 100 templated test questions + 40 handcrafted hard ones. Cost = assumed T4 price x measured wall time (see `pricing_assumption` in each results file).</sub>
 <!-- RESULTS:END -->

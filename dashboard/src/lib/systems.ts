@@ -1,20 +1,20 @@
 import { ERROR_TYPES, SYSTEM_IDS, type ErrorType, type SystemId } from "./types";
 
 export const SYSTEM_META: Record<SystemId, { label: string; blurb: string; color: string }> = {
-  base_small: { label: "base_small", blurb: "Qwen2.5-1.5B-Instruct, no tuning", color: "var(--series-1)" },
-  base_large: { label: "base_large", blurb: "Qwen2.5-7B-Instruct, 4-bit", color: "var(--series-2)" },
-  sft_small: { label: "sft_small", blurb: "1.5B + LoRA SFT", color: "var(--series-3)" },
-  grpo_small: { label: "grpo_small", blurb: "1.5B + SFT + GRPO", color: "var(--series-4)" },
+  base_small: { label: "base_small", blurb: "Qwen2.5-1.5B-Instruct, no tuning", color: "var(--series-6)" },
+  base_large: { label: "base_large", blurb: "Qwen2.5-7B-Instruct, 4-bit", color: "var(--series-7)" },
+  sft_small: { label: "sft_small", blurb: "1.5B + LoRA SFT", color: "var(--series-2)" },
+  grpo_small: { label: "grpo_small", blurb: "1.5B + SFT + GRPO", color: "var(--series-1)" },
   agent_small_mcp: {
     label: "agent_small_mcp",
     blurb: "1.5B + MCP calculator tools",
-    color: "var(--series-5)",
+    color: "var(--series-3)",
   },
-  grpo_small_int4: { label: "grpo_small_int4", blurb: "GRPO model, 4-bit serving", color: "var(--series-6)" },
+  grpo_small_int4: { label: "grpo_small_int4", blurb: "GRPO model, 4-bit serving", color: "var(--series-4)" },
   grpo_small_fp16_serving: {
     label: "grpo_small_fp16",
     blurb: "GRPO model, fp16 serving",
-    color: "var(--series-7)",
+    color: "var(--series-5)",
   },
 };
 

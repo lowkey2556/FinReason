@@ -8,7 +8,7 @@ const badgeVariants = cva(
     variants: {
       tone: {
         neutral: "bg-sunken text-muted",
-        brand: "bg-brand-tint text-brand",
+        brand: "bg-brand-tint text-link",
         good: "bg-sunken text-good",
         critical: "bg-sunken text-critical",
         smoke: "bg-smoke-bg text-smoke-ink",

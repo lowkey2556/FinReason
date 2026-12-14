@@ -8,16 +8,17 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parents[1]
 SYSTEMS = [
-    "base_small",
-    "base_large",
-    "sft_small",
     "grpo_small",
+    "sft_small",
     "agent_small_mcp",
     "grpo_small_int4",
     "grpo_small_fp16_serving",
+    "base_small",
+    "base_large",
 ]
 # Validated categorical palette (light mode) from the FinReason design system.
-COLORS = ["#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2"]
+# FinReason series (light), validated with the dataviz palette checker; gold is reserved for grpo_small.
+COLORS = ["#f0cd6e", "#467750", "#1898b7", "#89c07e", "#008877", "#6d8bcc", "#8c4971"]
 
 
 def load_results(include_smoke: bool) -> dict[str, dict[str, Any]]:

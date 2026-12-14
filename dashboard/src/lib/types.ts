@@ -1,13 +1,13 @@
 // Hand-written to match results/schema.json (schema_version 1.0) and the GRPO curves file.
 
 export const SYSTEM_IDS = [
-  "base_small",
-  "base_large",
-  "sft_small",
   "grpo_small",
+  "sft_small",
   "agent_small_mcp",
   "grpo_small_int4",
   "grpo_small_fp16_serving",
+  "base_small",
+  "base_large",
 ] as const;
 export type SystemId = (typeof SYSTEM_IDS)[number];
 

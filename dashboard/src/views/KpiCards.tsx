@@ -65,7 +65,10 @@ export function KpiCards({ data }: { data: DashboardData }) {
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: i * 0.04, duration: 0.25 }}
         >
-          <Card className="h-full p-5">
+          {/* gold is reserved for grpo_small and this headline KPI */}
+          <Card
+            className={`h-full p-5 ${k.label === "GRPO vs base_small" ? "border-t-4 border-t-highlight" : ""}`}
+          >
             <div className="flex items-center justify-between text-sm text-muted">
               <span className="inline-flex items-center gap-2">
                 {k.icon}

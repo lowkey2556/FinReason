@@ -13,7 +13,7 @@ import matplotlib.pyplot as plt  # noqa: E402
 from matplotlib import font_manager  # noqa: E402
 from results_io import COLORS, ROOT, SYSTEMS, load_results  # noqa: E402
 
-INK, MUTED, GRID = "#14171f", "#5b6270", "#eceef2"
+INK, MUTED, GRID = "#2a3f3f", "#5f6b66", "#e3eae5"
 SMOKE = "SMOKE TEST — mock model, not a real result"
 DISPLAY, MONO = "Space Grotesk", "JetBrains Mono"  # titles; numbers and ticks (body text is Inter)
 
@@ -28,7 +28,7 @@ def style(ax: plt.Axes) -> None:
     for s in ("top", "right"):
         ax.spines[s].set_visible(False)
     for s in ("left", "bottom"):
-        ax.spines[s].set_color("#c2c2c2")
+        ax.spines[s].set_color("#c9d6cd")
     ax.tick_params(colors=MUTED, labelsize=9, labelfontfamily=MONO)
     ax.grid(color=GRID, linewidth=0.8)
     ax.set_axisbelow(True)
@@ -54,7 +54,7 @@ def main() -> None:
     style(ax)
     ax.grid(axis="y", visible=False)
     if smoke:
-        ax.set_title(SMOKE, color="#6b4700", fontsize=10, fontfamily=DISPLAY, fontweight="semibold", loc="left")
+        ax.set_title(SMOKE, color="#8a6a14", fontsize=10, fontfamily=DISPLAY, fontweight="semibold", loc="left")
     fig.tight_layout()
     fig.savefig(out / "accuracy_by_system.png")
     plt.close(fig)

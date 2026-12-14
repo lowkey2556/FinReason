@@ -56,7 +56,7 @@ export default function App() {
             href="#top"
             className="flex items-center gap-2 font-display text-lg font-semibold tracking-tight text-ink"
           >
-            <span aria-hidden className="h-4 w-4 rounded-[4px] bg-accent" />
+            <span aria-hidden className="h-4 w-4 rounded-[4px] bg-brand" />
             FinReason
           </a>
           <nav aria-label="Sections" className="hidden gap-1 md:flex">
@@ -85,7 +85,7 @@ export default function App() {
 
       <main id="top" className="mx-auto max-w-7xl space-y-6 px-4 py-8 sm:px-6">
         <section>
-          <p className="text-sm font-medium text-accent">IndiaFinBench evaluation</p>
+          <p className="text-sm font-medium text-link">IndiaFinBench evaluation</p>
           <h1 className="mt-1 font-display text-2xl font-semibold tracking-tight text-ink">
             Can a post-trained 1.5B model match a 7B model, or a calculator agent, on Indian tax math?
           </h1>
