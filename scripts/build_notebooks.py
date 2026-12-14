@@ -38,6 +38,8 @@ for name in ("train.jsonl", "val.jsonl", "test.jsonl", "handcrafted.jsonl"):
     shutil.copy(find(name)[0], DATA / name)
 wheel = find("finreason-*.whl")[-1]
 subprocess.run([sys.executable, "-m", "pip", "install", "-q", f"{wheel}[train,track]", *EXTRA_PIP], check=True)
+# Kaggle ships torchao 0.10, which recent peft rejects at LoRA setup; nothing here uses torchao.
+subprocess.run([sys.executable, "-m", "pip", "uninstall", "-y", "-q", "torchao"], check=False)
 
 # Optional secrets (Add-ons -> Secrets). Without them W&B runs offline and HF push is skipped.
 try:
