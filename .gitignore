@@ -13,3 +13,7 @@ dashboard/public/data/
 kaggle/_build/
 *.zip
 .cache/
+kaggle_token.txt
+github_token.txt
+*.pem
+*.key
