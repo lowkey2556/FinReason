@@ -1,0 +1,15 @@
+__pycache__/
+*.egg-info/
+.venv/
+.env
+wandb/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+node_modules/
+dashboard/dist/
+dashboard/public/data/
+kaggle/_build/
+*.zip
+.cache/

@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finreason"
+version = "0.1.0"
+description = "FinReason + IndiaFinBench: post-training a 1.5B model for Indian financial and tax numerical reasoning."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{ name = "Raghu" }]
+dependencies = ["jsonschema>=4.20", "mcp>=2.3"]
+
+[project.optional-dependencies]
+train = ["torch", "transformers", "trl", "peft", "datasets", "accelerate", "bitsandbytes"]
+track = ["wandb", "weave"]
+charts = ["matplotlib", "numpy"]
+dev = ["pytest>=8", "ruff>=0.6", "pre-commit"]
+
+[project.scripts]
+finreason-eval = "finreason.evals.run:main"
+finreason-mcp = "finreason.agent.server:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+finreason = ["py.typed", "evals/results_schema.json"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "D"]
+ignore = ["D401", "D413", "D100", "D104", "D105", "D107", "D203", "D213", "D102", "D101", "D106"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["D"]
+"scripts/*" = ["D103"]
+"notebooks/*" = ["D103", "E402", "E501"]
+"scripts/build_notebooks.py" = ["E501"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.format]
+exclude = ["notebooks/*.ipynb"]
