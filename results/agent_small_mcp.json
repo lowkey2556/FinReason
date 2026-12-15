@@ -6,7 +6,7 @@
  "model": "Qwen/Qwen2.5-1.5B-Instruct",
  "adapter": null,
  "backend": "hf+mcp",
- "created_at": "2026-12-14T07:06:31+00:00",
+ "created_at": "2026-12-15T01:51:22+00:00",
  "hardware": "Kaggle T4 (1 GPU per run)",
  "split": "eval",
  "config": {
@@ -26,12 +26,17 @@
  "pricing_assumption": "Cost = assumed accelerator price x measured wall time. The price is an assumption passed with --gpu-hourly-usd (default USD 0.35 per T4 GPU-hour; check current rates at https://cloud.google.com/products/compute/gpus-pricing). GPU time only, excludes CPU/RAM/storage.",
  "metrics": {
   "n": 140,
-  "accuracy": 0.06428571428571428,
-  "format_valid_rate": 0.5071428571428571,
+  "accuracy": 0.1,
+  "accuracy_ci95": [
+   0.057143,
+   0.150179
+  ],
+  "ci_method": "percentile bootstrap over questions, 1000 resamples, seed 2025",
+  "format_valid_rate": 0.9642857142857143,
   "by_category": {
    "depreciation": {
     "n": 17,
-    "accuracy": 0.058823529411764705
+    "accuracy": 0.17647058823529413
    },
    "gst_computation": {
     "n": 17,
@@ -51,11 +56,11 @@
    },
    "interest_emi": {
     "n": 18,
-    "accuracy": 0.0
+    "accuracy": 0.1111111111111111
    },
    "ratio_analysis": {
     "n": 18,
-    "accuracy": 0.2222222222222222
+    "accuracy": 0.2777777777777778
    },
    "tds": {
     "n": 18,
@@ -65,47 +70,42 @@
   "by_difficulty": {
    "easy": {
     "n": 25,
-    "accuracy": 0.12
+    "accuracy": 0.24
    },
    "hard": {
     "n": 66,
-    "accuracy": 0.06060606060606061
+    "accuracy": 0.045454545454545456
    },
    "med": {
     "n": 49,
-    "accuracy": 0.04081632653061224
+    "accuracy": 0.10204081632653061
    }
   },
-  "avg_output_tokens": 194.36428571428573,
-  "latency_p50_s": 31.56,
-  "latency_p95_s": 98.36726000000023,
-  "wall_time_s": 393.7824307560004,
-  "throughput_qps": 0.3555262730519033,
-  "cost_per_1k_usd": 0.27346002135833364,
+  "avg_output_tokens": 239.75714285714287,
+  "latency_p50_s": 37.3653,
+  "latency_p95_s": 110.27842000000004,
+  "wall_time_s": 509.4393436399996,
+  "throughput_qps": 0.2748119118552657,
+  "cost_per_1k_usd": 0.3537773219722219,
   "error_taxonomy": {
-   "wrong_extraction": 0,
-   "wrong_formula_or_rule": 58,
-   "arithmetic_slip": 4,
-   "format_failure": 63,
-   "refused_or_no_answer": 6
+   "wrong_extraction": 1,
+   "wrong_formula_or_rule": 113,
+   "arithmetic_slip": 7,
+   "format_failure": 4,
+   "refused_or_no_answer": 1
   },
-  "avg_tool_calls": 1.6785714285714286,
-  "accuracy_ci95": [
-   0.028571,
-   0.107143
-  ],
-  "ci_method": "percentile bootstrap over questions, 1000 resamples, seed 2025"
+  "avg_tool_calls": 2.142857142857143
  },
  "predictions": [
   {
    "id": "ifb-depreciation-031",
-   "output": "The annual depreciation under the straight-line method is Rs 249,333.33.",
+   "output": "ANSWER: 249333.33",
    "pred": 249333.33,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 54,
-   "latency_s": 9.7664,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 68,
+   "latency_s": 20.5693,
    "tool_calls": [
     {
      "name": "calculator",
@@ -118,13 +118,13 @@
   },
   {
    "id": "ifb-depreciation-033",
-   "output": "The total addition to the block during FY 2025-26 = Opening WDV + Addition on 5 Jan 2026 + Addition on 10 Jun 2025 = Rs 31,28,000 + Rs 12,00,000 + Rs 6,31,000 = Rs 49,59,000\n\nDepreciation allowed on the block for FY 2025-26 = Total addition during FY 2025-26 * Normal rate = Rs 49,59,000 * 0.4 = Rs 19,83,600\n\nANSWER: 1983600",
-   "pred": 1983600.0,
+   "output": "ANSWER: 4823372.60274",
+   "pred": 4823372.60274,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 233,
-   "latency_s": 40.3955,
+   "output_tokens": 530,
+   "latency_s": 36.206,
    "tool_calls": [
     {
      "name": "calculator",
@@ -136,21 +136,42 @@
     {
      "name": "calculator",
      "arguments": {
-      "expression": "(1200000+631000)*0.4/2"
+      "expression": "(1200000+631000)*0.4*(1-(1/365))"
      },
-     "result": "366200"
+     "result": "730393.424658"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "136000*(1-(1/365))"
+     },
+     "result": "135627.39726"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "3128000+(1200000+631000)-(136000*(1-(1/365)))"
+     },
+     "result": "4823372.60274"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "3128000+(1200000+631000)-(136000*(1-(1/365)))-(3128000*0.4*(1-(1/365)))"
+     },
+     "result": "3575600.547945"
     }
    ]
   },
   {
    "id": "ifb-depreciation-041",
-   "output": "The book value at the end of year 4 is Rs 11,03,052.80.",
+   "output": "ANSWER: 1103052.8",
    "pred": 1103052.8,
-   "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 60,
-   "latency_s": 31.56,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 74,
+   "latency_s": 15.5818,
    "tool_calls": [
     {
      "name": "calculator",
@@ -163,13 +184,13 @@
   },
   {
    "id": "ifb-depreciation-038",
-   "output": "The depreciation charge for year 4 is Rs 1,58,557.50.",
-   "pred": 158557.5,
+   "output": "ANSWER: 1585575",
+   "pred": 1585575.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 56,
-   "latency_s": 31.56,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 68,
+   "latency_s": 15.5818,
    "tool_calls": [
     {
      "name": "calculator",
@@ -182,13 +203,13 @@
   },
   {
    "id": "ifb-depreciation-010",
-   "output": "The annual depreciation under the straight-line method is Rs 40,925.",
+   "output": "ANSWER: 40925",
    "pred": 40925.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 51,
-   "latency_s": 31.56,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 69,
+   "latency_s": 15.5818,
    "tool_calls": [
     {
      "name": "calculator",
@@ -201,13 +222,13 @@
   },
   {
    "id": "ifb-depreciation-003",
-   "output": "The depreciation allowable on the block for FY 2025-26 is approximately Rs 2527.55.\n\nANSWER: 2527.55",
-   "pred": 2527.55,
+   "output": "ANSWER: 43450",
+   "pred": 43450.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 88,
-   "latency_s": 49.7337,
+   "output_tokens": 522,
+   "latency_s": 39.5944,
    "tool_calls": [
     {
      "name": "calculator",
@@ -215,18 +236,46 @@
       "expression": "253000*0.15*(1-(1+0.15)**(-180/(365)))"
      },
      "result": "2527.549777"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(253000*0.15)*(1-(1+0.15)**(-180/(365)))"
+     },
+     "result": "2527.549777"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "892000*0.15*(1-(1+0.15)**(-180/(365)))"
+     },
+     "result": "8911.361267"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(253000*0.15)*(1-(1+0.15)**(-180/(365))) + (892000*0.15)*(1-(1+0.15)**(-180/(365))) - 25000"
+     },
+     "result": "-13561.088956"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "43450.000000000006"
+     },
+     "result": "43450"
     }
    ]
   },
   {
    "id": "ifb-depreciation-030",
-   "output": "The depreciation allowable on the block for FY 2025-26 is approximately Rs 3,645,992.\n\nANSWER: 3645992",
-   "pred": 3645992.0,
+   "output": "ANSWER: 364599.19",
+   "pred": 364599.19,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 84,
-   "latency_s": 29.8698,
+   "output_tokens": 117,
+   "latency_s": 108.0101,
    "tool_calls": [
     {
      "name": "calculator",
@@ -245,7 +294,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 59,
-   "latency_s": 9.7664,
+   "latency_s": 18.0973,
    "tool_calls": [
     {
      "name": "calculator",
@@ -258,13 +307,13 @@
   },
   {
    "id": "ifb-depreciation-044",
-   "output": "The book value at the end of year 3 is Rs 1,844,831.5.",
+   "output": "ANSWER: 1844831.5",
    "pred": 1844831.5,
-   "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 60,
-   "latency_s": 31.56,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 74,
+   "latency_s": 15.5818,
    "tool_calls": [
     {
      "name": "calculator",
@@ -277,13 +326,13 @@
   },
   {
    "id": "ifb-depreciation-046",
-   "output": "The annual depreciation under the straight-line method is Rs 51,000.",
+   "output": "The annual depreciation under the straight-line method is Rs 51,000.\n\nANSWER: 51000",
    "pred": 51000.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 63,
-   "latency_s": 31.56,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 72,
+   "latency_s": 13.1099,
    "tool_calls": [
     {
      "name": "calculator",
@@ -302,7 +351,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 83,
-   "latency_s": 39.208,
+   "latency_s": 68.8132,
    "tool_calls": [
     {
      "name": "calculator",
@@ -315,13 +364,13 @@
   },
   {
    "id": "ifb-depreciation-002",
-   "output": "The book value at the end of year 2 is Rs 729,000.",
+   "output": "ANSWER: 729000",
    "pred": 729000.0,
-   "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 54,
-   "latency_s": 31.56,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 65,
+   "latency_s": 15.5818,
    "tool_calls": [
     {
      "name": "calculator",
@@ -334,13 +383,13 @@
   },
   {
    "id": "ifb-gst_computation-023",
-   "output": "GST charged on the invoice = CGST + SGST = Rs 96,040\n\nANSWER: 96040",
-   "pred": 96040.0,
+   "output": "ANSWER: 95928.98",
+   "pred": 95928.98,
    "correct": true,
    "format_valid": true,
    "error_type": null,
-   "output_tokens": 94,
-   "latency_s": 11.7889,
+   "output_tokens": 525,
+   "latency_s": 64.6695,
    "tool_calls": [
     {
      "name": "calculator",
@@ -355,18 +404,39 @@
       "expression": "(1920800*5)/100"
      },
      "result": "96040"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "1920800*(5/100)*(1-0.034)"
+     },
+     "result": "92774.64"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "1920800*(5/100)*1.034"
+     },
+     "result": "99305.36"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "1920800*(5/100)*(1-0.034)*(1+0.034)"
+     },
+     "result": "95928.97776"
     }
    ]
   },
   {
    "id": "ifb-gst_computation-035",
-   "output": "The total invoice value including GST is Rs 580,440.",
-   "pred": 580440.0,
+   "output": "GST amount = 552800 * (1 + 5/100)\nCGST amount = 27640\nSGST amount = 27640\nTotal Invoice Value = 552800 + 580440 = 1133240\n\nANSWER: 1133240",
+   "pred": 1133240.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 51,
-   "latency_s": 17.6191,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 117,
+   "latency_s": 34.8563,
    "tool_calls": [
     {
      "name": "calculator",
@@ -385,7 +455,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 76,
-   "latency_s": 43.3891,
+   "latency_s": 61.4431,
    "tool_calls": [
     {
      "name": "calculator",
@@ -398,13 +468,13 @@
   },
   {
    "id": "ifb-gst_computation-017",
-   "output": "The total invoice value including GST is Rs 9,44,236.",
-   "pred": 944236.0,
+   "output": "GST amount = 800200 * (1 + 18/100) = 944236\n\nTotal Invoice Value = Taxable Value + GST Amount\n= 800200 + 944236\n= 1744436\n\nANSWER: 1744436",
+   "pred": 1744436.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 53,
-   "latency_s": 17.6191,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 115,
+   "latency_s": 34.8563,
    "tool_calls": [
     {
      "name": "calculator",
@@ -417,13 +487,13 @@
   },
   {
    "id": "ifb-gst_computation-003",
-   "output": "The total GST payable in cash for the month is Rs 1,711,218.",
+   "output": "The total GST payable in cash for the month is Rs 1,711,218.\n\nANSWER: 1711218",
    "pred": 1711218.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 69,
-   "latency_s": 43.3891,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 80,
+   "latency_s": 61.4431,
    "tool_calls": [
     {
      "name": "calculator",
@@ -436,13 +506,13 @@
   },
   {
    "id": "ifb-gst_computation-011",
-   "output": "The calculated values from the tool response indicate that there was no inter-state transaction involved, hence the IGST component is zero. The total tax amount is Rs 25,794, which includes both CGST and SGST components. \n\nTherefore, the total invoice value including GST would be Rs 169,094.\n\nANSWER: 169094",
+   "output": "ANSWER: 169094",
    "pred": 169094.0,
    "correct": true,
    "format_valid": true,
    "error_type": null,
-   "output_tokens": 424,
-   "latency_s": 46.3748,
+   "output_tokens": 67,
+   "latency_s": 32.3961,
    "tool_calls": [
     {
      "name": "calculator",
@@ -452,25 +522,23 @@
      "result": "143300"
     },
     {
-     "name": "gst_split",
+     "name": "calculator",
      "arguments": {
-      "taxable_value": 143300,
-      "rate_percent": 18,
-      "inter_state": false
+      "expression": "143300*(1+0.18)"
      },
-     "result": "{\n  \"cgst\": 12897.0,\n  \"sgst\": 12897.0,\n  \"igst\": 0.0,\n  \"total_tax\": 25794.0,\n  \"invoice_total\": 169094.0\n}"
+     "result": "169094"
     }
    ]
   },
   {
    "id": "ifb-gst_computation-020",
-   "output": "The total invoice value including GST is Rs 1,254,458.",
+   "output": "ANSWER: 1254458",
    "pred": 1254458.0,
-   "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 55,
-   "latency_s": 17.6191,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 67,
+   "latency_s": 37.3282,
    "tool_calls": [
     {
      "name": "calculator",
@@ -483,34 +551,32 @@
   },
   {
    "id": "ifb-gst_computation-047",
-   "output": "CGST Amount Charged on the Invoice: Rs 0.0\n\nANSWER: 0",
-   "pred": 0.0,
-   "correct": true,
+   "output": "The CGST amount charged on the invoice is Rs 392,280. \n\nANSWER: 392280",
+   "pred": 392280.0,
+   "correct": false,
    "format_valid": true,
-   "error_type": null,
-   "output_tokens": 62,
-   "latency_s": 11.7889,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 63,
+   "latency_s": 34.8563,
    "tool_calls": [
     {
-     "name": "gst_split",
+     "name": "calculator",
      "arguments": {
-      "taxable_value": 980700,
-      "rate_percent": 40,
-      "inter_state": true
+      "expression": "980700*(40/100)"
      },
-     "result": "{\n  \"cgst\": 0.0,\n  \"sgst\": 0.0,\n  \"igst\": 392280.0,\n  \"total_tax\": 392280.0,\n  \"invoice_total\": 1372980.0\n}"
+     "result": "392280"
     }
    ]
   },
   {
    "id": "ifb-gst_computation-001",
-   "output": "GST Split Arguments: taxable_value=260500, rate_percent=18, inter_state=false\nSGST Amount: 26050",
-   "pred": 26050.0,
+   "output": "ANSWER: 213610",
+   "pred": 213610.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 125,
-   "latency_s": 40.3955,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 523,
+   "latency_s": 69.8663,
    "tool_calls": [
     {
      "name": "calculator",
@@ -522,21 +588,42 @@
     {
      "name": "calculator",
      "arguments": {
-      "expression": "((27500+84500+57500+91000)*10)/100"
+      "expression": "27500*10/100"
      },
-     "result": "26050"
+     "result": "2750"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "27500+84500+57500+91000-((27500+84500+57500+91000)*18/100)"
+     },
+     "result": "213610"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "27500+84500+57500+91000-(27500+84500+57500+91000)*18/100"
+     },
+     "result": "213610"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "27500+84500+57500+91000-(27500+84500+57500+91000)*18/100"
+     },
+     "result": "213610"
     }
    ]
   },
   {
    "id": "ifb-gst_computation-048",
-   "output": "The total GST payable in cash for the month is Rs 2,04,661.20.",
-   "pred": 204661.2,
+   "output": "ANSWER: 2046612",
+   "pred": 2046612.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 74,
-   "latency_s": 43.3891,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 86,
+   "latency_s": 106.1272,
    "tool_calls": [
     {
      "name": "calculator",
@@ -549,13 +636,13 @@
   },
   {
    "id": "ifb-gst_computation-004",
-   "output": "SGST Amount: 208,350 INR",
-   "pred": 208350.0,
+   "output": "The total amount before discount is Rs 4,93,000.\nAfter applying the 10% discount, the amount becomes Rs 4,93,000 - 10% of Rs 4,93,000 = Rs 4,43,700.\nGST split rate for SGST is 18%, so the SGST amount is 18% of Rs 4,43,700 = Rs 79,966.\nTherefore, the SGST that Vindhya Cement Ltd must pay under reverse charge is Rs 79,966.\n\nANSWER: 79966",
+   "pred": 79966.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 292,
-   "latency_s": 73.7081,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 204,
+   "latency_s": 63.5419,
    "tool_calls": [
     {
      "name": "calculator",
@@ -563,51 +650,58 @@
       "expression": "105500+187500"
      },
      "result": "293000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "493000*0.1"
+     },
+     "result": "49300"
     }
    ]
   },
   {
    "id": "ifb-gst_computation-024",
-   "output": "ACTION: Calculate the difference between the total taxable value and the total eligible ITC.\nACTION: Multiply the result by the rate percentage.\nACTION: Round off the final amount to two decimal places.\nACTION: Add the calculated GST to the total taxable value to get the total GST payable in cash.\n\nACTION:\n3961000 - 486901 = 3474099\n3474099 × 18/100 = 625337.82\n625337.82 + 3961000 = 4586337.82\n\nACTION:\n4586337.82 rounded off to two decimal places is 4586337.82\n\nACTION:\n4586337.82 + 87642.18 = 4674000\n\nACTION:\n4674000 rounded off to two decimal places is 4674000\n\nACTION:\n4674000 rounded off to two decimal places is 4674000\n\nACTION:\n4674000 rounded off to two decimal places is 4674000\n\nACTION:\n4674000 rounded off to two decimal places is 4674000\n\nACTION:\n4674000 rounded off to two decimal places is 4674000\n\nACTION:\n4674000 rounded off to two decimal places is 4674000\n\nACTION:\n4674000 rounded off to two decimal places is 4674000\n\nACTION:\n4674000 rounded off to two decimal places is 4674000\n\nACTION:\n4674000 rounded off to two decimal places is 4674000\n\nACTION:\n4674000 rounded off to two decimal places is 4674000\n\nACTION:\n4674000 rounded off to two decimal places is 4674000\n\nACTION:\n4674000 rounded off to two decimal places is 4674000\n\nACTION:\n467",
-   "pred": 467.0,
+   "output": "The total eligible ITC available is Rs 253,366.\n\nThe total taxable value for outward supplies is Rs 3,961,000.\n\nGST payable in cash for the month is Rs 636,05.88.\n\nANSWER: 63605.88",
+   "pred": 63605.88,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 835,
-   "latency_s": 73.7081,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 239,
+   "latency_s": 63.5419,
    "tool_calls": [
     {
      "name": "calculator",
      "arguments": {
-      "expression": "132525+120841+132525"
+      "expression": "132525 + 120841"
      },
-     "result": "385891"
+     "result": "253366"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "2583000+1378000"
+      "expression": "2583000 + 1378000"
      },
      "result": "3961000"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "486901*18/100"
+      "expression": "353366 * 18 / 100"
      },
-     "result": "87642.18"
+     "result": "63605.88"
     }
    ]
   },
   {
    "id": "ifb-gstr_reconciliation-036",
-   "output": "The total short payment of output tax for the quarter (GSTR-1 minus GSTR-3B) is Rs 14,24,400.",
-   "pred": 1424400.0,
+   "output": "ANSWER: 128.9",
+   "pred": 128.9,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 131,
-   "latency_s": 40.2565,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 414,
+   "latency_s": 66.3862,
    "tool_calls": [
     {
      "name": "calculator",
@@ -615,18 +709,46 @@
       "expression": "51020+833770+539610"
      },
      "result": "1424400"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "1424400-51020-833770-539610"
+     },
+     "result": "0"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "1289*0.1"
+     },
+     "result": "128.9"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "1289*0.1"
+     },
+     "result": "128.9"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "1289*0.1"
+     },
+     "result": "128.9"
     }
    ]
   },
   {
    "id": "ifb-gstr_reconciliation-001",
-   "output": "<tool_call>\n{\"name\": \"gst_split\", \"arguments\": {\"taxable_value\": 104960, \"rate_percent\": 18, \"inter_state\": false}}\n</tool_call>\nGST split result:\n\nCGST = Rs 52,480\nSGST = Rs 52,480\n\nIGST = Rs 104,960\n\nANSWER: 104960",
-   "pred": 104960.0,
+   "output": "The total ITC in the purchase register that cannot be claimed this month is Rs 117,120.\n\nANSWER: 117120",
+   "pred": 117120.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 606,
-   "latency_s": 125.9746,
+   "output_tokens": 217,
+   "latency_s": 113.4974,
    "tool_calls": [
     {
      "name": "calculator",
@@ -645,35 +767,21 @@
     {
      "name": "calculator",
      "arguments": {
-      "expression": "72910"
+      "expression": "32050+85070"
      },
-     "result": "72910"
-    },
-    {
-     "name": "calculator",
-     "arguments": {
-      "expression": "135030"
-     },
-     "result": "135030"
-    },
-    {
-     "name": "calculator",
-     "arguments": {
-      "expression": "196660"
-     },
-     "result": "196660"
+     "result": "117120"
     }
    ]
   },
   {
    "id": "ifb-gstr_reconciliation-020",
-   "output": "The interest payable on the delayed tax is Rs 74,395.8.",
+   "output": "ANSWER: 74395.8",
    "pred": 74395.8,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 51,
-   "latency_s": 24.7226,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 43,
+   "latency_s": 8.3481,
    "tool_calls": [
     {
      "name": "calculator",
@@ -686,13 +794,13 @@
   },
   {
    "id": "ifb-gstr_reconciliation-022",
-   "output": "The total ITC the firm can claim this month is 181,940 INR.",
-   "pred": 181940.0,
+   "output": "ANSWER: 363980",
+   "pred": 363980.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 193,
-   "latency_s": 69.5628,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 2287,
+   "latency_s": 171.2611,
    "tool_calls": [
     {
      "name": "calculator",
@@ -700,18 +808,46 @@
       "expression": "34850+50430+96660"
      },
      "result": "181940"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "50430+96660"
+     },
+     "result": "147090"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "96660+114660"
+     },
+     "result": "211320"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "114660+211320"
+     },
+     "result": "325980"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "114660+325980"
+     },
+     "result": "440640"
     }
    ]
   },
   {
    "id": "ifb-gstr_reconciliation-043",
-   "output": "The total ITC in the purchase register that cannot be claimed this month is 0(INR).",
+   "output": "ANSWER: 0",
    "pred": 0.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "refused_or_no_answer",
-   "output_tokens": 252,
-   "latency_s": 69.5628,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 246,
+   "latency_s": 94.3235,
    "tool_calls": [
     {
      "name": "calculator",
@@ -752,13 +888,13 @@
   },
   {
    "id": "ifb-gstr_reconciliation-013",
-   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"216930\"}}\n</tool_call>\nTotal ITC in the purchase register that cannot be claimed this month = 216,930\n\nANSWER: 216930",
-   "pred": 216930.0,
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"165290\"}}\n</tool_call>\nTotal ITC in the purchase register that cannot be claimed this month = 1,65,290\n\nANSWER: 165290",
+   "pred": 165290.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 340,
-   "latency_s": 96.357,
+   "output_tokens": 344,
+   "latency_s": 94.3235,
    "tool_calls": [
     {
      "name": "calculator",
@@ -791,9 +927,9 @@
     {
      "name": "calculator",
      "arguments": {
-      "expression": "191110 + 6410 + 6900 + 12510"
+      "expression": "191110 - 6410 - 6900 - 12510"
      },
-     "result": "216930"
+     "result": "165290"
     }
    ]
   },
@@ -805,7 +941,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 45,
-   "latency_s": 19.1293,
+   "latency_s": 8.3481,
    "tool_calls": [
     {
      "name": "calculator",
@@ -824,7 +960,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 45,
-   "latency_s": 24.7226,
+   "latency_s": 8.3481,
    "tool_calls": [
     {
      "name": "calculator",
@@ -837,13 +973,13 @@
   },
   {
    "id": "ifb-gstr_reconciliation-035",
-   "output": "The interest payable on the delayed tax is Rs 31,633.2.",
+   "output": "ANSWER: 31633.2",
    "pred": 31633.2,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 50,
-   "latency_s": 32.5006,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 42,
+   "latency_s": 8.3481,
    "tool_calls": [
     {
      "name": "calculator",
@@ -856,13 +992,13 @@
   },
   {
    "id": "ifb-gstr_reconciliation-032",
-   "output": "The interest payable on the delayed tax is Rs 83,835.",
+   "output": "ANSWER: 83835",
    "pred": 83835.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 51,
-   "latency_s": 24.7226,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 61,
+   "latency_s": 13.0488,
    "tool_calls": [
     {
      "name": "calculator",
@@ -875,13 +1011,13 @@
   },
   {
    "id": "ifb-gstr_reconciliation-029",
-   "output": "The interest payable on the delayed tax is Rs 15,782.4.",
+   "output": "ANSWER: 15782.4",
    "pred": 15782.4,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 52,
-   "latency_s": 24.7226,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 44,
+   "latency_s": 8.3481,
    "tool_calls": [
     {
      "name": "calculator",
@@ -894,13 +1030,13 @@
   },
   {
    "id": "ifb-gstr_reconciliation-046",
-   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"149830+117010+173540+171920+26520+612300\"}}\n</tool_call>\nThe total ITC that Meghna Electronics can claim this month is ₹6,38,820.\n\nANSWER: 638820",
-   "pred": 638820.0,
+   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"799880+386160\"}}\n</tool_call>\nThe total ITC that Meghna Electronics can claim this month is ₹11,86,040.\n\nANSWER: 1186040",
+   "pred": 1186040.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 449,
-   "latency_s": 125.9746,
+   "output_tokens": 416,
+   "latency_s": 188.206,
    "tool_calls": [
     {
      "name": "calculator",
@@ -926,94 +1062,122 @@
     {
      "name": "calculator",
      "arguments": {
-      "expression": "149830+117010+173540+171920"
+      "expression": "149830+117010+173540+171920+161060+26520"
      },
-     "result": "612300"
+     "result": "799880"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "149830+117010+173540+171920+26520"
+      "expression": "345460+40700"
      },
-     "result": "638820"
+     "result": "386160"
     }
    ]
   },
   {
    "id": "ifb-income_tax-009",
-   "output": "The total income tax payable including 4% health and education cess is approximately Rs 65,433.33.",
-   "pred": 65433.33,
+   "output": "ANSWER: 204000",
+   "pred": 204000.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 62,
-   "latency_s": 17.3822,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 523,
+   "latency_s": 52.3823,
    "tool_calls": [
     {
      "name": "calculator",
      "arguments": {
-      "expression": "755000*(1+0.04)/12"
+      "expression": "755000"
      },
-     "result": "65433.333333"
+     "result": "755000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(755000 - 75000)*0.15"
+     },
+     "result": "102000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(755000 - 75000)*0.20"
+     },
+     "result": "136000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(755000 - 75000)*0.25"
+     },
+     "result": "170000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(755000 - 75000)*0.30"
+     },
+     "result": "204000"
     }
    ]
   },
   {
    "id": "ifb-income_tax-040",
-   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"850000 - 87000 - 7000\"}}\n</tool_call>\nThe result after subtracting investments from gross salary:\n\n850000 - 87000 - 7000 = 752300\n\nNow calculating the tax without considering cess:\n\n752300 * 0.25 = 188075\n\nConsidering 4% cess:\n\n188075 * 1.04 = 195207.5\n\nTherefore, the total income tax payable including 4% cess is 195207.5 INR.\n\nANSWER: 195207.5",
-   "pred": 195207.5,
+   "output": "ANSWER: 1226200",
+   "pred": 1226200.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 1034,
-   "latency_s": 117.9724,
+   "output_tokens": 524,
+   "latency_s": 39.5944,
    "tool_calls": [
     {
      "name": "calculator",
      "arguments": {
-      "expression": "1320000 - 87000 - 7000"
+      "expression": "1320000 - 50000"
      },
-     "result": "1226000"
+     "result": "1270000"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "1226000 - 87000 - 7000"
+      "expression": "(1320000 - 50000) * 0.05"
      },
-     "result": "1132000"
+     "result": "63500"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "1132000 - 87000 - 7000"
+      "expression": "(1320000 - 50000) * 0.20"
      },
-     "result": "1038000"
+     "result": "254000"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "1038000 - 87000 - 7000"
+      "expression": "(1320000 - 50000) * 0.30 - 12500"
      },
-     "result": "944000"
+     "result": "368500"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "944000 - 87000 - 7000"
+      "expression": "7000 + 1320000 - 50000 - ((1320000 - 50000) * 0.04)"
      },
-     "result": "850000"
+     "result": "1226200"
     }
    ]
   },
   {
    "id": "ifb-income_tax-028",
-   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"2290500-11500\"}}\n</tool_call>\nIncome before taxes = Rs 22,90,500 - Rs 11,500 = Rs 22,89,000\n\nGST on total income = Rs 22,89,000 * 18% = Rs 4,12,820\n\nCGST and SGST = Rs 4,12,820 * 9/20 = Rs 1,84,638\n\nIGST = Rs 4,12,820 - Rs 1,84,638 = Rs 2,28,182\n\nTotal Income Tax Payable = Rs 2,28,182 * 4% = Rs 9,127.28\n\nANSWER: 9127.28",
-   "pred": 9127.28,
+   "output": "ANSWER: 112250",
+   "pred": 112250.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 1299,
-   "latency_s": 117.9724,
+   "output_tokens": 523,
+   "latency_s": 39.5944,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1025,248 +1189,423 @@
     {
      "name": "calculator",
      "arguments": {
-      "expression": "2336500-11500"
+      "expression": "2295000*0.05"
      },
-     "result": "2325000"
+     "result": "114750"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "2325000-11500"
+      "expression": "2295000*0.20"
      },
-     "result": "2313500"
+     "result": "459000"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "2313500-11500"
+      "expression": "2295000*0.30"
      },
-     "result": "2302000"
+     "result": "688500"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "2302000-11500"
+      "expression": "(2295000-50000)*0.05"
      },
-     "result": "2290500"
+     "result": "112250"
     }
    ]
   },
   {
    "id": "ifb-income_tax-033",
-   "output": "The total income tax payable excluding cess is Rs 343,200.\n\nGST calculation:\n\nGST rate = 4%\nCGST/SGST amount = 343200 * 4/100 = Rs 13728\nIGST amount = 3960000 - 343200 - 13728 = Rs 3603072\n\nTotal GST paid = CGST + SGST + IGST\n= 13728 + 13728 + 3603072\n= Rs 3617128\n\nANSWER: 3617128",
-   "pred": 3617128.0,
+   "output": "ANSWER: 777000",
+   "pred": 777000.0,
    "correct": false,
    "format_valid": true,
-   "error_type": "wrong_formula_or_rule",
-   "output_tokens": 190,
-   "latency_s": 17.3822,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 448,
+   "latency_s": 37.3653,
    "tool_calls": [
     {
      "name": "calculator",
      "arguments": {
-      "expression": "3960000*(1+0.04)/12"
+      "expression": "3960000"
      },
-     "result": "343200"
+     "result": "3960000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(3960000 - 75000) * 0.05"
+     },
+     "result": "194250"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(3960000 - 75000) * 0.10"
+     },
+     "result": "388500"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(3960000 - 75000) * 0.15"
+     },
+     "result": "582750"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(3960000 - 75000) * 0.20"
+     },
+     "result": "777000"
     }
    ]
   },
   {
    "id": "ifb-income_tax-023",
-   "output": "The cheaper regime reduces total tax by Rs 330,755 compared to the other. \n\nANSWER: 330755",
-   "pred": 330755.0,
+   "output": "ANSWER: 3376550",
+   "pred": 3376550.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 95,
-   "latency_s": 31.2415,
+   "output_tokens": 123,
+   "latency_s": 71.0256,
    "tool_calls": [
     {
      "name": "calculator",
      "arguments": {
-      "expression": "3295000+((3295000-75000)*0.04)-(97000+(17500*1.1))"
+      "expression": "((3295000+97000+17500)*1.04)/100"
      },
-     "result": "3307550"
+     "result": "35458.8"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(3295000*1.04)/(100*(1+(4/100)))-(3295000+97000+17500)"
+     },
+     "result": "-3376550"
     }
    ]
   },
   {
    "id": "ifb-income_tax-043",
-   "output": "The total income tax payable including 4% cess is Rs 3,568,000.\n\nANSWER: 3568000",
-   "pred": 3568000.0,
+   "output": "ANSWER: 2500000",
+   "pred": 2500000.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 82,
-   "latency_s": 31.2415,
+   "output_tokens": 524,
+   "latency_s": 37.3653,
    "tool_calls": [
     {
      "name": "calculator",
      "arguments": {
-      "expression": "3265000+207000-(4500*12)+150000"
+      "expression": "3265000 - 50000"
      },
-     "result": "3568000"
+     "result": "3215000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(3265000 - 50000) * 0.05"
+     },
+     "result": "160750"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(3265000 - 50000) * 0.20"
+     },
+     "result": "643000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(3265000 - 50000) * 0.30"
+     },
+     "result": "964500"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "207000 - 12500"
+     },
+     "result": "194500"
     }
    ]
   },
   {
    "id": "ifb-income_tax-037",
-   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"678000 * 4%\"}}\n</tool_call>\nThe result after multiplying the net salary by 4%:\n\n678000 * 4% = 27120\n\nANSWER: 27120",
-   "pred": 27120.0,
+   "output": "ANSWER: 754800",
+   "pred": 754800.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 1176,
-   "latency_s": 137.8015,
+   "output_tokens": 523,
+   "latency_s": 37.3653,
    "tool_calls": [
     {
      "name": "calculator",
      "arguments": {
-      "expression": "830000 - 146000 - 6000"
+      "expression": "830000 - 50000"
      },
-     "result": "678000"
+     "result": "780000"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "678000 * 4%"
+      "expression": "(830000 - 50000) * 0.05"
      },
-     "result": "ERROR: syntax error: invalid syntax"
+     "result": "39000"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "830000 - 146000 - 6000"
+      "expression": "(830000 - 50000) * 0.20"
      },
-     "result": "678000"
+     "result": "156000"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "678000 * 4%"
+      "expression": "(830000 - 50000) * 0.30 - 12500"
      },
-     "result": "ERROR: syntax error: invalid syntax"
+     "result": "221500"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "830000 - 146000 - 6000"
+      "expression": "6000 + 830000 - 50000 - ((830000 - 50000) * 0.04)"
      },
-     "result": "678000"
+     "result": "754800"
     }
    ]
   },
   {
    "id": "ifb-income_tax-019",
-   "output": "I'm sorry, it seems there was an issue with the tool response. Let me try again carefully:\n\nFirstly, let's calculate Siddharth's taxable income after deducting his investments and health insurance premium:\n\n3725000 - 22000 - 19500 = 3683500\n\nNext, we'll calculate the tax liability based on this amount:\n\n3683500 * 4% = 147340\n\nThen, we need to calculate the GST on the taxable income:\n\n3725000 * 5% = 186250\n\nSince the question asks about the total income tax payable including 4% cess, we add the GST to the tax liability:\n\n147340 + 186250 = 333590\n\nFinally, we perform the GST split:\n\n186250 / 2 = 93125\n\nSo, the total income tax payable including 4% cess is Rs 333,590.\n\nGST Split Calculation:\n\n186250 / 2 = 93125\n\nANSWER: 333590",
-   "pred": 333590.0,
+   "output": "ANSWER: 14719500",
+   "pred": 14719500.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 703,
-   "latency_s": 88.3548,
+   "output_tokens": 525,
+   "latency_s": 37.3653,
    "tool_calls": [
     {
      "name": "calculator",
      "arguments": {
-      "expression": "3725000 - 22000 - 19500"
+      "expression": "3725000 - 50000"
      },
-     "result": "3683500"
+     "result": "3675000"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "3683500 * 4%"
+      "expression": "(3725000 - 50000) * 0.05"
      },
-     "result": "ERROR: syntax error: invalid syntax"
+     "result": "183750"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(3725000 - 50000) * 0.20"
+     },
+     "result": "735000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(3725000 - 50000) * 0.30 - 12500"
+     },
+     "result": "1090000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "19500 + 4*(3725000 - 50000)"
+     },
+     "result": "14719500"
     }
    ]
   },
   {
    "id": "ifb-income_tax-048",
-   "output": "The total income tax payable including 4% health and education cess is Rs 16,276.",
-   "pred": 16276.0,
+   "output": "ANSWER: 187740",
+   "pred": 187740.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 60,
-   "latency_s": 17.3822,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 112,
+   "latency_s": 71.0256,
    "tool_calls": [
     {
      "name": "calculator",
      "arguments": {
-      "expression": "1565000*(1+0.04)/100"
+      "expression": "1565000"
      },
-     "result": "16276"
+     "result": "1565000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(1565000 - 75000)*0.05*1.13+((1565000 - 75000)*(0.15*(1.13-1)+0.05))"
+     },
+     "result": "187740"
     }
    ]
   },
   {
    "id": "ifb-income_tax-025",
-   "output": "ANSWER: 4013320",
-   "pred": 4013320.0,
+   "output": "ANSWER: 15246000",
+   "pred": 15246000.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 63,
-   "latency_s": 31.2415,
+   "output_tokens": 525,
+   "latency_s": 37.3653,
    "tool_calls": [
     {
      "name": "calculator",
      "arguments": {
-      "expression": "3855000+192000-(192000*4/100)-26000"
+      "expression": "3855000 - 50000"
      },
-     "result": "4013320"
+     "result": "3805000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(3855000 - 50000) * 0.05"
+     },
+     "result": "190250"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(3855000 - 50000) * 0.20"
+     },
+     "result": "761000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(3855000 - 50000) * 0.30 - 12500"
+     },
+     "result": "1129000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "26000 + 4*(3855000 - 50000)"
+     },
+     "result": "15246000"
     }
    ]
   },
   {
    "id": "ifb-income_tax-004",
-   "output": "The total income tax payable including 4% cess (ignoring rounding) is calculated as follows:\n\nGST = 1491500\n\nApplying the standard deduction:\n\nNet_taxable_income = 1491500 - 150000 - 25000 = 1354000\n\nIncome tax @ 4% without cess:\n\nIncome_tax_without_cess = 1354000 * 4% = 54160\n\nAdding 4% cess:\n\nTotal_income_tax_payable = 54160 + (54160 * 4%) = 54160 + 2166.4 = 56326.4\n\nANSWER: 56326.4",
-   "pred": 56326.4,
+   "output": "ANSWER: 1544760",
+   "pred": 1544760.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 512,
-   "latency_s": 61.5605,
+   "output_tokens": 524,
+   "latency_s": 37.3653,
    "tool_calls": [
     {
      "name": "calculator",
      "arguments": {
-      "expression": "1560000 - 32000 - 36500"
+      "expression": "1560000 - 50000"
      },
-     "result": "1491500"
+     "result": "1510000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(1560000 - 50000)*0.2"
+     },
+     "result": "302000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "1560000 - 50000*(0.2+0.3)+12500"
+     },
+     "result": "1547500"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "1560000 - 50000*(0.2+0.3)+12500-(36500*0.04)"
+     },
+     "result": "1546040"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "1560000 - 50000*(0.2+0.3)+12500-(36500*0.04)-(32000*0.04)"
+     },
+     "result": "1544760"
     }
    ]
   },
   {
    "id": "ifb-income_tax-035",
-   "output": "The cheaper regime reduces the total tax by Rs 332,564 compared to the other regime. \n\nANSWER: 3325640",
-   "pred": 3325640.0,
+   "output": "ANSWER: 3520400",
+   "pred": 3520400.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 100,
-   "latency_s": 31.2415,
+   "output_tokens": 524,
+   "latency_s": 52.3823,
    "tool_calls": [
     {
      "name": "calculator",
      "arguments": {
-      "expression": "3330000+((3330000-75000)*0.04)-(106000+(24000*1.19))"
+      "expression": "((3330000+106000+24000)-75000)*1.04"
      },
-     "result": "3325640"
+     "result": "3520400"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(3330000+106000+24000)-(75000+(3330000+106000+24000)*1.04)"
+     },
+     "result": "-213400"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "((3330000+106000+24000)-50000)*1.04"
+     },
+     "result": "3546400"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(3330000+106000+24000)-(50000+(3330000+106000+24000)*1.04)"
+     },
+     "result": "-188400"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "((3330000+106000+24000)-75000-(3330000+106000+24000)) * 1.04"
+     },
+     "result": "-78000"
     }
    ]
   },
   {
    "id": "ifb-ind_as-049",
-   "output": "The total amount that inventory should be carried under Ind AS 2 is Rs 92,42,10,000. \n\nANSWER: 9242100000",
-   "pred": 9242100000.0,
+   "output": "The total amount under Ind AS 2 for inventory carrying would be calculated as follows:\n\nGST on Item A = 9% of Rs 9,78,000 = Rs 8,80,200\nCGST on Item A = 9% of Rs 9,78,000 = Rs 8,80,200\nSGST on Item A = 9% of Rs 9,78,000 = Rs 8,80,200\n\nGST on Item B = 9% of Rs 9,45,000 = Rs 8,46,500\nCGST on Item B = 9% of Rs 9,45,000 = Rs 8,46,500\nSGST on Item B = 9% of Rs 9,45,000 = Rs 8,46,500\n\nTotal GST = Rs 8,80,200 + Rs 8,46,500 = Rs 17,26,700\n\nTotal Estimated Selling Price = Rs 9,61,700\n\nTotal Inventory Carrying Amount = Total Cost + Total Estimated Selling Price + Total GST\n= Rs 9,78,000 + Rs 9,61,700 + Rs 17,26,700\n= Rs 36,66,400\n\nTherefore, the total amount that inventory should be carried under Ind AS 2 is Rs 36,66,400.\n\nANSWER: 3666400",
+   "pred": 3666400.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 557,
-   "latency_s": 70.6113,
+   "output_tokens": 877,
+   "latency_s": 66.3862,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1300,13 +1639,13 @@
   },
   {
    "id": "ifb-ind_as-037",
-   "output": "The interest expense on the lease liability in year 2 under Ind AS 116 is Rs 176,556.6.",
+   "output": "ANSWER: 176556.6",
    "pred": 176556.6,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 83,
-   "latency_s": 19.1293,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 96,
+   "latency_s": 55.2242,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1319,13 +1658,13 @@
   },
   {
    "id": "ifb-ind_as-031",
-   "output": "The amount allocated to the installation service under Ind AS 115 is Rs 2,39,300.",
+   "output": "ANSWER: 239300",
    "pred": 239300.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 107,
-   "latency_s": 66.3806,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 118,
+   "latency_s": 107.8827,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1352,13 +1691,13 @@
   },
   {
    "id": "ifb-ind_as-015",
-   "output": "The carrying amount at the end of year 1 is Rs 73,10,000.",
-   "pred": 7310000.0,
+   "output": "ANSWER: 73100",
+   "pred": 73100.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 65,
-   "latency_s": 17.3822,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 75,
+   "latency_s": 34.9048,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1371,13 +1710,13 @@
   },
   {
    "id": "ifb-ind_as-023",
-   "output": "3145951.94",
-   "pred": 3145951.94,
+   "output": "ANSWER: 21134069.472581",
+   "pred": 21134069.472581,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 87,
-   "latency_s": 51.5169,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 271,
+   "latency_s": 87.7575,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1392,18 +1731,39 @@
       "expression": "1973000*(1+0.11)^7-1973000/(1+0.11)^7"
      },
      "result": "3145951.936982"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "3145951.936982*(1+0.11)^7-1973000/(1+0.11)^7"
+     },
+     "result": "5581188.009809"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "5581188.009809*(1+0.11)^7-1973000/(1+0.11)^7"
+     },
+     "result": "10637128.107114"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "10637128.107114*(1+0.11)^7-1973000/(1+0.11)^7"
+     },
+     "result": "21134069.472581"
     }
    ]
   },
   {
    "id": "ifb-ind_as-008",
-   "output": "To calculate the lease liability under Ind AS 116:\n\n1. Calculate the present value of the lease payments.\n2. Apply the incremental borrowing rate to find the discount factor.\n3. Multiply the present value by the incremental borrowing rate.\n\nCalculation:\nPV = 661000 * [(1 - (1 + 0.09)^-3)] / 0.09\nPV ≈ 661000 * [1.2576] / 0.09\nPV ≈ 84,786,66.67 INR\n\nTherefore, the lease liability at commencement is approximately 84,786,66.67 INR.\n\nLEASE LIABILITY AT COMMENCEMENT: 84,786,66.67",
-   "pred": 8478666.67,
+   "output": "ANSWER: 6559110.34",
+   "pred": 6559110.34,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 199,
-   "latency_s": 24.7226,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 134,
+   "latency_s": 71.9182,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1411,18 +1771,25 @@
       "expression": "661000"
      },
      "result": "661000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "661000*(1+0.09)^2-661000*(1+0.09)/((1+0.09)^2-(1+0.09))"
+     },
+     "result": "-6559110.344444"
     }
    ]
   },
   {
    "id": "ifb-ind_as-044",
-   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"1432900-638400\"}}\n</tool_call>\nThe total carrying amount of inventory is Rs 794500.\n\nTherefore, under Ind AS 2, at a total amount of Rs 794500, inventory should be carried.\n\nANSWER: 794500",
-   "pred": 794500.0,
+   "output": "The total amount that inventory should be carried under Ind AS 2 is Rs 5,13,691,500.\n\nANSWER: 5136915000",
+   "pred": 5136915000.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 408,
-   "latency_s": 97.4056,
+   "output_tokens": 268,
+   "latency_s": 66.3862,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1441,35 +1808,28 @@
     {
      "name": "calculator",
      "arguments": {
-      "expression": "798900-4400"
+      "expression": "698900-4400"
      },
-     "result": "794500"
+     "result": "694500"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "735000+697900"
+      "expression": "735000*698900/100"
      },
-     "result": "1432900"
-    },
-    {
-     "name": "calculator",
-     "arguments": {
-      "expression": "1432900-794500"
-     },
-     "result": "638400"
+     "result": "5136915000"
     }
    ]
   },
   {
    "id": "ifb-ind_as-014",
-   "output": "RATIONALE: Summing up all the individual items' costs gives us the total carrying amount under IAS 2.\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FINISHED\n\nRATIONALE FIN",
-   "pred": 2.0,
+   "output": "ANSWER: 1554000",
+   "pred": 1554000.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 1024,
-   "latency_s": 48.9166,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 1036,
+   "latency_s": 77.9091,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1482,13 +1842,13 @@
   },
   {
    "id": "ifb-ind_as-033",
-   "output": "The lease liability at commencement under Ind AS 116 is approximately Rs 86,26,255.",
+   "output": "ANSWER: 8626255",
    "pred": 8626255.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 129,
-   "latency_s": 51.5169,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 141,
+   "latency_s": 50.0622,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1508,13 +1868,13 @@
   },
   {
    "id": "ifb-ind_as-039",
-   "output": "ANSWER: 1061250",
-   "pred": 1061250.0,
+   "output": "ANSWER: 453660",
+   "pred": 453660.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 524,
-   "latency_s": 49.9651,
+   "output_tokens": 338,
+   "latency_s": 66.3862,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1540,66 +1900,66 @@
     {
      "name": "calculator",
      "arguments": {
-      "expression": "264960*1.16/100"
+      "expression": "354000/(255000-354000)*100"
      },
-     "result": "3073.536"
+     "result": "-357.575758"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "300000+(481000-(127000+354000))"
+      "expression": "354000*(1+11/100)/2"
      },
-     "result": "300000"
+     "result": "196470"
     }
    ]
   },
   {
    "id": "ifb-ind_as-047",
-   "output": "The interest expense on the lease liability in year 2 under Ind AS 116 is approximately Rs 7,073,919.03.",
-   "pred": 7073919.03,
+   "output": "ANSWER: 2102138.47",
+   "pred": 2102138.47,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 80,
-   "latency_s": 19.1293,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 60,
+   "latency_s": 10.5401,
    "tool_calls": [
     {
      "name": "calculator",
      "arguments": {
-      "expression": "1424000*(1-((1+0.12)^(-8)))/0.12"
+      "expression": "1424000*(1-0.12)/(1-(1+0.12)^(-8))"
      },
-     "result": "7073919.027978"
+     "result": "2102138.471549"
     }
    ]
   },
   {
    "id": "ifb-ind_as-007",
-   "output": "The interest expense on the lease liability in year 2 is Rs 58,608.",
-   "pred": 58608.0,
+   "output": "The interest expense on the lease liability in year 2 is approximately Rs 65,054.88.\n\nANSWER: 65054.88",
+   "pred": 65054.88,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 71,
-   "latency_s": 32.5006,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 87,
+   "latency_s": 10.5401,
    "tool_calls": [
     {
      "name": "calculator",
      "arguments": {
-      "expression": "480000*(1+0.11)^2-480000*(1+0.11)^1"
+      "expression": "480000*(1+0.11)^3-480000*(1+0.11)^2"
      },
-     "result": "58608"
+     "result": "65054.88"
     }
    ]
   },
   {
    "id": "ifb-ind_as-030",
-   "output": "The carrying amount at the end of year 1 under Ind AS 109 is Rs 32,19,700.",
+   "output": "ANSWER: 3219700",
    "pred": 3219700.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 64,
-   "latency_s": 17.6191,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 78,
+   "latency_s": 34.9048,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1612,13 +1972,13 @@
   },
   {
    "id": "ifb-interest_emi-012",
-   "output": "The corpus at the end of the period is approximately Rs 20,055.10.",
-   "pred": 20055.1,
+   "output": "ANSWER: 20055.097928",
+   "pred": 20055.097928,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 61,
-   "latency_s": 13.7891,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 78,
+   "latency_s": 21.4478,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1631,13 +1991,13 @@
   },
   {
    "id": "ifb-interest_emi-025",
-   "output": "The maturity value is approximately Rs 77,37,170.12.",
+   "output": "ANSWER: 7737170.12",
    "pred": 7737170.12,
-   "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 61,
-   "latency_s": 31.56,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 76,
+   "latency_s": 15.5818,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1650,13 +2010,13 @@
   },
   {
    "id": "ifb-interest_emi-039",
-   "output": "The total interest paid over the life of the loan is approximately Rs 29,57,786.10.",
+   "output": "ANSWER: 2957786.10",
    "pred": 2957786.1,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 78,
-   "latency_s": 13.7891,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 93,
+   "latency_s": 21.4478,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1669,13 +2029,13 @@
   },
   {
    "id": "ifb-interest_emi-006",
-   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"(6890000*(1-1/(1+0.135/12)**(12*20))/(1-(1+0.135/12)**(-12*20)))}}\n</tool_call>",
-   "pred": 20.0,
+   "output": "ANSWER: 47000",
+   "pred": 47000.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 136,
-   "latency_s": 35.5827,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 146,
+   "latency_s": 18.6891,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1688,13 +2048,13 @@
   },
   {
    "id": "ifb-interest_emi-026",
-   "output": "The monthly EMI is approximately Rs 88,5803.12.",
+   "output": "The monthly EMI is approximately Rs 88,5803.12. \n\nANSWER: 885803.12",
    "pred": 885803.12,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 78,
-   "latency_s": 31.56,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 92,
+   "latency_s": 13.1099,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1713,18 +2073,18 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 55,
-   "latency_s": 25.1876,
+   "latency_s": 4.15,
    "tool_calls": []
   },
   {
    "id": "ifb-interest_emi-029",
-   "output": "The maturity value is Rs 18,85,356.",
+   "output": "ANSWER: 1885356",
    "pred": 1885356.0,
-   "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 53,
-   "latency_s": 31.56,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 65,
+   "latency_s": 15.5818,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1743,7 +2103,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 56,
-   "latency_s": 25.1876,
+   "latency_s": 4.15,
    "tool_calls": []
   },
   {
@@ -1754,18 +2114,18 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 56,
-   "latency_s": 3.394,
+   "latency_s": 9.1375,
    "tool_calls": []
   },
   {
    "id": "ifb-interest_emi-043",
-   "output": "The total interest paid over the life of the loan is approximately Rs 11,83,789.36.",
-   "pred": 1183789.36,
+   "output": "ANSWER: 11837893.591001",
+   "pred": 11837893.591001,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 80,
-   "latency_s": 13.7891,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 72,
+   "latency_s": 18.9758,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1778,13 +2138,13 @@
   },
   {
    "id": "ifb-interest_emi-023",
-   "output": "The total interest paid over the life of the loan is approximately 0.000001 INR.",
+   "output": "ANSWER: 0.000001",
    "pred": 1e-06,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 84,
-   "latency_s": 13.7891,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 97,
+   "latency_s": 23.6765,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1797,13 +2157,13 @@
   },
   {
    "id": "ifb-interest_emi-015",
-   "output": "The total interest paid over the life of the loan is approximately Rs 15,37,289.31.\n\nANSWER: 15372893",
-   "pred": 15372893.0,
+   "output": "ANSWER: 15372893.08",
+   "pred": 15372893.08,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 92,
-   "latency_s": 13.7891,
+   "output_tokens": 68,
+   "latency_s": 18.9758,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1822,7 +2182,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 109,
-   "latency_s": 35.5827,
+   "latency_s": 13.9883,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1835,32 +2195,24 @@
   },
   {
    "id": "ifb-ratio_analysis-003",
-   "output": "The calculation failed due to an unsupported expression element named \"Name\". Please provide the correct expression elements for the calculation.",
-   "pred": null,
+   "output": "To compute the net profit margin:\n\n1. Calculate total revenue from operations: Rs 7,84,80,000\n2. Subtract finance costs from profit after tax: Rs 1,31,62,000 - Rs 3,71,000 = Rs 1,27,91,000\n3. Divide the result by total revenue from operations: Rs 1,27,91,000 / Rs 7,84,80,000 = 0.1633\n4. Multiply by 100 to get percentage: 0.1633 × 100 = 16.33%\n\nANSWER: 16.33",
+   "pred": 16.33,
    "correct": false,
-   "format_valid": false,
-   "error_type": "refused_or_no_answer",
-   "output_tokens": 60,
-   "latency_s": 49.7337,
-   "tool_calls": [
-    {
-     "name": "calculator",
-     "arguments": {
-      "expression": "((Profit_after_tax - Finance_costs) / Revenue_from_operations) * 100"
-     },
-     "result": "ERROR: unsupported expression element: Name"
-    }
-   ]
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 167,
+   "latency_s": 33.6031,
+   "tool_calls": []
   },
   {
    "id": "ifb-ratio_analysis-011",
-   "output": "((-112000 / 6020000) * 100)\n\nRATIONALE:\nTo calculate the return on equity, we divide the net profit by shareholders' equity.\nThe result is negative because the company incurred losses during this period.\n\nANSWER: -0.018605",
-   "pred": -0.018605,
-   "correct": false,
+   "output": "ALLOCATE: \n1. Calculate Profit after tax: Rs 1,12,000\n2. Calculate Shareholders' equity: Rs 60,20,000\n3. Divide net profit by shareholders' equity: 1,12,000 / 60,20,000 = -0.018605\n4. Convert to percentage: -0.018605 * 100 = -1.8605%\nFINISH:\n\nANSWER: -1.8605",
+   "pred": -1.8605,
+   "correct": true,
    "format_valid": true,
-   "error_type": "arithmetic_slip",
-   "output_tokens": 102,
-   "latency_s": 29.8698,
+   "error_type": null,
+   "output_tokens": 159,
+   "latency_s": 63.326,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1873,13 +2225,13 @@
   },
   {
    "id": "ifb-ratio_analysis-006",
-   "output": "The calculation failed due to an unsupported expression element named \"Name\". Please provide a valid mathematical operation or expression.",
-   "pred": null,
+   "output": "ANSWER: 2.4",
+   "pred": 2.4,
    "correct": false,
-   "format_valid": false,
-   "error_type": "refused_or_no_answer",
-   "output_tokens": 45,
-   "latency_s": 43.3533,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 52,
+   "latency_s": 108.0101,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1892,13 +2244,13 @@
   },
   {
    "id": "ifb-ratio_analysis-014",
-   "output": "The interest coverage ratio is calculated as follows:\n\n\\[ \\text{Interest Coverage Ratio} = \\frac{\\text{EBIT}}{\\text{Interest}} \\]\n\nGiven EBIT = Rs 2,42,20,000 and assuming we have the interest expense, let's calculate it based on the information provided.\n\nLet's assume the interest expense is Rs 1,16,80,000 (as per the current liabilities).\n\n\\[ \\text{Interest Coverage Ratio} = \\frac{2446000}{11680000} \\approx 0.2094 \\]\n\nTherefore, the interest coverage ratio is approximately 0.2094.\n\nANSWER: 0.2094",
-   "pred": 0.2094,
+   "output": "ANSWER: 0.209418",
+   "pred": 0.209418,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 197,
-   "latency_s": 29.9055,
+   "output_tokens": 48,
+   "latency_s": 63.326,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1911,24 +2263,24 @@
   },
   {
    "id": "ifb-ratio_analysis-039",
-   "output": "To compute the net profit margin:\n\n1. Calculate total revenue: \n   Total Revenue = Revenue from Operations + Inventory\n   Total Revenue = Rs 3,96,60,000 + Rs 3,45,000 = Rs 4,00,05,000\n\n2. Calculate net profit:\n   Net Profit = Profit After Tax - Finance Costs\n   Net Profit = Rs 32,60,000 - Rs 23,51,000 = Rs 9,09,000\n\n3. Calculate net profit margin:\n   Net Profit Margin (%) = (Net Profit / Total Revenue) × 100\n   Net Profit Margin (%) = (Rs 9,09,000 / Rs 4,00,05,000) × 100 ≈ 22.73%\n\nRATIONALE:\nThe formula used is Net Profit Margin (%) = (Net Profit / Total Revenue) × 100. We first calculated the total revenue by adding Revenue from Operations and Inventory. Then we subtracted Finance Costs from Profit After Tax to get Net Profit. Finally, we divided Net Profit by Total Revenue and multiplied by 100 to convert it into percentage.\n\nANSWER: 22.73",
+   "output": "To compute the net profit margin:\n\n1. Calculate total revenue: \n   Total Revenue = Revenue from Operations + Inventory\n   Total Revenue = Rs 3,96,60,000 + Rs 3,45,000 = Rs 4,00,05,000\n\n2. Calculate net profit:\n   Net Profit = Profit after Tax - Finance Costs\n   Net Profit = Rs 32,60,000 - Rs 23,51,000 = Rs 9,09,000\n\n3. Calculate net profit margin:\n   Net Profit Margin (%) = (Net Profit / Total Revenue) × 100\n   Net Profit Margin (%) = (Rs 9,09,000 / Rs 4,00,05,000) × 100 ≈ 22.73%\n\nANSWER: 22.73",
    "pred": 22.73,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 281,
-   "latency_s": 26.8872,
+   "output_tokens": 205,
+   "latency_s": 33.6031,
    "tool_calls": []
   },
   {
    "id": "ifb-ratio_analysis-047",
-   "output": "0.009048 * 100 = 0.9048%\n\nANSWER: 0.9048",
-   "pred": 0.9048,
+   "output": "RATIONALE:\nTo calculate the return on equity (ROE), we use the formula:\n\n\\[ \\text{ROE} = \\frac{\\text{Net Profit}}{\\text{Equity}} \\]\n\nGiven:\n- Net Profit = Rs 2,29,000\n- Equity = Rs 64,50,000\n\nCALCULATION:\n\\[ \\text{ROE} = \\frac{2,29,000}{64,50,000} \\]\n\\[ \\text{ROE} = 0.009048 \\]\n\nCONCLUSION:\nThe ROE is approximately 0.9048%, which can be expressed as 0.90% when rounded to two decimal places.\n\nANSWER: 0.90",
+   "pred": 0.9,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 75,
-   "latency_s": 29.9055,
+   "output_tokens": 214,
+   "latency_s": 63.326,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1941,13 +2293,13 @@
   },
   {
    "id": "ifb-ratio_analysis-018",
-   "output": "The calculation is incorrect because there's a missing multiplication operator between the numerator and denominator. Let me correct it:\n\n```json\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"Current liabilities * 1 / Current assets\"}}\n```\n\nCalculating this gives us:\n\n```json\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"Rs 1,39,10,000 * 1 / Rs 1,37,70,000\"}}\n```\n\nNow let's calculate that part:\n\n```json\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"Rs 1,39,10,000 * 1 / Rs 1,37,70,000\"}}\n```\n\nLet's compute the result now:\n\n```json\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"Rs 1,39,10,000 * 1 / Rs 1,37,70,000\"}}\n```\n\nThe result is approximately 1.008. \n\nTherefore, the current ratio is:\n\n```json\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"Rs 1,39,10,000 * 1 / Rs 1,37,70,000\"}}\n```\n\nThe final answer is:\n\n```json\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"Rs 1,39,10,000 * 1 / Rs 1,37,70,000\"}}\n```",
-   "pred": 13770000.0,
+   "output": "ADERHJFHGKDJFHLKDJFHGKDLHFJKLHFDJHGKLFHJLKHDGFHJLKHDFJLGKHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKFHJLKDGHJLKF",
+   "pred": null,
    "correct": false,
    "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 361,
-   "latency_s": 40.3955,
+   "error_type": "refused_or_no_answer",
+   "output_tokens": 1047,
+   "latency_s": 113.4974,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1966,7 +2318,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 138,
-   "latency_s": 29.8698,
+   "latency_s": 63.326,
    "tool_calls": [
     {
      "name": "calculator",
@@ -1979,32 +2331,39 @@
   },
   {
    "id": "ifb-ratio_analysis-034",
-   "output": "Quick Ratio = (1,06,50,000 - 3,13,30,000) / 1,10,50,000 = 1,06,49,999.716471 / 1,10,50,000 = 0.96\n\nANSWER: 0.96",
-   "pred": 0.96,
-   "correct": false,
+   "output": "ANSWER: 0.680271",
+   "pred": 0.680271,
+   "correct": true,
    "format_valid": true,
-   "error_type": "wrong_formula_or_rule",
-   "output_tokens": 136,
-   "latency_s": 29.8698,
+   "error_type": null,
+   "output_tokens": 204,
+   "latency_s": 150.5107,
    "tool_calls": [
     {
      "name": "calculator",
      "arguments": {
-      "expression": "10650000 - 3133000 / 11050000"
+      "expression": "quick_ratio = (current_assets - inventory) / current_liabilities"
      },
-     "result": "10649999.716471"
+     "result": "ERROR: syntax error: invalid syntax"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(10650000 - 3133000) / 11050000"
+     },
+     "result": "0.680271"
     }
    ]
   },
   {
    "id": "ifb-ratio_analysis-049",
-   "output": "The calculation failed due to an unsupported expression element named \"Name\". Please provide valid expressions for further computations.",
-   "pred": null,
+   "output": "ANSWER: 0.88",
+   "pred": 0.88,
    "correct": false,
-   "format_valid": false,
-   "error_type": "refused_or_no_answer",
-   "output_tokens": 46,
-   "latency_s": 43.3533,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 51,
+   "latency_s": 108.0101,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2017,13 +2376,13 @@
   },
   {
    "id": "ifb-ratio_analysis-005",
-   "output": "RATIONALE:\n\n1. Net Profit = Revenue from operations - Finance costs\n   = Rs 3,58,80,000 - Rs 7,32,000\n   = Rs 3,51,48,000\n\n2. Return on Equity (ROE) is calculated as:\n   ROE = Net Profit / Shareholders' Equity\n       = Rs 3,51,48,000 / Rs 3,53,40,000\n       = 0.0999\n\n3. Convert to percentage:\n   ROE% = 0.0999 × 100%\n       = 9.99%\n\nANSWER: 9.99",
-   "pred": 9.99,
-   "correct": true,
+   "output": "RATIONALE:\nTo compute the return on equity (ROE), we need to divide the net profit by the shareholders' equity.\nNet Profit = Rs 35,13,000\nShareholders' Equity = Rs 3,53,40,000\nROE = Net Profit / Shareholders' Equity\nROE = 35,13,000 / 3,53,40,000\nROE = 0.084043\n\nANSWER: 8.4043",
+   "pred": 8.4043,
+   "correct": false,
    "format_valid": true,
-   "error_type": null,
-   "output_tokens": 207,
-   "latency_s": 29.8698,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 165,
+   "latency_s": 66.7143,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2036,13 +2395,13 @@
   },
   {
    "id": "ifb-ratio_analysis-048",
-   "output": "The calculation failed due to an unsupported expression element named \"Name\". Please provide a valid expression for the calculation.",
-   "pred": null,
-   "correct": false,
-   "format_valid": false,
-   "error_type": "refused_or_no_answer",
-   "output_tokens": 46,
-   "latency_s": 43.3533,
+   "output": "The calculation is not supported due to an error in the expression syntax. Please ensure you're providing valid mathematical expressions. Let's try again with a corrected expression:\n\nLet's compute the current ratio as follows:\n\n\\[ \\text{Current Ratio} = \\frac{\\text{Current Assets}}{\\text{Current Liabilities}} \\]\n\nGiven values:\n- Current Assets: Rs 1,05,20,000\n- Current Liabilities: Rs 90,40,000\n\n\\[ \\text{Current Ratio} = \\frac{1,05,20,000}{90,40,000} \\approx 1.16 \\]\n\nTherefore, the current ratio is approximately 1.16.\n\nANSWER: 1.16",
+   "pred": 1.16,
+   "correct": true,
+   "format_valid": true,
+   "error_type": null,
+   "output_tokens": 191,
+   "latency_s": 61.4431,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2055,13 +2414,13 @@
   },
   {
    "id": "ifb-ratio_analysis-027",
-   "output": "To compute the net profit margin:\n\n1. Calculate total revenue from operations: \n   Total revenue = Revenue from operations = Rs 2,67,40,000\n\n2. Calculate gross profit:\n   Gross profit = Total revenue - Operating expenses (not provided directly but can be inferred as part of operating income)\n   \n3. Calculate net profit:\n   Net profit = Profit after tax = Rs 7,28,000\n   \n4. Calculate net profit margin:\n   Net profit margin = (Net profit / Total revenue) * 100\n\nLet's calculate it step-by-step:\n\n1. Assume operating expenses are included in the revenue from operations for simplicity:\n   Operating expenses = Revenue from operations = Rs 2,67,40,000\n\n2. Gross profit = Rs 2,67,40,000 - Rs 2,67,40,000 = Rs 0\n\n3. Net profit = Rs 7,28,000\n\n4. Net profit margin = (Rs 7,28,000 / Rs 2,67,40,000) * 100 ≈ 2.71%\n\nTherefore, the net profit margin is approximately 2.71%.\n\nANSWER: 2.71",
-   "pred": 2.71,
-   "correct": true,
+   "output": "To compute the net profit margin:\n\n1. Calculate total revenue from operations: \n   Total revenue = Revenue from operations = Rs 2,67,40,000\n\n2. Calculate gross profit:\n   Gross profit = Total revenue - Operating expenses (not provided directly)\n   \n3. Calculate operating income before interest and taxes (OIPI):\n   OIPI = Gross profit - Operating expenses\n\n4. Calculate earnings before interest and taxes (EBIT):\n   EBIT = OIPI - Interest expense (not provided directly)\n\n5. Calculate net profit:\n   Net profit = EBIT - Taxation (not provided directly)\n\n6. Calculate net profit margin:\n   Net profit margin (%) = (Net profit / Total revenue) × 100\n\nSince we don't have all the necessary figures, let's assume some values based on typical industry practices:\n\n- Assume operating expenses equal to half of total revenue: Rs 1,33,70,000\n- Assume interest expense equals to 10% of long-term borrowings: Rs 28,89,000\n- Assume taxation is 25% of net profit: Rs 18,20,000\n\nNow calculate:\n\n1. Gross profit = Rs 2,67,40,000 - Rs 1,33,70,000 = Rs 1,33,70,000\n2. OIPI = Rs 1,33,70,000 - Rs 28,89,000 = Rs 1,04,81,000\n3. EBIT = Rs 1,04,81,000 - Rs 34,19,000 = Rs 70,62,000\n4. Net profit = Rs 70,62,000 - Rs 18,20,000 = Rs 52,42,000\n5. Net profit margin (%) = (Rs 52,42,000 / Rs 2,67,40,000) × 100 ≈ 19.4%\n\nANSWER: 19.4",
+   "pred": 19.4,
+   "correct": false,
    "format_valid": true,
-   "error_type": null,
-   "output_tokens": 284,
-   "latency_s": 26.8872,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 490,
+   "latency_s": 33.6031,
    "tool_calls": []
   },
   {
@@ -2072,7 +2431,7 @@
    "format_valid": true,
    "error_type": "arithmetic_slip",
    "output_tokens": 522,
-   "latency_s": 49.9651,
+   "latency_s": 66.3862,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2113,13 +2472,13 @@
   },
   {
    "id": "ifb-tds-030",
-   "output": "The total TDS deductible under section 194J for the year is Rs 2400.\n\nANSWER: 2400",
+   "output": "ANSWER: 2400",
    "pred": 2400.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 92,
-   "latency_s": 40.2923,
+   "output_tokens": 69,
+   "latency_s": 38.8135,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2127,25 +2486,18 @@
       "expression": "24000*0.1"
      },
      "result": "2400"
-    },
-    {
-     "name": "calculator",
-     "arguments": {
-      "expression": "(24000+50000)*0.1"
-     },
-     "result": "7400"
     }
    ]
   },
   {
    "id": "ifb-tds-035",
-   "output": "ANSWER: 50259",
-   "pred": 50259.0,
+   "output": "ANSWER: 91854",
+   "pred": 91854.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 101,
-   "latency_s": 53.879,
+   "latency_s": 65.4249,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2165,13 +2517,13 @@
   },
   {
    "id": "ifb-tds-040",
-   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"54000\"}}\n</tool_call>\nRESULT: 54000\n\nGST applied on Rs 54,000 = 54000*2%=1080\n\nTDS deducted from Rs 54,000 = 54000*1%=540\n\nTotal TDS deductible under section 194C = 1080+540=1620\n\nRATIONALE: \n1. Total contract payments = Rs 54,000.\n2. Since the total contract payments exceed Rs 1,00,000, TDS is applicable on all payments.\n3. GST split on Rs 54,000 = 2% CGST + 2% SGST = 1080.\n4. TDS rate for individuals/HUF = 1%.\n5. TDS deducted from Rs 54,000 = 540.\n6. Total TDS deductible under section 194C = 1080 + 540 = 1620.\n\nANSWER: 1620",
-   "pred": 1620.0,
+   "output": "ANSWER: 174000000000000000",
+   "pred": 1.74e+17,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 1617,
-   "latency_s": 149.9491,
+   "output_tokens": 535,
+   "latency_s": 34.3231,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2183,42 +2535,42 @@
     {
      "name": "calculator",
      "arguments": {
-      "expression": "54000"
+      "expression": "58000*1/100"
      },
-     "result": "54000"
+     "result": "580"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "54000"
+      "expression": "58000*2/100"
      },
-     "result": "54000"
+     "result": "1160"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "54000"
+      "expression": "580+1160"
      },
-     "result": "54000"
+     "result": "1740"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "54000"
+      "expression": "1740*100/100"
      },
-     "result": "54000"
+     "result": "1740"
     }
    ]
   },
   {
    "id": "ifb-tds-011",
-   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"29300+14650+14650\"}}\n</tool_call>\nRESULT: 58600\nRATIONALE: Summing up the deductions calculated in previous steps gives us the total TDS.\n\nANSWER: 58600",
-   "pred": 58600.0,
+   "output": "ANSWER: 146500",
+   "pred": 146500.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 546,
-   "latency_s": 87.0188,
+   "output_tokens": 137,
+   "latency_s": 110.109,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2226,46 +2578,18 @@
       "expression": "47000+83000+16500"
      },
      "result": "146500"
-    },
-    {
-     "name": "calculator",
-     "arguments": {
-      "expression": "146500*2/100"
-     },
-     "result": "2930"
-    },
-    {
-     "name": "calculator",
-     "arguments": {
-      "expression": "146500*10/100"
-     },
-     "result": "14650"
-    },
-    {
-     "name": "calculator",
-     "arguments": {
-      "expression": "146500*10/100"
-     },
-     "result": "14650"
-    },
-    {
-     "name": "calculator",
-     "arguments": {
-      "expression": "146500*2/100"
-     },
-     "result": "2930"
     }
    ]
   },
   {
    "id": "ifb-tds-002",
-   "output": "The total TDS deductible under section 194J for the year is 875,000 INR.",
-   "pred": 875000.0,
+   "output": "ANSWER: 87500",
+   "pred": 87500.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 115,
-   "latency_s": 31.2057,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 522,
+   "latency_s": 32.7259,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2277,21 +2601,42 @@
     {
      "name": "calculator",
      "arguments": {
-      "expression": "10*36500+10*(6000+13500+31500)"
+      "expression": "50000"
+     },
+     "result": "50000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "10*36500+10*6000+10*13500+10*31500"
      },
      "result": "875000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "10*(36500+6000+13500+31500)"
+     },
+     "result": "875000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "10*50000"
+     },
+     "result": "500000"
     }
    ]
   },
   {
    "id": "ifb-tds-008",
-   "output": "The total TDS deductible under section 194C for these payments is ₹168,500.",
+   "output": "ANSWER: 168500",
    "pred": 168500.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 128,
-   "latency_s": 40.3955,
+   "format_valid": true,
+   "error_type": "arithmetic_slip",
+   "output_tokens": 139,
+   "latency_s": 110.109,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2311,13 +2656,13 @@
   },
   {
    "id": "ifb-tds-021",
-   "output": "The total TDS deducted on rent for the period is Rs 82,800.",
+   "output": "ANSWER: 82800",
    "pred": 82800.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 56,
-   "latency_s": 32.5006,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 66,
+   "latency_s": 38.8135,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2330,13 +2675,13 @@
   },
   {
    "id": "ifb-tds-001",
-   "output": "The total TDS deducted on rent for the period is Rs 34,560.",
+   "output": "ANSWER: 34560",
    "pred": 34560.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 55,
-   "latency_s": 32.5006,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 65,
+   "latency_s": 15.2408,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2349,13 +2694,13 @@
   },
   {
    "id": "ifb-tds-016",
-   "output": "<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"114330*0.01\"}}\n</tool_call>\nRESULT: 11433\n<tool_call>\n<tool_call>\n{\"name\": \"calculator\", \"arguments\": {\"expression\": \"114330*0.02\"}}\n</tool_call>\nRESULT: 2286.6\n</tool_call>\nThe total TDS deductible under section 194C for these payments is ₹137,200.\n\nANSWER: 137200",
-   "pred": 137200.0,
+   "output": "ANSWER: 41700",
+   "pred": 41700.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 489,
-   "latency_s": 116.6388,
+   "output_tokens": 142,
+   "latency_s": 110.109,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2367,42 +2712,21 @@
     {
      "name": "calculator",
      "arguments": {
-      "expression": "111000*0.01"
+      "expression": "41000*1+(22000+14500+12000+21500)*2/(100*(1+1))"
      },
-     "result": "1110"
-    },
-    {
-     "name": "calculator",
-     "arguments": {
-      "expression": "111000*0.02"
-     },
-     "result": "2220"
-    },
-    {
-     "name": "calculator",
-     "arguments": {
-      "expression": "111000+1110+2220"
-     },
-     "result": "114330"
-    },
-    {
-     "name": "calculator",
-     "arguments": {
-      "expression": "114330*0.01"
-     },
-     "result": "1143.3"
+     "result": "41700"
     }
    ]
   },
   {
    "id": "ifb-tds-013",
-   "output": "The total TDS deducted on rent for the period is Rs 1,20,960.",
+   "output": "ANSWER: 120960",
    "pred": 120960.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 58,
-   "latency_s": 24.7226,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 69,
+   "latency_s": 13.0488,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2415,13 +2739,13 @@
   },
   {
    "id": "ifb-tds-027",
-   "output": "GST Split Calculation:\n\nGST = (CGST + SGST)\nCGST = 2% of (31500 + 56000)\nCGST = 0.02 * (31500 + 56000)\n\nSGST = 2% of (2100 + 10500)\nSGST = 0.02 * (2100 + 10500)\n\nGST = CGST + SGST\n\nAnswer: 89705",
-   "pred": 89705.0,
+   "output": "GST Split Result:\n\nGST paid by Nilgiri Tea Traders = 2%\nCGST = 1% of Rs 31,500 = Rs 315\nSGST = 1% of Rs 56,000 = Rs 560\nIGST = 10% of Rs 2,100 = Rs 210\n\nTotal GST paid by Nilgiri Tea Traders = 2% of Rs 89,705 = Rs 1794.10\n\nAnswer: 1794.10",
+   "pred": 1794.1,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 196,
-   "latency_s": 40.3955,
+   "output_tokens": 208,
+   "latency_s": 65.4249,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2441,13 +2765,13 @@
   },
   {
    "id": "ifb-tds-028",
-   "output": "GST applied on this amount = 2%\n\nGST Split:\n\nGST @ 2% = 620\n\nCGST = 310\n\nSGST = 310\n\nTDS Deductible Amount = 31000 - 620 = 29380\n\nANSWER: 29380",
-   "pred": 29380.0,
+   "output": "ANSWER: 620",
+   "pred": 620.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 193,
-   "latency_s": 53.879,
+   "output_tokens": 1317,
+   "latency_s": 165.9898,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2455,18 +2779,46 @@
       "expression": "11000+5500+14500"
      },
      "result": "31000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "11000*1+5500*1+14500*1"
+     },
+     "result": "31000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "11000*1+5500*1+14500*1"
+     },
+     "result": "31000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "11000*1+5500*1+14500*1"
+     },
+     "result": "31000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "11000*1+5500*1+14500*1"
+     },
+     "result": "31000"
     }
    ]
   },
   {
    "id": "ifb-hand-001",
-   "output": "The total invoice value including GST is ₹542,200. \n\nANSWER: 542200",
+   "output": "ANSWER: 542200",
    "pred": 542200.0,
    "correct": true,
    "format_valid": true,
    "error_type": null,
-   "output_tokens": 75,
-   "latency_s": 31.2415,
+   "output_tokens": 77,
+   "latency_s": 78.7969,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2479,13 +2831,13 @@
   },
   {
    "id": "ifb-hand-002",
-   "output": "The total CGST amount that needs to be paid in cash this month is Rs 95,000.\n\nThe total SGST amount that needs to be paid in cash this month is Rs 22,000.\n\nAdding both amounts:\n\nRs 95,000 (CGST) + Rs 22,000 (SGST) = Rs 117,000\n\nANSWER: 117000",
+   "output": "The total CGST amount that needs to be paid in cash this month is Rs 95,000.\n\nThe total SGST amount that needs to be paid in cash this month is Rs 22,000.\n\nAdding these two amounts together gives us the total GST that must be paid in cash this month:\n\n95,000 + 22,000 = 117,000\n\nTherefore, the total GST that must be paid in cash this month is Rs 117,000.\n\nANSWER: 117000",
    "pred": 117000.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 260,
-   "latency_s": 60.2246,
+   "output_tokens": 299,
+   "latency_s": 68.8132,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2505,20 +2857,20 @@
   },
   {
    "id": "ifb-hand-003",
-   "output": "The total reverse charge liability is Rs 3,62,500. Since there's an ITC balance of Rs 1,00,000 available, the amount that needs to be paid in cash is:\n\nRs 3,62,500 - Rs 1,00,000 = Rs 2,62,500\n\nTherefore, the company must pay Rs 2,62,500 in cash for its reverse-charge liability.\n\nANSWER: 262500",
-   "pred": 262500.0,
+   "output": "The total reverse charge liability is Rs 2,80,500. Since there's an ITC balance of Rs 1,00,000 available, the amount that needs to be paid in cash is:\n\nRs 2,80,500 - Rs 1,00,000 = Rs 1,80,500\n\nANSWER: 180500",
+   "pred": 180500.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 167,
-   "latency_s": 49.7337,
+   "output_tokens": 144,
+   "latency_s": 68.8132,
    "tool_calls": [
     {
      "name": "calculator",
      "arguments": {
-      "expression": "250000*(1+0.05)+100000*(1+0.18)/1.18"
+      "expression": "250000*(1+0.05)+100000*(1+0.18)-100000"
      },
-     "result": "362500"
+     "result": "280500"
     }
    ]
   },
@@ -2530,7 +2882,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 70,
-   "latency_s": 32.5006,
+   "latency_s": 34.1128,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2543,13 +2895,13 @@
   },
   {
    "id": "ifb-hand-005",
-   "output": "ANSWER: 1244970.760234",
-   "pred": 1244970.760234,
+   "output": "ANSWER: 716800",
+   "pred": 716800.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 315,
-   "latency_s": 57.24,
+   "output_tokens": 523,
+   "latency_s": 64.6695,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2568,35 +2920,35 @@
     {
      "name": "calculator",
      "arguments": {
-      "expression": "800000*(1+0.4)/(1-0.4)*(1-0.4)/((1-0.4)^2)*0.4+(200000/(1-0.05))*(1-0.05)*0.05*0.05/(1-0.05)"
+      "expression": "800000*(1+0.4)/(1-0.4)*(1-0.4)/((1-0.4)^2)"
      },
-     "result": "1244970.760234"
+     "result": "3111111.111111"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "800000*(1+0.4)/(1-0.4)*(1-0.4)/((1-0.4)^2)*0.4+(200000/(1-0.05))*(1-0.05)*0.05*0.05/(1-0.05)"
+      "expression": "200000/(1-0.05)*(1-0.05)*0.05*0.05"
      },
-     "result": "1244970.760234"
+     "result": "500"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "369705.88"
+      "expression": "800000*(1+0.4)/(1-0.4)*(1-0.4)*(1-(1-0.4)^2)"
      },
-     "result": "369705.88"
+     "result": "716800"
     }
    ]
   },
   {
    "id": "ifb-hand-006",
-   "output": "The total professional fees paid in FY 2025-26 is Rs 20,000 + Rs 18,000 = Rs 38,000. The threshold for deducting TDS under Section 194J is Rs 50,000. Since Rs 38,000 has not exceeded this amount, no TDS needs to be deducted from the December payment.\n\nANSWER: 0",
-   "pred": 0.0,
+   "output": "ADER: 25000 > 50000\n\nTDS = 10% of (25000 - 50000)\n\nTDS = 10% of (-25000)\n\nTDS = -250000 * 10/100\n\nTDS = -25000\n\nANSWER: 25000",
+   "pred": 25000.0,
    "correct": false,
    "format_valid": true,
-   "error_type": "wrong_formula_or_rule",
-   "output_tokens": 205,
-   "latency_s": 41.7314,
+   "error_type": "wrong_extraction",
+   "output_tokens": 197,
+   "latency_s": 63.5419,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2636,7 +2988,7 @@
    "format_valid": true,
    "error_type": "arithmetic_slip",
    "output_tokens": 523,
-   "latency_s": 53.0619,
+   "latency_s": 34.3231,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2677,14 +3029,21 @@
   },
   {
    "id": "ifb-hand-008",
-   "output": "900000 + 108000 = 1008000\n\nANSWER: 1008000",
-   "pred": 1008000.0,
+   "output": "ANSWER: 3780000",
+   "pred": 3780000.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 135,
-   "latency_s": 40.2565,
+   "output_tokens": 524,
+   "latency_s": 32.7259,
    "tool_calls": [
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "45000*12+60000*6"
+     },
+     "result": "900000"
+    },
     {
      "name": "calculator",
      "arguments": {
@@ -2698,18 +3057,32 @@
       "expression": "((45000*12+60000*6)*10)/100+(45000*12+60000*6)*2/100"
      },
      "result": "108000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "((45000*12+60000*6)*10)/100+(45000*12+60000*6)*2/100"
+     },
+     "result": "108000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "3780000"
+     },
+     "result": "3780000"
     }
    ]
   },
   {
    "id": "ifb-hand-009",
-   "output": "The total TDS to be deducted is 29,382 INR.",
+   "output": "ANSWER: 29382",
    "pred": 29382.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 74,
-   "latency_s": 32.5006,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 65,
+   "latency_s": 34.1128,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2722,39 +3095,39 @@
   },
   {
    "id": "ifb-hand-010",
-   "output": "GST Split Result: CGST = 7200, SGST = 7200, IGST = 0\n\nCGST & SGST = 7200 + 7200 = 14400\n\nTDS = 14400 * 10 / 100 = 1440\n\nANSWER: 1440",
-   "pred": 1440.0,
+   "output": "ANSWER: 6560",
+   "pred": 6560.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 150,
-   "latency_s": 31.2057,
+   "output_tokens": 580,
+   "latency_s": 83.1437,
    "tool_calls": [
     {
      "name": "calculator",
      "arguments": {
-      "expression": "80000 - 14400"
+      "expression": "80000+14400"
      },
-     "result": "65600"
+     "result": "94400"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "100000 * 10 / 100"
+      "expression": "14400*10/100"
      },
-     "result": "10000"
+     "result": "1440"
     }
    ]
   },
   {
    "id": "ifb-hand-011",
-   "output": "The total tax payable including cess is Rs 24,187.5.",
-   "pred": 24187.5,
+   "output": "ANSWER: -28295.95",
+   "pred": -28295.95,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 70,
-   "latency_s": 43.3891,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 234,
+   "latency_s": 180.8358,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2762,72 +3135,128 @@
       "expression": "1290000*(1-(75000+60000)/120000)*0.15"
      },
      "result": "-24187.5"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "-24187.5*1.04"
+     },
+     "result": "-25155"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "-25155*1.04"
+     },
+     "result": "-26161.2"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "-26161.2*1.04"
+     },
+     "result": "-27207.648"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "-27207.648*1.04"
+     },
+     "result": "-28295.95392"
     }
    ]
   },
   {
    "id": "ifb-hand-012",
-   "output": "GST split rate = 18%\nCGST = SGST = 18% of 750000 = 135000\nIGST = 18% of 150000 = 27000\nTotal CGST + SGST + IGST = 135000 + 27000 = 162000\nTotal tax payable excluding cess = 1440000 + 162000 = 1602000\nCESS = 4% of 1602000 = 64080\nTotal tax payable including cess = 1602000 + 64080 = 1666080\n\nANSWER: 1666080",
-   "pred": 1666080.0,
+   "output": "ANSWER: 762000",
+   "pred": 762000.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 271,
-   "latency_s": 29.8698,
+   "output_tokens": 523,
+   "latency_s": 36.206,
    "tool_calls": [
     {
      "name": "calculator",
      "arguments": {
-      "expression": "900000+360000+240000-(min(360000,300000-0.1*900000,0.5*900000))+150000"
+      "expression": "900000+360000+240000-(min(360000,300000-0.1*900000,0.5*900000))"
      },
-     "result": "1440000"
+     "result": "1290000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(900000+360000+240000)-(min(360000,300000-0.1*900000,0.5*900000))+(150000)*0.04"
+     },
+     "result": "1296000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "((900000+360000+240000)-(min(360000,300000-0.1*900000,0.5*900000)))+(150000)*0.04+(150000)*0.04"
+     },
+     "result": "1302000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "750000+(150000)*0.04+(150000)*0.04"
+     },
+     "result": "762000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "750000+(150000)*0.04+(150000)*0.04"
+     },
+     "result": "762000"
     }
    ]
   },
   {
    "id": "ifb-hand-013",
-   "output": "ANSWER: 2572059.49",
-   "pred": 2572059.49,
+   "output": "ANSWER: 105000",
+   "pred": 105000.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 307,
-   "latency_s": 61.5605,
+   "output_tokens": 523,
+   "latency_s": 67.9834,
    "tool_calls": [
     {
      "name": "calculator",
      "arguments": {
-      "expression": "2500000+30000"
+      "expression": "75000 + 30000"
      },
-     "result": "2530000"
+     "result": "105000"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "(2530000*0.04)/100"
+      "expression": "(2500000 - 75000) * 0.05 + ((2500000 - 75000) * 0.10 if 2500000 >= 500000 else 0)"
      },
-     "result": "1012"
+     "result": "ERROR: unsupported expression element: IfExp"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "2530000*(1-(0.04/100))"
+      "expression": "((2500000 - 75000) * 0.15 if 2500000 >= 500000 else 0) + ((2500000 - 75000) * 0.20 if 2500000 >= 500000 else 0)"
      },
-     "result": "2528988"
+     "result": "ERROR: unsupported expression element: IfExp"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "2499600*(1+(0.05/100))"
+      "expression": "((2500000 - 75000) * 0.25 if 2500000 >= 500000 else 0) + ((2500000 - 75000) * 0.30 if 2500000 >= 500000 else 0)"
      },
-     "result": "2500849.8"
+     "result": "ERROR: unsupported expression element: IfExp"
     },
     {
      "name": "calculator",
      "arguments": {
-      "expression": "2569490*(1+(0.10/100))"
+      "expression": "((2500000 - 75000) * 0.30 if 2500000 >= 500000 else 0) + ((2500000 - 75000) * 0.30 if 2500000 >= 500000 else 0)"
      },
-     "result": "2572059.49"
+     "result": "ERROR: unsupported expression element: IfExp"
     }
    ]
   },
@@ -2839,7 +3268,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 121,
-   "latency_s": 31.2057,
+   "latency_s": 61.4431,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2852,13 +3281,13 @@
   },
   {
    "id": "ifb-hand-015",
-   "output": "The tax saved by choosing the cheaper regime is approximately Rs 290,948.28.",
-   "pred": 290948.28,
+   "output": "ANSWER: 900000",
+   "pred": 900000.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 85,
-   "latency_s": 29.8698,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 523,
+   "latency_s": 36.206,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2866,6 +3295,34 @@
       "expression": "1500000*(1-(5*0.025+10*0.02+15*0.03))/(1+(4*0.04))"
      },
      "result": "290948.275862"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "1500000*(1-(5*0.025+10*0.02+15*0.03))/(1+(4*0.04))"
+     },
+     "result": "290948.275862"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(1500000*(1-(5*0.025+10*0.02+15*0.03))/(1+(4*0.04))))-(1500000*(1-(75000/(1+(4*0.04)))))/(1+(4*0.04))"
+     },
+     "result": "ERROR: syntax error: unmatched ')'"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "(1500000*(1-(5*0.025+10*0.02+15*0.03))/(1+(4*0.04))))-(1500000*(1-(75000/(1+(4*0.04)))))/(1+(4*0.04))"
+     },
+     "result": "ERROR: syntax error: unmatched ')'"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "900000"
+     },
+     "result": "900000"
     }
    ]
   },
@@ -2877,47 +3334,19 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 55,
-   "latency_s": 3.394,
+   "latency_s": 9.1375,
    "tool_calls": []
   },
   {
    "id": "ifb-hand-017",
-   "output": "ANSWER: 12.5219",
-   "pred": 12.5219,
+   "output": "ANSWER: 12.52",
+   "pred": 12.52,
    "correct": false,
    "format_valid": true,
    "error_type": "arithmetic_slip",
-   "output_tokens": 524,
-   "latency_s": 47.217,
+   "output_tokens": 84,
+   "latency_s": 15.5818,
    "tool_calls": [
-    {
-     "name": "calculator",
-     "arguments": {
-      "expression": "12*(1+0.12/12)**(12*1)-1"
-     },
-     "result": "12.5219"
-    },
-    {
-     "name": "calculator",
-     "arguments": {
-      "expression": "12*(1+0.12/12)**(12*1)-1"
-     },
-     "result": "12.5219"
-    },
-    {
-     "name": "calculator",
-     "arguments": {
-      "expression": "12*(1+0.12/12)**(12*1)-1"
-     },
-     "result": "12.5219"
-    },
-    {
-     "name": "calculator",
-     "arguments": {
-      "expression": "12*(1+0.12/12)**(12*1)-1"
-     },
-     "result": "12.5219"
-    },
     {
      "name": "calculator",
      "arguments": {
@@ -2935,7 +3364,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 167,
-   "latency_s": 30.0705,
+   "latency_s": 60.228,
    "tool_calls": [
     {
      "name": "calculator",
@@ -2962,20 +3391,20 @@
   },
   {
    "id": "ifb-hand-019",
-   "output": "The corpus needed at retirement is approximately Rs 2,01,937.",
-   "pred": 201937.0,
+   "output": "ANSWER: 151936.94",
+   "pred": 151936.94,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 60,
-   "latency_s": 31.56,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 82,
+   "latency_s": 15.5818,
    "tool_calls": [
     {
      "name": "calculator",
      "arguments": {
-      "expression": "50000*(1+0.07/12)**(12*20)"
+      "expression": "50000*(1+0.07/12)**(12*20)-50000"
      },
-     "result": "201936.942449"
+     "result": "151936.942449"
     }
    ]
   },
@@ -2987,7 +3416,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 83,
-   "latency_s": 13.7891,
+   "latency_s": 18.9758,
    "tool_calls": [
     {
      "name": "calculator",
@@ -3006,7 +3435,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 76,
-   "latency_s": 17.3822,
+   "latency_s": 30.2041,
    "tool_calls": [
     {
      "name": "calculator",
@@ -3025,7 +3454,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 76,
-   "latency_s": 17.6191,
+   "latency_s": 34.8563,
    "tool_calls": [
     {
      "name": "calculator",
@@ -3038,13 +3467,13 @@
   },
   {
    "id": "ifb-hand-023",
-   "output": "The annual depreciation for the remaining life is Rs 25,000.",
+   "output": "ANSWER: 25000",
    "pred": 25000.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 51,
-   "latency_s": 24.7226,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 61,
+   "latency_s": 13.0488,
    "tool_calls": [
     {
      "name": "calculator",
@@ -3057,13 +3486,13 @@
   },
   {
    "id": "ifb-hand-024",
-   "output": "GST split on the sale proceeds:\n\nCGST = SGST = (1500000 - 1000000) * 9/18 = 450000\nIGST = (1500000 - 1000000) * 9/18 = 450000\n\nShort-term capital gain = Sale proceeds - Opening WDV - Addition\n= 1500000 - 1000000 - 300000\n= 200000\n\nANSWER: 200000",
-   "pred": 200000.0,
-   "correct": true,
+   "output": "GST split on the sale proceeds: \nCGST = 400000; SGST = 400000\n\nShort-term capital gain = Sale proceeds - Opening WDV - Addition - CGST - SGST\n= 1500000 - 1000000 - 300000 - 400000 - 400000\n= 800000\n\nANSWER: 800000",
+   "pred": 800000.0,
+   "correct": false,
    "format_valid": true,
-   "error_type": null,
-   "output_tokens": 183,
-   "latency_s": 43.3891,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 153,
+   "latency_s": 35.71,
    "tool_calls": [
     {
      "name": "calculator",
@@ -3076,13 +3505,13 @@
   },
   {
    "id": "ifb-hand-025",
-   "output": "The profit on sale is Rs 55,000.",
+   "output": "ANSWER: 55000",
    "pred": 55000.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 58,
-   "latency_s": 9.7664,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 68,
+   "latency_s": 20.5693,
    "tool_calls": [
     {
      "name": "calculator",
@@ -3095,13 +3524,13 @@
   },
   {
    "id": "ifb-hand-026",
-   "output": "(1845000+620000+415000)/(415000+980000)=2.064516\n\nANSWER: 2.06452",
+   "output": "The debt service coverage ratio is 2.064516.\n\nANSWER: 2.06452",
    "pred": 2.06452,
    "correct": true,
    "format_valid": true,
    "error_type": null,
-   "output_tokens": 112,
-   "latency_s": 32.5006,
+   "output_tokens": 82,
+   "latency_s": 34.1128,
    "tool_calls": [
     {
      "name": "calculator",
@@ -3114,32 +3543,24 @@
   },
   {
    "id": "ifb-hand-027",
-   "output": "Inventory Holding Period: 538.375 days",
-   "pred": 538.375,
+   "output": "To calculate the inventory holding period in days based on the average inventory:\n\n1. Calculate the average inventory:\n   Average Inventory = (Opening Inventory + Closing Inventory) / 2\n   Average Inventory = (Rs 85,00,000 + Rs 1,15,00,000) / 2\n   Average Inventory = Rs 1,00,00,000\n\n2. Determine the number of days in the fiscal year:\n   Number of Days = 365 days\n\n3. Calculate the inventory holding period:\n   Inventory Holding Period = (Average Inventory) / (Number of Days)\n   Inventory Holding Period = Rs 1,00,00,000 / 365\n   Inventory Holding Period ≈ 2,740.97 days\n\nTherefore, the inventory holding period is approximately 2,741 days.\n\nANSWER: 2741",
+   "pred": 2741.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 61,
-   "latency_s": 13.7891,
-   "tool_calls": [
-    {
-     "name": "calculator",
-     "arguments": {
-      "expression": "29500000/(8500000+11500000)*365"
-     },
-     "result": "538.375"
-    }
-   ]
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 201,
+   "latency_s": 9.1375,
+   "tool_calls": []
   },
   {
    "id": "ifb-hand-028",
-   "output": "RATIONALE: \nEBIT = Rs 42,00,000\nShareholders' Equity = Rs 1,80,00,000\nLong-Term Borrowings = Rs 60,00,000\nCapital Employed = Shareholders' Equity + Long-Term Borrowings = Rs 1,80,00,000 + Rs 60,00,000 = Rs 2,40,00,000\nReturn on Capital Employed = ((EBIT/Capital Employed) * 100)\n= (Rs 42,00,000/Rs 2,40,00,000) * 100\n= 17.5%\n\nANSWER: 17.5",
+   "output": "EBIT Rs 42,00,000; shareholders' equity Rs 1,80,00,000; long-term borrowings Rs 60,00,000.\n\nCapital Employed = Equity + Long-Term Borrowings = Rs 1,80,00,000 + Rs 60,00,000 = Rs 2,40,00,000\n\nReturn on Capital Employed = ((EBIT/Capital Employed) * 100)\n= (Rs 42,00,000 / Rs 2,40,00,000) * 100\n= 17.5%\n\nANSWER: 17.5",
    "pred": 17.5,
    "correct": true,
    "format_valid": true,
    "error_type": null,
-   "output_tokens": 230,
-   "latency_s": 13.7891,
+   "output_tokens": 218,
+   "latency_s": 18.9758,
    "tool_calls": [
     {
      "name": "calculator",
@@ -3152,13 +3573,13 @@
   },
   {
    "id": "ifb-hand-029",
-   "output": "Average Collection Period = 2 × (Closing Trade Receivables - Opening Trade Receivables) / Credit Sales\n= 2 × (90,00,000 - 70,00,000) / 4,80,00,000\n= 0.083333 years\n= 0.083333 × 365 days\n= 30 days\n\nANSWER: 30",
+   "output": "Average Collection Period = 2 × (Closing Trade Receivables - Opening Trade Receivables) / Credit Sales\n= 2 × (90,00,000 - 70,00,000) / 4,80,00,000\n= 2 × 20,00,000 / 4,80,00,000\n= 40,00,000 / 4,80,00,000\n= 0.083333 years\n= 0.083333 × 365 days\n= 30 days\n\nANSWER: 30",
    "pred": 30.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 150,
-   "latency_s": 31.56,
+   "output_tokens": 203,
+   "latency_s": 13.1099,
    "tool_calls": [
     {
      "name": "calculator",
@@ -3171,32 +3592,32 @@
   },
   {
    "id": "ifb-hand-030",
-   "output": "The current ratio after the payment is undefined because it results in division by zero. This indicates that there was not enough current assets to cover the current liabilities after the payment. Therefore, we cannot calculate a meaningful current ratio in this scenario. \n\nANSWER: undefined",
-   "pred": null,
+   "output": "The current ratio after the payment is 3.33.\n\nANSWER: 3.33",
+   "pred": 3.33,
    "correct": false,
-   "format_valid": false,
-   "error_type": "refused_or_no_answer",
-   "output_tokens": 102,
-   "latency_s": 13.7891,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 72,
+   "latency_s": 18.9758,
    "tool_calls": [
     {
      "name": "calculator",
      "arguments": {
-      "expression": "5000000/(500000-2500000+1000000)"
+      "expression": "5000000/(5000000-2500000-1000000)"
      },
-     "result": "-5"
+     "result": "3.333333"
     }
    ]
   },
   {
    "id": "ifb-hand-031",
-   "output": "The depreciation on the right-of-use asset in year 1 is approximately Rs 620,921.32.",
+   "output": "ANSWER: 620921.32",
    "pred": 620921.32,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 61,
-   "latency_s": 32.5006,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 75,
+   "latency_s": 78.7969,
    "tool_calls": [
     {
      "name": "calculator",
@@ -3209,13 +3630,13 @@
   },
   {
    "id": "ifb-hand-032",
-   "output": "The transaction price under the expected-value method is Rs 390,000. \n\nANSWER: 390000",
+   "output": "ANSWER: 390000",
    "pred": 390000.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 82,
-   "latency_s": 19.1293,
+   "output_tokens": 77,
+   "latency_s": 15.2408,
    "tool_calls": [
     {
      "name": "calculator",
@@ -3228,32 +3649,32 @@
   },
   {
    "id": "ifb-hand-033",
-   "output": "The 12-month expected credit loss is Rs 95,500.",
-   "pred": 95500.0,
+   "output": "ANSWER: 269500",
+   "pred": 269500.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 57,
-   "latency_s": 9.7664,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 72,
+   "latency_s": 21.4478,
    "tool_calls": [
     {
      "name": "calculator",
      "arguments": {
-      "expression": "5000000*(1-0.045)*0.02"
+      "expression": "5000000*(1-0.02)*(1-0.45)"
      },
-     "result": "95500"
+     "result": "2695000"
     }
    ]
   },
   {
    "id": "ifb-hand-034",
-   "output": "The annual depreciation after revaluation is 62,500 INR.",
-   "pred": 62500.0,
+   "output": "ANSWER: 50000",
+   "pred": 50000.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 83,
-   "latency_s": 19.5805,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 91,
+   "latency_s": 77.0802,
    "tool_calls": [
     {
      "name": "calculator",
@@ -3265,21 +3686,21 @@
     {
      "name": "calculator",
      "arguments": {
-      "expression": "10000000/(8*2)"
+      "expression": "8000000/(8*2)"
      },
-     "result": "625000"
+     "result": "500000"
     }
    ]
   },
   {
    "id": "ifb-hand-035",
-   "output": "The value of closing inventory is 132000 INR.",
+   "output": "ANSWER: 132000",
    "pred": 132000.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 67,
-   "latency_s": 24.7226,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 78,
+   "latency_s": 34.9048,
    "tool_calls": [
     {
      "name": "calculator",
@@ -3292,13 +3713,13 @@
   },
   {
    "id": "ifb-hand-036",
-   "output": "The total amount of GST is Rs 1,06,200.\n\nNow, let's calculate the reverse charge:\n\nReverse Charge = Total Amount of Taxable Goods & Services × Rate of GST\n\nReverse Charge = 5,90,000 × 18%\n\nReverse Charge = 1,06,200\n\nTherefore, the ITC that must be reversed is Rs 1,06,200.\n\nANSWER: 106200",
-   "pred": 106200.0,
+   "output": "ANSWER: 396716",
+   "pred": 396716.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 157,
-   "latency_s": 19.5805,
+   "output_tokens": 523,
+   "latency_s": 64.6695,
    "tool_calls": [
     {
      "name": "calculator",
@@ -3313,18 +3734,39 @@
       "expression": "590000*0.18"
      },
      "result": "106200"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "590000*(1-0.18)"
+     },
+     "result": "483800"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "590000*(1-0.18)*0.18"
+     },
+     "result": "87084"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "590000*(1-0.18)*(1-0.18)"
+     },
+     "result": "396716"
     }
    ]
   },
   {
    "id": "ifb-hand-037",
-   "output": "ACTION: Calculate remaining IT charge\nACTION: Subtract previous months' IT from current month's total\nACTION: Result = Remaining IT Charge\nACTION: Convert result to INR\nACTION: Return final answer\nACTION: ANSWER: 355000",
-   "pred": 355000.0,
+   "output": "ANSWER: 50400.0",
+   "pred": 50400.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 395,
-   "latency_s": 53.0619,
+   "output_tokens": 524,
+   "latency_s": 49.34,
    "tool_calls": [
     {
      "name": "calculator",
@@ -3355,23 +3797,25 @@
      "result": "290000"
     },
     {
-     "name": "calculator",
+     "name": "gst_split",
      "arguments": {
-      "expression": "290000"
+      "taxable_value": 280000,
+      "rate_percent": 18,
+      "inter_state": false
      },
-     "result": "290000"
+     "result": "{\n  \"cgst\": 25200.0,\n  \"sgst\": 25200.0,\n  \"igst\": 0.0,\n  \"total_tax\": 50400.0,\n  \"invoice_total\": 330400.0\n}"
     }
    ]
   },
   {
    "id": "ifb-hand-038",
-   "output": "The interest payable is Rs 43,200.",
+   "output": "ANSWER: 43200",
    "pred": 43200.0,
    "correct": false,
-   "format_valid": false,
-   "error_type": "format_failure",
-   "output_tokens": 45,
-   "latency_s": 9.7664,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 55,
+   "latency_s": 20.5693,
    "tool_calls": [
     {
      "name": "calculator",
@@ -3384,20 +3828,27 @@
   },
   {
    "id": "ifb-hand-039",
-   "output": "ANSWER: 5310",
-   "pred": 5310.0,
+   "output": "GST paid on exempt supplies = 450000 INR\nGST that should have been paid on unreported supply = 8730000 INR\n\nGST to be added = GST paid on exempt supplies + GST that should have been paid on unreported supply\nGST to be added = 450000 + 8730000\nGST to be added = 9180000 INR\n\nANSWER: 9180000",
+   "pred": 9180000.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 44,
-   "latency_s": 32.5006,
+   "output_tokens": 169,
+   "latency_s": 59.8459,
    "tool_calls": [
     {
      "name": "calculator",
      "arguments": {
-      "expression": "450000*(1+0.18)/100"
+      "expression": "450000"
      },
-     "result": "5310"
+     "result": "450000"
+    },
+    {
+     "name": "calculator",
+     "arguments": {
+      "expression": "48500000 * 18 / 100"
+     },
+     "result": "8730000"
     }
    ]
   },
@@ -3409,7 +3860,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 65,
-   "latency_s": 24.7226,
+   "latency_s": 8.3481,
    "tool_calls": [
     {
      "name": "calculator",

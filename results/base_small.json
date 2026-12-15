@@ -6,7 +6,7 @@
  "model": "Qwen/Qwen2.5-1.5B-Instruct",
  "adapter": null,
  "backend": "hf",
- "created_at": "2026-12-14T06:05:20+00:00",
+ "created_at": "2026-12-15T00:42:16+00:00",
  "hardware": "Kaggle T4 (1 GPU per run)",
  "split": "eval",
  "config": {
@@ -32,7 +32,12 @@
  "metrics": {
   "n": 140,
   "accuracy": 0.18571428571428572,
-  "format_valid_rate": 0.7785714285714286,
+  "accuracy_ci95": [
+   0.128571,
+   0.25
+  ],
+  "ci_method": "percentile bootstrap over questions, 1000 resamples, seed 2025",
+  "format_valid_rate": 0.7714285714285715,
   "by_category": {
    "depreciation": {
     "n": 17,
@@ -81,24 +86,19 @@
     "accuracy": 0.10204081632653061
    }
   },
-  "avg_output_tokens": 320.6928571428571,
-  "latency_p50_s": 28.288,
-  "latency_p95_s": 37.8339,
-  "wall_time_s": 274.48238486400004,
-  "throughput_qps": 0.5100509457806077,
-  "cost_per_1k_usd": 0.1906127672666667,
+  "avg_output_tokens": 322.3,
+  "latency_p50_s": 35.0308,
+  "latency_p95_s": 93.3379,
+  "wall_time_s": 341.351071561,
+  "throughput_qps": 0.4101349363275157,
+  "cost_per_1k_usd": 0.23704935525069443,
   "error_taxonomy": {
-   "wrong_extraction": 4,
+   "wrong_extraction": 3,
    "wrong_formula_or_rule": 75,
    "arithmetic_slip": 4,
-   "format_failure": 30,
+   "format_failure": 31,
    "refused_or_no_answer": 1
-  },
-  "accuracy_ci95": [
-   0.128571,
-   0.25
-  ],
-  "ci_method": "percentile bootstrap over questions, 1000 resamples, seed 2025"
+  }
  },
  "predictions": [
   {
@@ -109,7 +109,7 @@
    "format_valid": true,
    "error_type": null,
    "output_tokens": 199,
-   "latency_s": 37.8339
+   "latency_s": 37.9432
   },
   {
    "id": "ifb-depreciation-033",
@@ -119,7 +119,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 264,
-   "latency_s": 37.3306
+   "latency_s": 37.2867
   },
   {
    "id": "ifb-depreciation-041",
@@ -129,7 +129,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 491,
-   "latency_s": 25.5996
+   "latency_s": 93.3379
   },
   {
    "id": "ifb-depreciation-038",
@@ -139,7 +139,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 340,
-   "latency_s": 25.5996
+   "latency_s": 93.3379
   },
   {
    "id": "ifb-depreciation-010",
@@ -149,7 +149,7 @@
    "format_valid": true,
    "error_type": null,
    "output_tokens": 153,
-   "latency_s": 25.5996
+   "latency_s": 93.3379
   },
   {
    "id": "ifb-depreciation-003",
@@ -159,17 +159,17 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 330,
-   "latency_s": 26.2164
+   "latency_s": 30.5883
   },
   {
    "id": "ifb-depreciation-030",
-   "output": "Step 1: Determine the opening WDV of the block.\nOpening WDV = Opening WDV of 1 April 2025 + Addition on 10 June 2025\nOpening WDV = Rs 36,46,000 + Rs 13,07,000\nOpening WDV = Rs 49,53,000\n\nStep 2: Calculate the total addition made during the year.\nTotal addition = Addition on 5 January 2026\nTotal addition = Rs 1,72,000\n\nStep 3: Apply the rule for assets used for less than 180 days.\nSince the asset was used for less than 180 days, it gets half the normal rate.\n\nStep 4: Calculate the depreciation allowance for the year.\nDepreciation allowance = (Opening WDV + Total addition) × Normal rate / 2\nNormal rate = 15%\n\nDepreciation allowance = (Rs 49,53,000 + Rs 1,72,000) × 15% / 2\nDepreciation allowance = Rs 5,12,850\n\nANSWER: 512850",
-   "pred": 512850.0,
+   "output": "Step 1: Determine the opening WDV of the block.\nOpening WDV = Opening WDV of 1 April 2025 + Addition on 10 June 2025\nOpening WDV = Rs 36,46,000 + Rs 13,07,000\nOpening WDV = Rs 49,53,000\n\nStep 2: Calculate the total addition made during the year.\nTotal addition = Addition on 5 January 2026\nTotal addition = Rs 1,72,000\n\nStep 3: Apply the rule for assets used for less than 180 days.\nSince the asset was used for less than 180 days, it gets half the normal rate.\n\nStep 4: Calculate the depreciation allowance for the year.\nDepreciation allowance = (Opening WDV + Total addition) × Normal rate / 2\nNormal rate = 15%\n\nDepreciation allowance = (Rs 49,53,000 + Rs 1,72,000) × 15% / 2\nDepreciation allowance = Rs 5,13,000 × 15% / 2\nDepreciation allowance = Rs 5,13,000 × 0.075\nDepreciation allowance = Rs 3,84,250\n\nANSWER: 3,84,250",
+   "pred": 384250.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 271,
-   "latency_s": 37.3306
+   "output_tokens": 320,
+   "latency_s": 37.2867
   },
   {
    "id": "ifb-depreciation-013",
@@ -179,7 +179,7 @@
    "format_valid": true,
    "error_type": null,
    "output_tokens": 199,
-   "latency_s": 37.8339
+   "latency_s": 37.9432
   },
   {
    "id": "ifb-depreciation-044",
@@ -189,7 +189,7 @@
    "format_valid": true,
    "error_type": null,
    "output_tokens": 393,
-   "latency_s": 25.5996
+   "latency_s": 93.3379
   },
   {
    "id": "ifb-depreciation-046",
@@ -199,7 +199,7 @@
    "format_valid": true,
    "error_type": null,
    "output_tokens": 197,
-   "latency_s": 25.5996
+   "latency_s": 93.3379
   },
   {
    "id": "ifb-depreciation-018",
@@ -209,7 +209,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 378,
-   "latency_s": 26.2164
+   "latency_s": 30.5883
   },
   {
    "id": "ifb-depreciation-002",
@@ -219,7 +219,7 @@
    "format_valid": true,
    "error_type": null,
    "output_tokens": 340,
-   "latency_s": 25.5996
+   "latency_s": 93.3379
   },
   {
    "id": "ifb-gst_computation-023",
@@ -229,7 +229,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 208,
-   "latency_s": 36.1276
+   "latency_s": 35.0308
   },
   {
    "id": "ifb-gst_computation-035",
@@ -239,7 +239,7 @@
    "format_valid": true,
    "error_type": null,
    "output_tokens": 279,
-   "latency_s": 36.1276
+   "latency_s": 35.0308
   },
   {
    "id": "ifb-gst_computation-009",
@@ -249,7 +249,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 244,
-   "latency_s": 22.667
+   "latency_s": 22.3718
   },
   {
    "id": "ifb-gst_computation-017",
@@ -259,7 +259,7 @@
    "format_valid": true,
    "error_type": null,
    "output_tokens": 286,
-   "latency_s": 36.1276
+   "latency_s": 35.0308
   },
   {
    "id": "ifb-gst_computation-003",
@@ -269,7 +269,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 376,
-   "latency_s": 22.667
+   "latency_s": 22.3718
   },
   {
    "id": "ifb-gst_computation-011",
@@ -279,7 +279,7 @@
    "format_valid": true,
    "error_type": null,
    "output_tokens": 280,
-   "latency_s": 36.1276
+   "latency_s": 35.0308
   },
   {
    "id": "ifb-gst_computation-020",
@@ -289,7 +289,7 @@
    "format_valid": true,
    "error_type": null,
    "output_tokens": 270,
-   "latency_s": 36.1276
+   "latency_s": 35.0308
   },
   {
    "id": "ifb-gst_computation-047",
@@ -299,7 +299,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 241,
-   "latency_s": 36.1276
+   "latency_s": 35.0308
   },
   {
    "id": "ifb-gst_computation-001",
@@ -309,7 +309,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 238,
-   "latency_s": 37.3306
+   "latency_s": 37.2867
   },
   {
    "id": "ifb-gst_computation-048",
@@ -319,7 +319,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 273,
-   "latency_s": 22.667
+   "latency_s": 22.3718
   },
   {
    "id": "ifb-gst_computation-004",
@@ -329,7 +329,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 266,
-   "latency_s": 22.667
+   "latency_s": 22.3718
   },
   {
    "id": "ifb-gst_computation-024",
@@ -339,7 +339,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 294,
-   "latency_s": 22.667
+   "latency_s": 22.3718
   },
   {
    "id": "ifb-gstr_reconciliation-036",
@@ -349,7 +349,7 @@
    "format_valid": true,
    "error_type": null,
    "output_tokens": 204,
-   "latency_s": 28.288
+   "latency_s": 14.7967
   },
   {
    "id": "ifb-gstr_reconciliation-001",
@@ -359,7 +359,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 123,
-   "latency_s": 26.2164
+   "latency_s": 30.5883
   },
   {
    "id": "ifb-gstr_reconciliation-020",
@@ -369,7 +369,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 237,
-   "latency_s": 27.2307
+   "latency_s": 28.1731
   },
   {
    "id": "ifb-gstr_reconciliation-022",
@@ -379,7 +379,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 158,
-   "latency_s": 26.2164
+   "latency_s": 30.5883
   },
   {
    "id": "ifb-gstr_reconciliation-043",
@@ -389,7 +389,7 @@
    "format_valid": true,
    "error_type": "wrong_extraction",
    "output_tokens": 130,
-   "latency_s": 26.2164
+   "latency_s": 41.4823
   },
   {
    "id": "ifb-gstr_reconciliation-013",
@@ -399,7 +399,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 163,
-   "latency_s": 26.2164
+   "latency_s": 41.4823
   },
   {
    "id": "ifb-gstr_reconciliation-038",
@@ -409,7 +409,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 242,
-   "latency_s": 27.2307
+   "latency_s": 28.1731
   },
   {
    "id": "ifb-gstr_reconciliation-017",
@@ -419,7 +419,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 285,
-   "latency_s": 27.2307
+   "latency_s": 28.1731
   },
   {
    "id": "ifb-gstr_reconciliation-035",
@@ -429,7 +429,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 239,
-   "latency_s": 28.288
+   "latency_s": 28.1731
   },
   {
    "id": "ifb-gstr_reconciliation-032",
@@ -439,7 +439,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 287,
-   "latency_s": 27.2307
+   "latency_s": 28.1731
   },
   {
    "id": "ifb-gstr_reconciliation-029",
@@ -449,7 +449,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 230,
-   "latency_s": 27.2307
+   "latency_s": 28.1731
   },
   {
    "id": "ifb-gstr_reconciliation-046",
@@ -459,127 +459,127 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 146,
-   "latency_s": 26.2164
+   "latency_s": 30.5883
   },
   {
    "id": "ifb-income_tax-009",
-   "output": "To calculate Kavya's income tax under section 115BAC:\n\n1. **Calculate taxable income**: \n   - Gross Salary = Rs 7,55,000\n   - Deduct HRA allowance (Rs 8,000)\n   - Deduct PF contribution (Rs 9,000)\n   - Deduct medical insurance premium (Rs 1,000)\n   - Deduct educational expenses (Rs 2,000)\n\n   Taxable Income = Gross Salary - HRA + Medical Insurance Premium - Educational Expenses\n                  = Rs 7,55,000 - Rs 8,000 + Rs 1,000 - Rs 2,000\n                  = Rs 7,46,000\n\n2. **Apply the slab rate**:\n   - For taxable income up to Rs 2,50,000, the rate is 10%\n   - For taxable income above Rs 2,50,000 but not exceeding Rs 5,00,000, the rate is 20%\n\n   Since her taxable income falls into the second slab,\n   - Tax on first Rs 2,50,000 = Rs 2,50,000 * 10% = Rs 25,000\n   - Remaining taxable income = Rs 7,46,000 - Rs 2,50,000 = Rs 4,96,000\n   - Tax on remaining income = Rs 4,96,000 * 20% = Rs 99,200\n\n3. **Total tax before cess**:\n   - Total Tax Before Cess = Rs 25,000 + Rs 99,200 = Rs 124,200\n\n4. **Add Health and Education cess**:\n   - Health and Education cess = 4% of total tax before cess\n   - Total Cess = 4% of Rs 124,200\n   - Total Cess = Rs 4,968\n\n5. **Final tax payable**:\n   - Final Tax Payable = Total Tax Before Cess + Total Cess\n   - Final Tax Payable = Rs 124,200 + Rs 4,968\n   - Final Tax Payable = Rs 129,168\n\nANSWER: 129168",
-   "pred": 129168.0,
+   "output": "Step 1: Calculate the taxable income.\nTaxable Income = Gross Salary - Standard Deduction\n= Rs 7,55,000 - Rs 75,000\n= Rs 6,80,000\n\nStep 2: Apply the tax rates based on the taxable income range.\nSince the taxable income falls within the first slab (up to Rs 4,00,000), the tax rate is 0%.\n\nStep 3: Calculate the tax amount before considering section 87A reduction.\nTax Amount Before Reduction = Taxable Income * Tax Rate\n= Rs 6,80,000 * 0%\n= Rs 0\n\nStep 4: Apply the section 87A reduction.\nSection 87A allows a maximum reduction of Rs 60,000 in tax liability when taxable income is up to Rs 12,00,000. Since Kavya's taxable income is less than Rs 12,00,000, there is no reduction under this rule.\n\nStep 5: Add the health and education cess.\nHealth and Education Cess = 4% of Taxable Income\n= 4% * Rs 6,80,000\n= Rs 27,200\n\nStep 6: Calculate the total income tax payable including the health and education cess.\nTotal Income Tax Payable = Tax Amount Before Reduction + Health and Education Cess\n= Rs 0 + Rs 27,200\n= Rs 27,200\n\nANSWER: 27200",
+   "pred": 27200.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 548,
-   "latency_s": 36.1276
+   "output_tokens": 348,
+   "latency_s": 41.4823
   },
   {
    "id": "ifb-income_tax-040",
-   "output": "Step 1: Calculate taxable income.\nTaxable Income = Gross Salary - Standard Deduction\n= Rs 13,20,000 - Rs 1,50,000\n= Rs 11,70,000\n\nStep 2: Apply deductions from section 80C and 80D.\nTotal Deductions = Section 80C + Section 80D\n= Rs 87,000 + Rs 7,000\n= Rs 94,000\n\nStep 3: Subtract deductions to get taxable income after deductions.\nTaxable Income After Deductions = Taxable Income - Total Deductions\n= Rs 11,70,000 - Rs 94,000\n= Rs 10,76,000\n\nStep 4: Determine tax liability based on the taxable income after deductions.\nAssuming the tax rate structure:\n- For incomes up to Rs 1,50,000, tax rate is 0%\n- For incomes between Rs 1,50,001 and Rs 3,00,000, tax rate is 5%\n- For incomes above Rs 3,00,000, tax rate is 10%\n\nSince Rs 10,76,000 falls into the range of Rs 1,50,001 to Rs 3,00,000, the tax rate will be 5%.\n\nStep 5: Calculate tax amount before cess.\nTax Amount Before Cess = Taxable Income After Deductions * Tax Rate\n= Rs 10,76,000 * 5/100\n= Rs 53,800\n\nStep 6: Add cess to calculate total income tax payable.\nCess = 4% of Tax Amount Before Cess\n= 4/100 * Rs 53,800\n= Rs 2,152\n\nTotal Income Tax Payable = Tax Amount Before Cess + Cess\n= Rs 53,800 + Rs 2,152\n= Rs 55,952\n\nANSWER: 55952",
-   "pred": 55952.0,
+   "output": "Step 1: Calculate Gross Income\nGross Salary = Rs 13,20,000\n\nStep 2: Apply Standard Deduction\nStandard Deduction = Rs 50,000\nTaxable Income = Gross Salary - Standard Deduction\n= Rs 13,20,000 - Rs 50,000\n= Rs 12,70,000\n\nStep 3: Determine Tax Slab\nSince taxable income is between Rs 2,50,000 and Rs 5,00,000, apply slab rate:\nSlab Rate = 5%\n\nStep 4: Calculate Tax Before Cess\nTax Before Cess = Taxable Income * Slab Rate\n= Rs 12,70,000 * 5%\n= Rs 63,500\n\nStep 5: Apply Section 87A Reduction\nSection 87A reduction = Rs 12,500\nTax After Section 87A = Tax Before Cess - Section 87A Reduction\n= Rs 63,500 - Rs 12,500\n= Rs 51,000\n\nStep 6: Add Health Insurance Premium\nHealth Insurance Premium = Rs 7,000\nTotal Tax Before Cess Including Premium = Tax After Section 87A + Health Insurance Premium\n= Rs 51,000 + Rs 7,000\n= Rs 58,000\n\nStep 7: Calculate Health and Education Cess\nHealth and Education Cess = Total Tax Before Cess Including Premium * 4%\n= Rs 58,000 * 4%\n= Rs 2,320\n\nStep 8: Finalize Total Income Tax Payable\nTotal Income Tax Payable = Total Tax Before Cess Including Premium + Health and Education Cess\n= Rs 58,000 + Rs 2,320\n= Rs 60,320\n\nANSWER: 60320",
+   "pred": 60320.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 487,
-   "latency_s": 32.9356
+   "output_tokens": 454,
+   "latency_s": 30.5883
   },
   {
    "id": "ifb-income_tax-028",
-   "output": "Step 1: Calculate taxable income.\nGross Salary = Rs 22,95,000\nTaxable Income = Gross Salary - Standard Deduction\nStandard Deduction = 80C + 80D = Rs 1,50,000 + Rs 25,000 = Rs 1,75,000\nTaxable Income = Rs 22,95,000 - Rs 1,75,000 = Rs 21,20,000\n\nStep 2: Apply 80C exemption.\nExemption from 80C = Rs 1,50,000\nAfter Exemption = Rs 21,20,000 - Rs 1,50,000 = Rs 19,70,000\n\nStep 3: Apply 80D exemption.\nExemption from 80D = Rs 25,000\nAfter Exemption = Rs 19,70,000 - Rs 25,000 = Rs 19,45,000\n\nStep 4: Calculate tax on remaining amount.\nIncome Tax Rate = 30%\nTax Amount = 30% * Rs 19,45,000 = Rs 5,83,500\n\nStep 5: Add cess to tax amount.\nCess Rate = 4%\nCess Amount = 4% * Rs 5,83,500 = Rs 23,340\n\nStep 6: Total Income Tax Payable.\nTotal Income Tax = Tax Amount + Cess Amount\n= Rs 5,83,500 + Rs 23,340 = Rs 6,06,840\n\nANSWER: 606840",
-   "pred": 606840.0,
+   "output": "Step 1: Calculate Gross Income\nGross Salary = Rs 22,95,000\n\nStep 2: Apply Standard Deduction\nStandard Deduction = Rs 50,000\nTaxable Income = Gross Salary - Standard Deduction\n= Rs 22,95,000 - Rs 50,000\n= Rs 22,45,000\n\nStep 3: Determine Tax Slab\nSince taxable income is less than Rs 5,00,000, apply slab rates up to Rs 5,00,000.\nSlab Rate = 5%\n\nStep 4: Calculate Tax Before Cess\nTax Before Cess = Taxable Income * Slab Rate\n= Rs 22,45,000 * 5%\n= Rs 1,12,250\n\nStep 5: Add Health Insurance Premium\nHealth Insurance Premium = Rs 11,500\nTotal Tax Before Cess = Tax Before Cess + Health Insurance Premium\n= Rs 1,12,250 + Rs 11,500\n= Rs 1,23,750\n\nStep 6: Apply Section 87A Reduction\nSection 87A reduction = Rs 12,500\nTax After Section 87A = Total Tax Before Cess - Section 87A reduction\n= Rs 1,23,750 - Rs 12,500\n= Rs 1,11,250\n\nStep 7: Calculate Health and Education Cess\nHealth and Education Cess = 4% of Tax After Section 87A\n= 4/100 * Rs 1,11,250\n= Rs 4,450\n\nStep 8: Finalize Total Income Tax Payable Including Cess\nTotal Income Tax Payable = Tax After Section 87A + Health and Education Cess\n= Rs 1,11,250 + Rs 4,450\n= Rs 1,15,700\n\nANSWER: 115700",
+   "pred": 115700.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 411,
-   "latency_s": 32.9356
+   "output_tokens": 479,
+   "latency_s": 30.5883
   },
   {
    "id": "ifb-income_tax-033",
-   "output": "To calculate Rohit Sharma's income tax under section 115BAC:\n\n1. **Determine taxable income**: Gross salary = Rs 39,60,000.\n   - No deductions or exemptions apply in this case.\n\n2. **Apply the slab rate**:\n   - For FY 2025-26, the slab rate is 30%.\n\n3. **Calculate tax amount**:\n   - Taxable Income = Rs 39,60,000\n   - Tax Amount = 30% of Rs 39,60,000\n   - Tax Amount = 0.30 * 39,60,000 = Rs 11,88,000\n\n4. **Add Health and Education Cess**:\n   - Health and Education Cess = 4%\n   - Total Cess = 4% of Rs 11,88,000\n   - Total Cess = 0.04 * 11,88,000 = Rs 47,520\n\n5. **Total Income Tax Payable**:\n   - Total Tax = Tax Amount + Total Cess\n   - Total Tax = Rs 11,88,000 + Rs 47,520 = Rs 12,35,520\n\nANSWER: 1235520",
-   "pred": 1235520.0,
+   "output": "Step 1: Calculate the taxable income.\nTaxable Income = Gross Salary - Standard Deduction\n= Rs 39,60,000 - Rs 75,000\n= Rs 38,85,000\n\nStep 2: Apply the tax rates based on the taxable income range.\nSince the taxable income falls within the first slab (up to Rs 4,00,000), the tax rate is 0%.\n\nStep 3: Calculate the tax amount before considering section 87A reduction.\nTax Amount Before Reduction = Taxable Income * Tax Rate\n= Rs 38,85,000 * 0%\n= Rs 0\n\nStep 4: Apply the section 87A reduction.\nSection 87A allows a maximum reduction of Rs 60,000 in tax liability when taxable income is up to Rs 12,00,000. Since the taxable income is less than Rs 12,00,000, there's no reduction under this rule.\n\nStep 5: Add the health and education cess.\nHealth and Education Cess = 4% of Taxable Income\n= 4% * Rs 38,85,000\n= Rs 1,55,400\n\nStep 6: Calculate the total income tax payable including the health and education cess.\nTotal Income Tax Payable = Tax Amount Before Reduction + Health and Education Cess\n= Rs 0 + Rs 1,55,400\n= Rs 1,55,400\n\nANSWER: 155400",
+   "pred": 155400.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 311,
-   "latency_s": 36.1276
+   "output_tokens": 356,
+   "latency_s": 41.4823
   },
   {
    "id": "ifb-income_tax-023",
-   "output": "Step 1: Calculate the total tax under the old regime.\nOld standard deduction = Rs 50,000\nTax on income before deductions = Rs 32,95,000 - Rs 50,000 = Rs 32,45,000\nTax at 30% rate = Rs 32,45,000 * 30% = Rs 9,73,500\n\nStep 2: Calculate the total tax under the new regime.\nNew standard deduction = Rs 75,000\nTax on income after deductions = Rs 32,95,000 - Rs 75,000 = Rs 32,20,000\nTax at 30% rate = Rs 32,20,000 * 30% = Rs 9,66,000\n\nStep 3: Calculate the difference between the two regimes.\nDifference = Tax under old regime - Tax under new regime\n= Rs 9,73,500 - Rs 9,66,000 = Rs 7,500\n\nANSWER: 7500",
-   "pred": 7500.0,
-   "correct": false,
-   "format_valid": true,
-   "error_type": "wrong_formula_or_rule",
-   "output_tokens": 266,
-   "latency_s": 32.9356
-  },
-  {
-   "id": "ifb-income_tax-043",
-   "output": "Step 1: Calculate taxable income.\nGross Salary = Rs 32,65,000\nTaxable Income = Gross Salary - Standard Deduction\nStandard Deduction = Rs 1,50,000\nTaxable Income = Rs 32,65,000 - Rs 1,50,000 = Rs 31,15,000\n\nStep 2: Apply deductions from Section 80C and 80D.\nSection 80C Deduction = Rs 2,07,000\nSection 80D Deduction = Rs 4,500\nTotal Deductions = Rs 2,07,000 + Rs 4,500 = Rs 2,11,500\n\nStep 3: Subtract total deductions from taxable income to get net taxable income.\nNet Taxable Income = Taxable Income - Total Deductions\nNet Taxable Income = Rs 31,15,000 - Rs 2,11,500 = Rs 29,03,500\n\nStep 4: Calculate tax at the basic rate.\nBasic Rate Applicable on Net Taxable Income = 30%\nTax @ Basic Rate = Net Taxable Income * Basic Rate\nTax @ Basic Rate = Rs 29,03,500 * 30/100 = Rs 8,71,050\n\nStep 5: Calculate tax at the additional rate.\nAdditional Rate Applicable on Net Taxable Income = 20%\nTax @ Additional Rate = Net Taxable Income * Additional Rate\nTax @ Additional Rate = Rs 29,03,500 * 20/100 = Rs 5,80,700\n\nStep 6: Add both rates together to get the total tax.\nTotal Tax = Tax @ Basic Rate + Tax @ Additional Rate\nTotal Tax = Rs 8,71,050 + Rs 5,80,700 = Rs 14,51,750\n\nStep 7: Calculate the cess.\nCess Rate = 4%\nCess Amount = Total Tax * Cess Rate\nCess Amount = Rs 14,51,750 * 4/100 = Rs 5,80,70\n\nStep 8: Calculate the total income tax payable including cess.\nTotal Income Tax Payable = Total Tax + Cess Amount\nTotal Income Tax Payable = Rs 14,51,750 + Rs 5,80,70 = Rs 15,39,520\n\nANSWER: 15,39,520",
-   "pred": 1539520.0,
-   "correct": false,
-   "format_valid": true,
-   "error_type": "wrong_formula_or_rule",
-   "output_tokens": 596,
-   "latency_s": 32.9356
-  },
-  {
-   "id": "ifb-income_tax-037",
-   "output": "Step 1: Calculate taxable income.\nGross Salary = Rs 8,30,000\nExemptions:\n- Standard Deduction = Rs 1,50,000\n- 80C Exemption = Rs 1,46,000\n\nTaxable Income = Gross Salary - Standard Deduction - 80C Exemption\n= Rs 8,30,000 - Rs 1,50,000 - Rs 1,46,000\n= Rs 594,000\n\nStep 2: Apply deductions from investments.\nInvestments Eligible Under 80C = Rs 1,46,000\nHealth Insurance Premium for Self (80D) = Rs 6,000\n\nTotal Deductions = 80C Investment + Health Insurance Premium\n= Rs 1,46,000 + Rs 6,000\n= Rs 1,52,000\n\nStep 3: Calculate Taxable Income after deductions.\nTaxable Income After Deductions = Taxable Income - Total Deductions\n= Rs 594,000 - Rs 1,52,000\n= Rs 442,000\n\nStep 4: Determine applicable tax rate.\nFor individuals aged 41 or above, the slab rates are as follows:\n- Up to Rs 1,50,000 at 0%\n- From Rs 1,50,001 to Rs 4,00,000 at 10%\n\nSince Rs 442,000 falls within the range of Rs 1,50,001 to Rs 4,00,000, the tax rate is 10%.\n\nStep 5: Calculate tax amount before cess.\nTax Amount Before Cess = Taxable Income After Deductions * Tax Rate\n= Rs 442,000 * 10%\n= Rs 44,200\n\nStep 6: Add cess to calculate total tax payable.\nCess Rate = 4%\nCess Amount = Tax Amount Before Cess * Cess Rate\n= Rs 44,200 * 4%\n= Rs 1,768\n\nTotal Income Tax Payable Including Cess = Tax Amount Before Cess + Cess Amount\n= Rs 44,200 + Rs 1,768\n= Rs 45,968\n\nANSWER: 45968",
-   "pred": 45968.0,
-   "correct": false,
-   "format_valid": true,
-   "error_type": "wrong_formula_or_rule",
-   "output_tokens": 557,
-   "latency_s": 32.9356
-  },
-  {
-   "id": "ifb-income_tax-019",
-   "output": "To calculate Siddarth Das' total income tax payable including 4% cess:\n\n1. **Calculate taxable income:**\n   - Gross Salary = Rs 37,25,000\n   - Deductions:\n     - 80C eligibility = Rs 22,000\n     - 80D eligibility = Rs 19,500\n\n   Taxable Income = Gross Salary - 80C Eligibility - 80D Eligibility\n                  = Rs 37,25,000 - Rs 22,000 - Rs 19,500\n                  = Rs 36,83,500\n\n2. **Apply Standard Deduction:**\n   - Standard Deduction = Rs 25,000\n\n   Adjusted Taxable Income = Taxable Income - Standard Deduction\n                          = Rs 36,83,500 - Rs 25,000\n                          = Rs 36,58,500\n\n3. **Calculate Income Tax at Basic Rate:**\n   - Basic Rate Applicable to 80C = 50%\n   - Basic Tax = Adjusted Taxable Income * Basic Rate\n               = Rs 36,58,500 * 50/100\n               = Rs 18,29,250\n\n4. **Calculate Additional Allowances:**\n   - Additional Allowance for 80C = Rs 1,50,000\n   - Additional Allowance for 80D = Rs 25,000\n\n   Total Additional Allowance = Rs 1,50,000 + Rs 25,000\n                             = Rs 1,75,000\n\n5. **Calculate Income Tax at Additional Rates:**\n   - Additional Rate Applicable to 80C = 20%\n   - Additional Tax = Total Additional Allowance * Additional Rate\n                   = Rs 1,75,000 * 20/100\n                   = Rs 35,000\n\n6. **Total Income Tax Before Cess:**\n   - Total Income Tax = Basic Tax + Additional Tax\n                     = Rs 18,29,250 + Rs 35,000\n                     = Rs 18,64,250\n\n7. **Add Income Tax Cess:**\n   - Income Tax Cess = 4% of Total Income Tax\n                    = 4/100 * Rs 18,64,250\n                    = Rs 74,569.99999999999 ≈ Rs 74,57,000\n\n**Final Calculation:**\n\n- Total Income Tax Payable Including Cess = Rs 18,64,250 + Rs 74,57,000\n                                      = Rs 93,21,250\n\nTherefore, the total income tax payable including 4% cess is Rs 93,21,250.",
-   "pred": 9321250.0,
+   "output": "Step 1: Calculate the total tax under the new regime.\n- Standard deduction: Rs 75,000\n- Taxable income after deduction: Rs 32,95,000 - Rs 75,000 = Rs 32,20,000\n- Slab rates:\n  - Up to Rs 4,00,000: Nil\n  - Rs 4,00,000 to Rs 8,00,000: 5%\n  - Rs 8,00,000 to Rs 12,00,000: 10%\n  - Rs 12,00,000 to Rs 16,00,000: 15%\n  - Rs 16,00,000 to Rs 20,00,000: 20%\n  - Above Rs 20,00,000: 25%\n\nTotal tax calculation:\n- For Rs 4,00,000: 5% * Rs 4,00,000 = Rs 20,000\n- For Rs 8,00,000: 10% * Rs 8,00,000 = Rs 80,000\n- For Rs 12,00,000: 15% * Rs 12,00,000 = Rs 1,80,000\n- For Rs 16,00,000: 20% * Rs 16,00,000 = Rs 3,20,000\n- For Rs 20,00,000: 25% * Rs 20,00,000 = Rs 5,00,000\n\nTotal tax under new regime: Rs 20,000 + Rs 80,000 + Rs 1,80,000 + Rs 3,20,000 + Rs 5,00,000 = Rs 10,00,000\n\nStep 2: Calculate the total tax under the old regime.\n- Standard deduction: Rs 50,000\n- Taxable income after deduction: Rs 32,95,000 - Rs 50,000 = Rs 32,45,000\n- Slab rates:\n  - Up to Rs 2,50,000: Nil\n  - Rs 2,50,000 to Rs 5,00,000: 5%\n  - Rs 5,00,000 to Rs 10,00,000: 20%\n  - Above Rs 10,00,000: 30%\n\nTotal tax calculation:\n- For Rs 2,50,000: 5% * Rs 2,50,000 = Rs 12,500\n- For Rs 5,00,000: 20% * Rs 5,00,000 = Rs 1,00,000\n- For Rs 10,00,000: 30% * Rs 10,00,",
+   "pred": 1000.0,
    "correct": false,
    "format_valid": false,
    "error_type": "format_failure",
-   "output_tokens": 684,
-   "latency_s": 32.9356
+   "output_tokens": 768,
+   "latency_s": 41.4823
+  },
+  {
+   "id": "ifb-income_tax-043",
+   "output": "Step 1: Calculate Gross Income\nGross Salary = Rs 32,65,000\n\nStep 2: Apply Standard Deduction\nStandard Deduction = Rs 50,000\nTaxable Income = Gross Salary - Standard Deduction\n= Rs 32,65,000 - Rs 50,000\n= Rs 32,15,000\n\nStep 3: Determine Tax Slab\nSince taxable income is less than Rs 5,00,000, apply slab rates up to Rs 5,00,000.\nSlab Rate = 5%\n\nStep 4: Calculate Tax Before Cess\nTax Before Cess = Taxable Income * Slab Rate\n= Rs 32,15,000 * 5%\n= Rs 1,60,750\n\nStep 5: Add Health Insurance Premium\nHealth Insurance Premium = Rs 4,500\nTotal Tax Before Cess = Tax Before Cess + Health Insurance Premium\n= Rs 1,60,750 + Rs 4,500\n= Rs 1,65,250\n\nStep 6: Apply Section 87A Reduction\nSection 87A reduction = Rs 12,500\nTax After Section 87A = Total Tax Before Cess - Section 87A reduction\n= Rs 1,65,250 - Rs 12,500\n= Rs 1,52,750\n\nStep 7: Calculate Health and Education Cess\nHealth and Education Cess = 4% of Tax After Section 87A\n= 4/100 * Rs 1,52,750\n= Rs 6,110\n\nStep 8: Finalize Total Income Tax Payable Including Cess\nTotal Income Tax Payable = Tax After Section 87A + Health and Education Cess\n= Rs 1,52,750 + Rs 6,110\n= Rs 1,58,860\n\nANSWER: 158860",
+   "pred": 158860.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 477,
+   "latency_s": 41.4823
+  },
+  {
+   "id": "ifb-income_tax-037",
+   "output": "Step 1: Calculate Gross Income\nGross Salary = Rs 8,30,000\n\nStep 2: Apply Standard Deduction\nStandard Deduction = Rs 50,000\nTaxable Income = Gross Salary - Standard Deduction\n= Rs 8,30,000 - Rs 50,000\n= Rs 7,80,000\n\nStep 3: Determine Tax Slab\nSince taxable income is between Rs 2,50,000 and Rs 5,00,000, apply slab rate:\nSlab Rate = 5%\n\nStep 4: Calculate Tax Before Cess\nTax Before Cess = Taxable Income * Slab Rate\n= Rs 7,80,000 * 5%\n= Rs 39,000\n\nStep 5: Add Health Insurance Premium\nHealth Insurance Premium = Rs 6,000\nTotal Tax Before Cess = Tax Before Cess + Health Insurance Premium\n= Rs 39,000 + Rs 6,000\n= Rs 45,000\n\nStep 6: Apply Section 87A Reduction\nSection 87A reduction limit = Rs 12,500\nReduced Tax = Total Tax Before Cess - Section 87A reduction\n= Rs 45,000 - Rs 12,500\n= Rs 32,500\n\nStep 7: Calculate Final Tax After Cess\nFinal Tax = Reduced Tax + Health and Education Cess\n= Rs 32,500 + (Rs 32,500 * 4%)\n= Rs 32,500 + Rs 1,300\n= Rs 33,800\n\nANSWER: 33800",
+   "pred": 33800.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 408,
+   "latency_s": 41.4823
+  },
+  {
+   "id": "ifb-income_tax-019",
+   "output": "Step 1: Calculate Gross Income\nGross Salary = Rs 37,25,000\n\nStep 2: Apply Standard Deduction\nStandard Deduction = Rs 50,000\nTaxable Income = Gross Salary - Standard Deduction\n= Rs 37,25,000 - Rs 50,000\n= Rs 36,75,000\n\nStep 3: Determine Tax Slab\nSince taxable income is less than Rs 5,00,000, apply slab rates up to Rs 5,00,000.\nSlab Rate = 5%\n\nStep 4: Calculate Tax Before Cess\nTax Before Cess = Taxable Income * Slab Rate\n= Rs 36,75,000 * 5%\n= Rs 1,83,750\n\nStep 5: Add Health Insurance Premium\nHealth Insurance Premium = Rs 19,500\nTotal Tax Before Cess = Tax Before Cess + Health Insurance Premium\n= Rs 1,83,750 + Rs 19,500\n= Rs 1,93,250\n\nStep 6: Apply Section 87A Reduction\nSection 87A reduction = Rs 12,500\nTax After Section 87A = Total Tax Before Cess - Section 87A reduction\n= Rs 1,93,250 - Rs 12,500\n= Rs 1,80,750\n\nStep 7: Calculate Health and Education Cess\nHealth and Education Cess = 4% of Tax After Section 87A\n= 4/100 * Rs 1,80,750\n= Rs 7,230\n\nStep 8: Finalize Total Income Tax Payable Including Cess\nTotal Income Tax Payable = Tax After Section 87A + Health and Education Cess\n= Rs 1,80,750 + Rs 7,230\n= Rs 1,87,980\n\nANSWER: 187980",
+   "pred": 187980.0,
+   "correct": false,
+   "format_valid": true,
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 479,
+   "latency_s": 41.4823
   },
   {
    "id": "ifb-income_tax-048",
-   "output": "To calculate Nisha's income tax under section 115BAC:\n\n1. **Calculate taxable income**: \n   - Gross Salary = Rs 15,65,000\n   - Deduct HRA allowance (Rs 8,000)\n   - Deduct PF contribution (Rs 7,900)\n   - Deduct medical insurance premium (Rs 1,000)\n   - Deduct educational expenses (Rs 1,000)\n\n   Taxable Income = Gross Salary - HRA + Medical Insurance Premium - Educational Expenses\n                  = Rs 15,65,000 - Rs 8,000 + Rs 1,000 - Rs 1,000\n                  = Rs 15,59,000\n\n2. **Apply Section 115BAC rate**:\n   - Rate applicable to this income bracket is 30%\n\n3. **Calculate tax amount**:\n   - Tax Amount = Taxable Income * Rate\n                 = Rs 15,59,000 * 30%\n                 = Rs 4,67,700\n\n4. **Add Health and Education Cess**:\n   - Health and Education Cess = 4% of Tax Amount\n     = 4/100 * Rs 4,67,700\n     = Rs 18,708\n\n5. **Total Income Tax Payable**:\n   - Total Tax = Tax Amount + Health and Education Cess\n              = Rs 4,67,700 + Rs 18,708\n              = Rs 4,86,408\n\nANSWER: 486408",
-   "pred": 486408.0,
+   "output": "Step 1: Calculate the taxable income.\nTaxable Income = Gross Salary - Standard Deduction\n= Rs 15,65,000 - Rs 75,000\n= Rs 14,90,000\n\nStep 2: Apply the tax rates based on the taxable income range.\nSince the taxable income falls within the first slab (up to Rs 4,00,000), the tax rate is 0%.\n\nStep 3: Calculate the tax amount before considering section 87A reduction.\nTax Amount Before Reduction = Taxable Income * Tax Rate\n= Rs 14,90,000 * 0%\n= Rs 0\n\nStep 4: Apply the section 87A reduction.\nSection 87A allows a maximum reduction of Rs 60,000 in tax liability when taxable income is up to Rs 12,00,000. Since the taxable income is less than Rs 12,00,000, there's no reduction under this rule.\n\nStep 5: Add the health and education cess.\nHealth and Education Cess = 4% of Taxable Income\n= 4% * Rs 14,90,000\n= Rs 59,600\n\nStep 6: Calculate the total income tax payable including the health and education cess.\nTotal Tax Payable = Tax Amount Before Reduction + Health and Education Cess\n= Rs 0 + Rs 59,600\n= Rs 59,600\n\nANSWER: 59600",
+   "pred": 59600.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 377,
-   "latency_s": 36.1276
+   "output_tokens": 348,
+   "latency_s": 41.4823
   },
   {
    "id": "ifb-income_tax-025",
-   "output": "Step 1: Calculate taxable income.\nTaxable Income = Gross Salary - Standard Deduction - Exemptions\nStandard Deduction = Rs 1,50,000\nExemptions = Rs 1,50,000 + Rs 25,000 = Rs 1,75,000\n\nTaxable Income = Rs 38,55,000 - Rs 1,50,000 - Rs 1,75,000 = Rs 35,30,000\n\nStep 2: Apply exemptions to taxable income.\nAdjusted Taxable Income = Taxable Income - Exemptions\nAdjusted Taxable Income = Rs 35,30,000 - Rs 1,75,000 = Rs 33,55,000\n\nStep 3: Determine if any deductions apply.\nSince there's an investment eligible under 80C, calculate the tax on it:\nInvestment Eligible Under 80C = Rs 1,92,000\nTax on Investment = 10% of Rs 1,92,000 = Rs 19,200\n\nStep 4: Subtract investment from adjusted taxable income.\nNet Adjusted Taxable Income = Adjusted Taxable Income - Investment Eligible Under 80C\nNet Adjusted Taxable Income = Rs 33,55,000 - Rs 19,200 = Rs 33,35,800\n\nStep 5: Calculate tax at the basic rate.\nBasic Rate Applicable = 30%\nTax at Basic Rate = 30% of Rs 33,35,800 = Rs 10,00,740\n\nStep 6: Add tax on investment.\nTotal Tax Before Cess = Tax at Basic Rate + Tax on Investment\nTotal Tax Before Cess = Rs 10,00,740 + Rs 19,200 = Rs 10,19,940\n\nStep 7: Calculate the cess.\nCESS = 4% of Total Tax Before Cess\nCESS = 4/100 * Rs 10,19,940 = Rs 40,797.60\n\nStep 8: Calculate the total income tax payable.\nTotal Income Tax Payable = Total Tax Before Cess + CESS\nTotal Income Tax Payable = Rs 10,19,940 + Rs 40,797.60 = Rs 10,60,737.60\n\nANSWER: 1060737.60",
-   "pred": 1060737.6,
+   "output": "Step 1: Calculate the taxable income.\nGross Salary = Rs 38,55,000\nInvestments eligible under 80C = Rs 1,92,000\nHealth Insurance Premium = Rs 26,000\n\nTaxable Income = Gross Salary - Investments - Health Insurance Premium\n= Rs 38,55,000 - Rs 1,92,000 - Rs 26,000\n= Rs 35,67,000\n\nStep 2: Apply the old regime tax slabs.\nUp to Rs 2,50,000: Nil\nRs 2,50,000 to Rs 5,00,000: 5%\nRs 5,00,000 to Rs 10,00,000: 20%\n\nSlab 1: Rs 2,50,000 to Rs 5,00,000\nTax = 5% * (Rs 5,00,000 - Rs 2,50,000)\n= 5% * Rs 2,50,000\n= Rs 12,500\n\nSlab 2: Rs 5,00,000 to Rs 10,00,000\nTax = 20% * (Rs 10,00,000 - Rs 5,00,000)\n= 20% * Rs 5,00,000\n= Rs 1,00,000\n\nTotal Tax Before Cess = Rs 12,500 + Rs 1,00,000\n= Rs 1,12,500\n\nStep 3: Apply section 87A reduction.\nIf taxable income is at most Rs 5,00,000, tax is reduced by up to Rs 12,500.\nSince taxable income is Rs 35,67,000 > Rs 5,00,000, there's no reduction.\n\nStep 4: Add 4% health and education cess.\nCess = 4% * Total Tax Before Cess\n= 4% * Rs 1,12,500\n= 0.04 * Rs 1,12,500\n= Rs 4,500\n\nStep 5: Calculate the total income tax payable including cess.\nTotal Income Tax Payable = Total Tax Before Cess + Cess\n= Rs 1,12,500 + Rs 4,500\n= Rs 1,17,000\n\nANSWER: 117000",
+   "pred": 117000.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 593,
-   "latency_s": 32.9356
+   "output_tokens": 620,
+   "latency_s": 41.4823
   },
   {
    "id": "ifb-income_tax-004",
-   "output": "To calculate Siddarth Das' total income tax payable including 4% cess:\n\n1. **Calculate taxable income before deductions:**\n   Gross Salary = Rs 15,60,000\n\n2. **Subtract investments eligible under 80C:**\n   Investment under 80C = Rs 32,000\n   Taxable Income after 80C investment = Rs 15,60,000 - Rs 32,000 = Rs 15,28,000\n\n3. **Subtract health insurance premium for self (80D):**\n   Health Insurance Premium = Rs 36,500\n   Taxable Income after 80D premium = Rs 15,28,000 - Rs 36,500 = Rs 14,91,500\n\n4. **Apply standard deduction limits:**\n   Standard Deduction limit for 80C = Rs 1,50,000\n   Standard Deduction limit for 80D = Rs 25,000\n\n   Since both limits have been exceeded:\n   Total Standard Deductions = Rs 1,50,000 + Rs 25,000 = Rs 1,75,000\n\n5. **Calculate total allowable deductions:**\n   Total Allowable Deductions = Rs 1,75,000\n\n6. **Calculate taxable income after deductions:**\n   Taxable Income after Deductions = Rs 14,91,500 - Rs 1,75,000 = Rs 13,16,500\n\n7. **Calculate income tax at 30% rate:**\n   Income Tax @ 30% = 30/100 * Rs 13,16,500 = Rs 3,94,950\n\n8. **Add cess on income tax:**\n   Cess on Income Tax = 4/100 * Rs 3,94,950 = Rs 15,798\n\n9. **Total Income Tax Payable:**\n   Total Income Tax Payable = Rs 3,94,950 + Rs 15,798 = Rs 4,10,748\n\n**ANSWER:** 4,10,748",
-   "pred": 410748.0,
+   "output": "Step 1: Calculate Gross Income\nGross Salary = Rs 15,60,000\n\nStep 2: Apply Standard Deduction\nStandard Deduction = Rs 50,000\nTaxable Income = Gross Salary - Standard Deduction\n= Rs 15,60,000 - Rs 50,000\n= Rs 15,10,000\n\nStep 3: Determine Tax Slab\nSince taxable income is less than Rs 5,00,000, apply slab rates:\nUp to Rs 2,50,000: Nil\nRs 2,50,000 to Rs 5,00,000: 5%\nRs 5,00,000 to Rs 10,00,000: 20%\n\nStep 4: Calculate Tax Liability\nFor Rs 2,50,000: 0%\nFor Rs 2,50,000 to Rs 5,00,000: 5% * (Rs 2,50,000)\n= 0 + 0.05 * Rs 2,50,000\n= Rs 12,500\n\nTotal Tax Before Cess = Rs 12,500\n\nStep 5: Add Health Insurance Premium\nHealth Insurance Premium = Rs 36,500\nTaxable Income After Premium = Total Tax Before Cess + Health Insurance Premium\n= Rs 12,500 + Rs 36,500\n= Rs 49,000\n\nStep 6: Apply Section 87A Reduction\nSection 87A reduces tax by up to Rs 12,500 when taxable income is at most Rs 5,00,000.\nTax after Section 87A = Rs 49,000 - Rs 12,500\n= Rs 36,500\n\nStep 7: Calculate Health and Education Cess\nHealth and Education Cess Rate = 4%\nHealth and Education Cess Amount = 4% * Rs 36,500\n= 0.04 * Rs 36,500\n= Rs 1,460\n\nStep 8: Finalize Total Income Tax Payable Including Cess\nTotal Income Tax Payable = Tax after Section 87A + Health and Education Cess\n= Rs 36,500 + Rs 1,460\n= Rs 37,960\n\nANSWER: 37960",
+   "pred": 37960.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 527,
-   "latency_s": 32.9356
+   "output_tokens": 586,
+   "latency_s": 41.4823
   },
   {
    "id": "ifb-income_tax-035",
-   "output": "Step 1: Calculate the total tax under the old regime.\nOld standard deduction = Rs 50,000\nTax on 80C investment = 80C * 4%\nTax on 80D premium = 80D * 4%\n\nTotal tax under old regime:\n= Old standard deduction + Tax on 80C + Tax on 80D\n= Rs 50,000 + (Rs 1,06,000 * 4%) + (Rs 24,000 * 4%)\n\nStep 2: Calculate the total tax under the new regime.\nNew standard deduction = Rs 75,000\nTax on 80C investment remains the same as it's not applicable in this case.\nTax on 80D premium remains the same as it's not applicable in this case.\n\nTotal tax under new regime:\n= New standard deduction\n\nStep 3: Calculate the difference between the two regimes.\nDifference = Total tax under old regime - Total tax under new regime\n\nStep 4: Perform the calculations.\nLet's calculate each part:\n\nOld tax calculation:\n= Rs 50,000 + (Rs 1,06,000 * 0.04) + (Rs 24,000 * 0.04)\n= Rs 50,000 + Rs 4,240 + Rs 9,600\n= Rs 64,840\n\nNew tax calculation:\n= Rs 75,000\n\nDifference:\n= Rs 64,840 - Rs 75,000\n= -Rs 10,160\n\nTherefore, the cheaper regime reduces the total tax by Rs 10,160 compared to the other regime.\n\nANSWER: 10160",
-   "pred": 10160.0,
+   "output": "To compare the two regimes, we need to calculate the total tax under each scenario:\n\n**New Regime Calculation:**\n1. Gross Salary = Rs 33,30,000\n2. Standard Deduction = Rs 75,000\n3. Remaining Income after Deduction = Rs 33,30,000 - Rs 75,000 = Rs 32,55,000\n\nNow apply the tax rates:\n- Up to Rs 4,00,000: Nil\n- Rs 4,00,000 to Rs 8,00,000: 5%\n- Rs 8,00,000 to Rs 12,00,000: 10%\n- Rs 12,00,000 to Rs 16,00,000: 15%\n- Rs 16,00,000 to Rs 20,00,000: 20%\n- Rs 20,00,000 to Rs 24,00,000: 25%\n- Above Rs 24,00,000: 30%\n\nTax calculation:\n- For Rs 4,00,000: 0%\n- For Rs 8,00,000: 5% * 4,00,000 = Rs 20,000\n- For Rs 12,00,000: 10% * 8,00,000 = Rs 80,000\n- For Rs 16,00,000: 15% * 8,00,000 = Rs 120,000\n- For Rs 20,00,000: 20% * 8,00,000 = Rs 160,000\n- For Rs 24,00,000: 25% * 8,00,000 = Rs 200,000\n- Above Rs 24,00,000: 30% * (Rs 32,55,000 - Rs 24,00,000) = Rs 30,90,000 * 30% = Rs 9,27,000\n\nTotal Tax = 0 + 20,000 + 80,000 + 120,000 + 160,000 + 200,000 + 9,27,000 = Rs 2,60,20,000\n\nHealth and Education Cess = 4% * Rs 2,60,20,000 = Rs 10,40,800\n\nNet Total Tax Under New Regime = Rs 2,60,20,000 - Rs 10,40,800 = Rs 2,49,79,200\n\n**Old Regime Calculation:**\n1. Gross Salary = Rs 33,30,000\n2. Standard Deduction = Rs 50,000\n3. Remaining Income after Deduction = Rs 3",
+   "pred": 3.0,
    "correct": false,
-   "format_valid": true,
-   "error_type": "wrong_formula_or_rule",
-   "output_tokens": 402,
-   "latency_s": 32.9356
+   "format_valid": false,
+   "error_type": "format_failure",
+   "output_tokens": 768,
+   "latency_s": 41.4823
   },
   {
    "id": "ifb-ind_as-049",
@@ -589,7 +589,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 211,
-   "latency_s": 28.288
+   "latency_s": 14.7967
   },
   {
    "id": "ifb-ind_as-037",
@@ -599,17 +599,17 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 618,
-   "latency_s": 27.2307
+   "latency_s": 28.1731
   },
   {
    "id": "ifb-ind_as-031",
-   "output": "To determine the allocation of the transaction price under IAS 115, we need to follow these steps:\n\n1. **Identify the total transaction price**: The total amount received from the sale is Rs 4,23,300.\n\n2. **Determine the standalone selling prices (SSPs) of each component**:\n   - Hardware: Rs 1,35,000\n   - Two-year support: Rs 1,43,000\n   - Installation service: Rs 1,84,000\n\n3. **Sum up the SSPs of all components**:\n   \\[\n   \\text{Total SSP} = \\text{Hardware SSP} + \\text{Two-year support SSP} + \\text{Installation service SSP}\n   \\]\n   \\[\n   \\text{Total SSP} = 1,35,000 + 1,43,000 + 1,84,000 = 4,62,000\n   \\]\n\n4. **Calculate the proportion of the transaction price that corresponds to the installation service**:\n   \\[\n   \\text{Proportion of installation service} = \\frac{\\text{Installation service SSP}}{\\text{Total SSP}}\n   \\]\n   \\[\n   \\text{Proportion of installation service} = \\frac{1,84,000}{4,62,000}\n   \\]\n\n5. **Perform the division**:\n   \\[\n   \\text{Proportion of installation service} = \\frac{1,84,000}{4,62,000} \\approx 0.4079\n   \\]\n\n6. **Allocate the transaction price based on this proportion**:\n   \\[\n   \\text{Allocated transaction price to installation service} = \\text{Transaction price} \\times \\text{Proportion of installation service}\n   \\]\n   \\[\n   \\text{Allocated transaction price to installation service} = 4,23,300 \\times 0.4079 \\approx 1,71,000\n   \\]\n\nTherefore, the amount of the transaction price allocated to the installation service is approximately Rs 1,71,000.\n\nANSWER: 1,71,000",
+   "output": "To determine the allocation of the transaction price under IAS 115, we need to follow these steps:\n\n1. **Identify the total transaction price**: The total amount received from the sale is Rs 4,23,300.\n\n2. **Determine the standalone selling prices (SSPs) of each component**:\n   - Hardware: Rs 1,35,000\n   - 2-year support: Rs 1,43,000\n   - Installation service: Rs 1,84,000\n\n3. **Sum up the SSPs of all components**:\n   \\[\n   \\text{Total SSP} = \\text{Hardware SSP} + \\text{Support SSP} + \\text{Installation SSP}\n   \\]\n   \\[\n   \\text{Total SSP} = 1,35,000 + 1,43,000 + 1,84,000 = 4,62,000\n   \\]\n\n4. **Calculate the proportion of the transaction price that corresponds to the installation service**:\n   \\[\n   \\text{Proportion of installation service} = \\frac{\\text{Installation SSP}}{\\text{Total SSP}}\n   \\]\n   \\[\n   \\text{Proportion of installation service} = \\frac{1,84,000}{4,62,000}\n   \\]\n\n5. **Perform the division**:\n   \\[\n   \\text{Proportion of installation service} = \\frac{1,84,000}{4,62,000} \\approx 0.4079\n   \\]\n\n6. **Allocate the transaction price based on this proportion**:\n   \\[\n   \\text{Allocated transaction price to installation service} = \\text{Transaction Price} \\times \\text{Proportion of installation service}\n   \\]\n   \\[\n   \\text{Allocated transaction price to installation service} = 4,23,300 \\times 0.4079 \\approx 1,71,000\n   \\]\n\nTherefore, the amount of the transaction price allocated to the installation service is approximately Rs 1,71,000.\n\nANSWER: 1,71,000",
    "pred": 171000.0,
    "correct": false,
    "format_valid": true,
    "error_type": "arithmetic_slip",
-   "output_tokens": 503,
-   "latency_s": 32.9356
+   "output_tokens": 500,
+   "latency_s": 22.3718
   },
   {
    "id": "ifb-ind_as-015",
@@ -619,7 +619,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 354,
-   "latency_s": 36.1276
+   "latency_s": 35.0308
   },
   {
    "id": "ifb-ind_as-023",
@@ -629,7 +629,7 @@
    "format_valid": true,
    "error_type": "arithmetic_slip",
    "output_tokens": 306,
-   "latency_s": 27.2307
+   "latency_s": 28.1731
   },
   {
    "id": "ifb-ind_as-008",
@@ -639,7 +639,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 465,
-   "latency_s": 27.2307
+   "latency_s": 35.0308
   },
   {
    "id": "ifb-ind_as-044",
@@ -649,17 +649,17 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 216,
-   "latency_s": 28.288
+   "latency_s": 14.7967
   },
   {
    "id": "ifb-ind_as-014",
-   "output": "To calculate the total amount under IAS 2 for inventory, we need to consider both the gross profit margin and the residual value.\n\nFirst, let's find the gross profit percentage for each item:\n\nFor Item A:\nGross Profit = Estimated Selling Price - Cost\n= Rs 2,56,000 - Rs 2,01,000\n= Rs 55,000\n\nGross Profit Margin = (Gross Profit / Cost) * 100%\n= (Rs 55,000 / Rs 2,01,000) * 100%\n≈ 27.35%\n\nFor Item B:\nGross Profit = Rs 87,000 - Rs 1,19,000\n= -Rs 32,000\n\nSince there is a loss in this case, it doesn't contribute to the inventory valuation.\n\nFor Item C:\nGross Profit = Rs 4,56,000 - Rs 4,92,000\n= -Rs 36,000\n\nAgain, since there is a loss, it doesn't contribute to the inventory valuation.\n\nFor Item D:\nGross Profit = Rs 6,67,000 - Rs 7,42,000\n= -Rs 75,000\n\nSimilarly, there is a loss here, so it doesn't contribute to the inventory valuation.\n\nNow, let's calculate the carrying amount for each item based on the gross profit margin:\n\nFor Item A:\nCarrying Amount = Cost + (Cost * Gross Profit Margin)\n= Rs 2,01,000 + (Rs 2,01,000 * 27.35%)\n≈ Rs 2,01,000 + Rs 54,600\n≈ Rs 2,55,600\n\nFor Item B:\nCarrying Amount = Cost\n= Rs 1,19,000\n\nFor Item C:\nCarrying Amount = Cost\n= Rs 4,92,000\n\nFor Item D:\nCarrying Amount = Cost\n= Rs 7,42,000\n\nFinally, sum up all the carrying amounts:\n\nTotal Carrying Amount = Rs 2,55,600 + Rs 1,19,000 + Rs 4,92,000 + Rs 7,42,000\n= Rs 15,08,600\n\nTherefore, under IAS 2, the total amount that inventory should be carried is Rs 15,08,600.\n\nANSWER: 1508600",
-   "pred": 1508600.0,
+   "output": "To calculate the total amount under IAS 2 for inventory, we need to consider both the gross profit margin and the residual value.\n\nFirst, let's find the gross profit percentage for each item:\n\nFor Item A:\nGross Profit = Estimated Selling Price - Cost\n= Rs 2,56,000 - Rs 2,01,000\n= Rs 55,000\n\nGross Profit Margin = (Gross Profit / Cost) * 100%\n= (Rs 55,000 / Rs 2,01,000) * 100%\n≈ 27.35%\n\nFor Item B:\nGross Profit = Rs 87,000 - Rs 1,19,000\n= -Rs 32,000\n\nSince there is a loss in this case, it doesn't contribute to the inventory valuation.\n\nFor Item C:\nGross Profit = Rs 4,56,000 - Rs 4,92,000\n= -Rs 36,000\n\nAgain, since there is a loss, it doesn't contribute to the inventory valuation.\n\nFor Item D:\nGross Profit = Rs 6,67,000 - Rs 7,42,000\n= -Rs 75,000\n\nSimilarly, there is a loss here, so it doesn't contribute to the inventory valuation.\n\nNow, let's calculate the carrying amount for each item based on the gross profit margin:\n\nFor Item A:\nCarrying Amount = Cost + (Cost * Gross Profit Margin)\n= Rs 2,01,000 + (Rs 2,01,000 * 27.35%)\n≈ Rs 2,01,000 + Rs 54,500\n≈ Rs 2,55,500\n\nFor Item B:\nCarrying Amount = Cost\n= Rs 1,19,000\n\nFor Item C:\nCarrying Amount = Cost\n= Rs 4,92,000\n\nFor Item D:\nCarrying Amount = Cost\n= Rs 7,42,000\n\nFinally, sum up all the carrying amounts:\n\nTotal Carrying Amount = Rs 2,55,500 + Rs 1,19,000 + Rs 4,92,000 + Rs 7,42,000\n= Rs 15,08,500\n\nTherefore, under IAS 2, the total amount that inventory should be carried is Rs 15,08,500.\n\nANSWER: 1508500",
+   "pred": 1508500.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 593,
-   "latency_s": 26.2164
+   "latency_s": 30.5883
   },
   {
    "id": "ifb-ind_as-033",
@@ -669,7 +669,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 365,
-   "latency_s": 27.2307
+   "latency_s": 28.1731
   },
   {
    "id": "ifb-ind_as-039",
@@ -679,7 +679,7 @@
    "format_valid": true,
    "error_type": null,
    "output_tokens": 221,
-   "latency_s": 28.288
+   "latency_s": 14.7967
   },
   {
    "id": "ifb-ind_as-047",
@@ -689,7 +689,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 564,
-   "latency_s": 27.2307
+   "latency_s": 28.1731
   },
   {
    "id": "ifb-ind_as-007",
@@ -699,7 +699,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 626,
-   "latency_s": 28.288
+   "latency_s": 28.1731
   },
   {
    "id": "ifb-ind_as-030",
@@ -709,7 +709,7 @@
    "format_valid": true,
    "error_type": "wrong_extraction",
    "output_tokens": 219,
-   "latency_s": 36.1276
+   "latency_s": 35.0308
   },
   {
    "id": "ifb-interest_emi-012",
@@ -719,7 +719,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 319,
-   "latency_s": 37.8339
+   "latency_s": 37.9432
   },
   {
    "id": "ifb-interest_emi-025",
@@ -729,7 +729,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 395,
-   "latency_s": 25.5996
+   "latency_s": 93.3379
   },
   {
    "id": "ifb-interest_emi-039",
@@ -739,7 +739,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 713,
-   "latency_s": 37.8339
+   "latency_s": 37.9432
   },
   {
    "id": "ifb-interest_emi-006",
@@ -749,7 +749,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 497,
-   "latency_s": 25.5996
+   "latency_s": 93.3379
   },
   {
    "id": "ifb-interest_emi-026",
@@ -759,7 +759,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 402,
-   "latency_s": 25.5996
+   "latency_s": 93.3379
   },
   {
    "id": "ifb-interest_emi-030",
@@ -769,7 +769,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 427,
-   "latency_s": 25.5996
+   "latency_s": 93.3379
   },
   {
    "id": "ifb-interest_emi-029",
@@ -779,7 +779,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 377,
-   "latency_s": 25.5996
+   "latency_s": 93.3379
   },
   {
    "id": "ifb-interest_emi-014",
@@ -789,7 +789,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 447,
-   "latency_s": 25.5996
+   "latency_s": 93.3379
   },
   {
    "id": "ifb-interest_emi-031",
@@ -799,7 +799,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 682,
-   "latency_s": 37.8339
+   "latency_s": 37.9432
   },
   {
    "id": "ifb-interest_emi-043",
@@ -809,7 +809,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 680,
-   "latency_s": 37.8339
+   "latency_s": 37.9432
   },
   {
    "id": "ifb-interest_emi-023",
@@ -819,7 +819,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 768,
-   "latency_s": 37.8339
+   "latency_s": 37.9432
   },
   {
    "id": "ifb-interest_emi-015",
@@ -829,7 +829,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 685,
-   "latency_s": 37.8339
+   "latency_s": 37.9432
   },
   {
    "id": "ifb-interest_emi-022",
@@ -839,7 +839,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 351,
-   "latency_s": 25.5996
+   "latency_s": 93.3379
   },
   {
    "id": "ifb-ratio_analysis-003",
@@ -849,7 +849,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 190,
-   "latency_s": 26.2164
+   "latency_s": 30.5883
   },
   {
    "id": "ifb-ratio_analysis-011",
@@ -859,7 +859,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 217,
-   "latency_s": 37.3306
+   "latency_s": 37.2867
   },
   {
    "id": "ifb-ratio_analysis-006",
@@ -869,7 +869,7 @@
    "format_valid": true,
    "error_type": null,
    "output_tokens": 101,
-   "latency_s": 22.667
+   "latency_s": 37.2867
   },
   {
    "id": "ifb-ratio_analysis-014",
@@ -879,7 +879,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 102,
-   "latency_s": 37.3306
+   "latency_s": 37.2867
   },
   {
    "id": "ifb-ratio_analysis-039",
@@ -889,7 +889,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 220,
-   "latency_s": 26.2164
+   "latency_s": 30.5883
   },
   {
    "id": "ifb-ratio_analysis-047",
@@ -899,7 +899,7 @@
    "format_valid": false,
    "error_type": "refused_or_no_answer",
    "output_tokens": 155,
-   "latency_s": 37.3306
+   "latency_s": 37.2867
   },
   {
    "id": "ifb-ratio_analysis-018",
@@ -909,7 +909,7 @@
    "format_valid": true,
    "error_type": null,
    "output_tokens": 106,
-   "latency_s": 37.3306
+   "latency_s": 30.5883
   },
   {
    "id": "ifb-ratio_analysis-028",
@@ -919,7 +919,7 @@
    "format_valid": true,
    "error_type": null,
    "output_tokens": 140,
-   "latency_s": 37.3306
+   "latency_s": 37.2867
   },
   {
    "id": "ifb-ratio_analysis-034",
@@ -929,7 +929,7 @@
    "format_valid": true,
    "error_type": null,
    "output_tokens": 113,
-   "latency_s": 37.3306
+   "latency_s": 30.5883
   },
   {
    "id": "ifb-ratio_analysis-049",
@@ -939,7 +939,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 236,
-   "latency_s": 22.667
+   "latency_s": 37.2867
   },
   {
    "id": "ifb-ratio_analysis-005",
@@ -949,7 +949,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 232,
-   "latency_s": 37.3306
+   "latency_s": 30.5883
   },
   {
    "id": "ifb-ratio_analysis-048",
@@ -959,7 +959,7 @@
    "format_valid": true,
    "error_type": null,
    "output_tokens": 105,
-   "latency_s": 22.667
+   "latency_s": 22.3718
   },
   {
    "id": "ifb-ratio_analysis-027",
@@ -969,7 +969,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 180,
-   "latency_s": 26.2164
+   "latency_s": 30.5883
   },
   {
    "id": "ifb-tds-034",
@@ -979,7 +979,7 @@
    "format_valid": true,
    "error_type": "arithmetic_slip",
    "output_tokens": 203,
-   "latency_s": 28.288
+   "latency_s": 14.7967
   },
   {
    "id": "ifb-tds-030",
@@ -989,17 +989,17 @@
    "format_valid": true,
    "error_type": null,
    "output_tokens": 139,
-   "latency_s": 28.288
+   "latency_s": 14.7967
   },
   {
    "id": "ifb-tds-035",
-   "output": "To calculate the total TDS that Lotus Pharma Ltd must deduct:\n\n1. Commission (sec 194H) - 2% above Rs 20,000:\n   2% * (Rs 8,500 + Rs 20,000) = 2% * Rs 28,500 = Rs 570\n\n2. Interest on loan (sec 194A) - 10% above Rs 10,000:\n   10% * (Rs 5,800 + Rs 10,000) = 10% * Rs 15,800 = Rs 1,580\n\n3. Professional fees (sec 194J) - 10% above Rs 50,000:\n   10% * (Rs 26,500 + Rs 50,000) = 10% * Rs 76,500 = Rs 7,650\n\nTotal TDS deducted:\nRs 570 + Rs 1,580 + Rs 7,650 = Rs 9,700\n\nANSWER: 9700",
-   "pred": 9700.0,
+   "output": "To calculate the total TDS that Lotus Pharma Ltd must deduct:\n\n1. Commission (sec 194H) - 2% above Rs 20,000:\n   2% * (Rs 8,500 + Rs 20,000) = 2% * Rs 28,500 = Rs 570\n\n2. Interest on loan (sec 194A) - 10% above Rs 10,000:\n   10% * (Rs 5,800 + Rs 10,000) = 10% * Rs 15,800 = Rs 1,580\n\n3. Professional fees (sec 194J) - 10% above Rs 50,000:\n   10% * (Rs 26,500 + Rs 50,000) = 10% * Rs 76,500 = Rs 7,650\n\nTotal TDS deducted:\nRs 570 + Rs 1,580 + Rs 7,650 = Rs 9,800\n\nANSWER: 9800",
+   "pred": 9800.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 275,
-   "latency_s": 22.667
+   "latency_s": 37.2867
   },
   {
    "id": "ifb-tds-040",
@@ -1009,7 +1009,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 242,
-   "latency_s": 22.667
+   "latency_s": 22.3718
   },
   {
    "id": "ifb-tds-011",
@@ -1019,7 +1019,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 291,
-   "latency_s": 37.3306
+   "latency_s": 37.2867
   },
   {
    "id": "ifb-tds-002",
@@ -1029,7 +1029,7 @@
    "format_valid": true,
    "error_type": null,
    "output_tokens": 228,
-   "latency_s": 32.9356
+   "latency_s": 14.7967
   },
   {
    "id": "ifb-tds-008",
@@ -1039,7 +1039,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 297,
-   "latency_s": 37.3306
+   "latency_s": 37.2867
   },
   {
    "id": "ifb-tds-021",
@@ -1049,7 +1049,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 302,
-   "latency_s": 28.288
+   "latency_s": 14.7967
   },
   {
    "id": "ifb-tds-001",
@@ -1059,7 +1059,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 215,
-   "latency_s": 28.288
+   "latency_s": 28.1731
   },
   {
    "id": "ifb-tds-016",
@@ -1069,7 +1069,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 501,
-   "latency_s": 22.667
+   "latency_s": 37.2867
   },
   {
    "id": "ifb-tds-013",
@@ -1079,7 +1079,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 233,
-   "latency_s": 27.2307
+   "latency_s": 28.1731
   },
   {
    "id": "ifb-tds-027",
@@ -1089,17 +1089,17 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 305,
-   "latency_s": 37.3306
+   "latency_s": 37.2867
   },
   {
    "id": "ifb-tds-028",
-   "output": "To calculate the total TDS deductible under section 194C:\n\n1. Identify the threshold amounts:\n   - Single payment > Rs 30,000 = Rs 30,000\n   - Aggregate annual payments > Rs 1,00,000 = Rs 1,00,000\n\n2. Determine which condition applies first:\n   - The highest amount here is Rs 11,000.\n   - Since this is less than Rs 30,000, we need to check if it's part of an aggregate exceeding Rs 1,00,000.\n\n3. Check the aggregate:\n   - Total payments so far: Rs 11,000 + Rs 5,500 + Rs 14,500 = Rs 31,000\n   - This is still below Rs 1,00,000.\n\n4. Calculate the TDS for each payment:\n   - For Rs 11,000: 1% of Rs 11,000 = Rs 110\n   - For Rs 5,500: 1% of Rs 5,500 = Rs 55\n   - For Rs 14,500: 1% of Rs 14,500 = Rs 145\n\n5. Sum up the TDS from individual payments:\n   - Rs 110 + Rs 55 + Rs 145 = Rs 210\n\nTherefore, the total TDS deductible under section 194C for these payments is Rs 210.\n\nANSWER: 210",
-   "pred": 210.0,
+   "output": "To calculate the total TDS deductible under section 194C:\n\n1. Identify the threshold amounts:\n   - Single payment > Rs 30,000 = Rs 30,000\n   - Aggregate annual payments > Rs 1,00,000\n\n2. Calculate the number of payments:\n   - Payments: Rs 11,000 + Rs 5,500 + Rs 14,500 = Rs 31,000\n\n3. Determine if any threshold has been exceeded:\n   - Single payment: Rs 11,000 < Rs 30,000\n   - Aggregate annual payments: Rs 31,000 > Rs 1,00,000\n\n4. Apply the rate based on the aggregate amount exceeding the threshold:\n   - Since the aggregate exceeds Rs 1,00,000, apply the higher rate of 2%\n\n5. Calculate the TDS:\n   - Total TDS = Rs 31,000 * 2% = Rs 620\n\nTherefore, the total TDS deductible under section 194C for these payments is Rs 620.\n\nANSWER: 620",
+   "pred": 620.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 369,
-   "latency_s": 22.667
+   "output_tokens": 271,
+   "latency_s": 22.3718
   },
   {
    "id": "ifb-hand-001",
@@ -1109,7 +1109,7 @@
    "format_valid": true,
    "error_type": null,
    "output_tokens": 351,
-   "latency_s": 32.9356
+   "latency_s": 14.7967
   },
   {
    "id": "ifb-hand-002",
@@ -1119,7 +1119,7 @@
    "format_valid": true,
    "error_type": "wrong_extraction",
    "output_tokens": 330,
-   "latency_s": 37.3306
+   "latency_s": 30.5883
   },
   {
    "id": "ifb-hand-003",
@@ -1129,7 +1129,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 280,
-   "latency_s": 26.2164
+   "latency_s": 30.5883
   },
   {
    "id": "ifb-hand-004",
@@ -1139,7 +1139,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 308,
-   "latency_s": 28.288
+   "latency_s": 14.7967
   },
   {
    "id": "ifb-hand-005",
@@ -1149,17 +1149,17 @@
    "format_valid": true,
    "error_type": null,
    "output_tokens": 219,
-   "latency_s": 27.2307
+   "latency_s": 35.0308
   },
   {
    "id": "ifb-hand-006",
-   "output": "To calculate the TDS for the December payment:\n\n1. Calculate the total professional fees paid up to this point:\n   - May: Rs 20,000\n   - August: Rs 18,000\n   - Total before December: Rs 20,000 + Rs 18,000 = Rs 38,000\n\n2. Check if the threshold has been exceeded:\n   - The threshold is Rs 50,000.\n   - Rs 38,000 is less than Rs 50,000, so no TDS is required yet.\n\nTherefore, no TDS needs to be deducted at the time of the December payment.\n\nANSWER: 0",
+   "output": "To calculate the TDS for the December payment:\n\n1. Calculate the total professional fees paid up to this point:\n   - May: Rs 20,000\n   - August: Rs 18,000\n   - Total before December: Rs 20,000 + Rs 18,000 = Rs 38,000\n\n2. Check if the threshold has been exceeded:\n   - The threshold is Rs 50,000.\n   - Rs 38,000 < Rs 50,000, so no TDS is required yet.\n\nTherefore, no TDS needs to be deducted at the time of the December payment.\n\nANSWER: 0",
    "pred": 0.0,
    "correct": false,
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
-   "output_tokens": 159,
-   "latency_s": 32.9356
+   "output_tokens": 157,
+   "latency_s": 22.3718
   },
   {
    "id": "ifb-hand-007",
@@ -1169,7 +1169,7 @@
    "format_valid": true,
    "error_type": null,
    "output_tokens": 207,
-   "latency_s": 22.667
+   "latency_s": 22.3718
   },
   {
    "id": "ifb-hand-008",
@@ -1179,7 +1179,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 217,
-   "latency_s": 28.288
+   "latency_s": 14.7967
   },
   {
    "id": "ifb-hand-009",
@@ -1189,7 +1189,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 168,
-   "latency_s": 28.288
+   "latency_s": 14.7967
   },
   {
    "id": "ifb-hand-010",
@@ -1199,7 +1199,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 125,
-   "latency_s": 32.9356
+   "latency_s": 14.7967
   },
   {
    "id": "ifb-hand-011",
@@ -1209,17 +1209,17 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 334,
-   "latency_s": 22.667
+   "latency_s": 22.3718
   },
   {
    "id": "ifb-hand-012",
-   "output": "Step 1: Calculate HRA exemption.\nLeast of (Rs 3,60,000, Rs 3,00,000 - 10% of Rs 9,00,000, 50% of Rs 9,00,000).\n= Least of (Rs 3,60,000, Rs 3,00,000 - Rs 90,000, Rs 450,000)\n= Least of (Rs 3,60,000, Rs 2,10,000, Rs 450,000)\n= Rs 2,10,000\n\nStep 2: Calculate taxable income before deductions.\nTotal income = Basic + HRA + Special Allowance - Rent Paid - HRA Exemption\n= Rs 9,00,000 + Rs 3,60,000 + Rs 2,40,000 - Rs 3,00,000 - Rs 2,10,000\n= Rs 10,90,000\n\nStep 3: Apply tax rates to taxable income.\nTaxable Income Slab Tax Rate Cess Rate Total Tax\n0-2.5L Nil 0% 0%\n2.5-5L 5% 0% 12.5%\n5-10L 20% 0% 20%\nAbove 10L 30% 0% 30%\n\nStep 4: Calculate tax liability.\nFor 2.5-5L slab:\nTax Liability = (Rs 10,90,000 * 5%) * 0% = Rs 0\n\nFor 5-10L slab:\nTax Liability = (Rs 10,90,000 * 20%) * 0% = Rs 0\n\nFor Above 10L slab:\nTax Liability = (Rs 10,90,000 * 30%) * 0% = Rs 0\n\nStep 5: Add standard deduction.\nTotal Deduction = Rs 50,000\nNet Tax Liability = Rs 0 + Rs 0 + Rs 0 - Rs 50,000\n= Rs -50,000\n\nSince negative values indicate refund, Priya Nair will receive a refund of Rs 50,000.\n\nANSWER: 50000",
-   "pred": 50000.0,
+   "output": "Step 1: Calculate HRA exemption.\nLeast of (Rs 3,60,000, Rs 3,00,000 - 10% of Rs 9,00,000, 50% of Rs 9,00,000).\n= Least of (Rs 3,60,000, Rs 3,00,000 - Rs 90,000, Rs 450,000)\n= Least of (Rs 3,60,000, Rs 2,10,000, Rs 450,000)\n= Rs 2,10,000\n\nStep 2: Calculate taxable income before deductions.\nTotal income = Basic + HRA + Special Allowance - Rent Paid - HRA Exemption\n= Rs 9,00,000 + Rs 3,60,000 + Rs 2,40,000 - Rs 3,00,000 - Rs 2,10,000\n= Rs 10,90,000\n\nStep 3: Apply standard deduction.\nTaxable Income after Deduction = Rs 10,90,000 - Rs 50,000\n= Rs 10,40,000\n\nStep 4: Determine applicable slab based on taxable income.\nSince Rs 10,40,000 falls into the range of 5-10L, apply the 20% slab rate.\n\nStep 5: Calculate tax without cess.\nTax = Taxable Income * Rate\n= Rs 10,40,000 * 20%\n= Rs 2,08,000\n\nStep 6: Add cess to calculate total tax payable.\nCess = 4% of Rs 2,08,000\n= Rs 8,320\n\nStep 7: Total tax payable including cess.\nTotal Tax Payable = Tax Without Cess + Cess\n= Rs 2,08,000 + Rs 8,320\n= Rs 2,16,320\n\nANSWER: 216320",
+   "pred": 216320.0,
    "correct": false,
    "format_valid": true,
-   "error_type": "wrong_extraction",
-   "output_tokens": 556,
-   "latency_s": 37.3306
+   "error_type": "wrong_formula_or_rule",
+   "output_tokens": 503,
+   "latency_s": 37.2867
   },
   {
    "id": "ifb-hand-013",
@@ -1229,7 +1229,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 400,
-   "latency_s": 32.9356
+   "latency_s": 22.3718
   },
   {
    "id": "ifb-hand-014",
@@ -1239,7 +1239,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 403,
-   "latency_s": 32.9356
+   "latency_s": 22.3718
   },
   {
    "id": "ifb-hand-015",
@@ -1249,7 +1249,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 746,
-   "latency_s": 37.3306
+   "latency_s": 37.2867
   },
   {
    "id": "ifb-hand-016",
@@ -1259,7 +1259,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 526,
-   "latency_s": 37.8339
+   "latency_s": 37.9432
   },
   {
    "id": "ifb-hand-017",
@@ -1269,7 +1269,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 406,
-   "latency_s": 25.5996
+   "latency_s": 93.3379
   },
   {
    "id": "ifb-hand-018",
@@ -1279,7 +1279,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 768,
-   "latency_s": 36.1276
+   "latency_s": 35.0308
   },
   {
    "id": "ifb-hand-019",
@@ -1289,7 +1289,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 359,
-   "latency_s": 25.5996
+   "latency_s": 93.3379
   },
   {
    "id": "ifb-hand-020",
@@ -1299,7 +1299,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 443,
-   "latency_s": 37.8339
+   "latency_s": 37.9432
   },
   {
    "id": "ifb-hand-021",
@@ -1309,7 +1309,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 260,
-   "latency_s": 36.1276
+   "latency_s": 35.0308
   },
   {
    "id": "ifb-hand-022",
@@ -1319,7 +1319,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 271,
-   "latency_s": 36.1276
+   "latency_s": 35.0308
   },
   {
    "id": "ifb-hand-023",
@@ -1329,7 +1329,7 @@
    "format_valid": true,
    "error_type": null,
    "output_tokens": 359,
-   "latency_s": 27.2307
+   "latency_s": 28.1731
   },
   {
    "id": "ifb-hand-024",
@@ -1339,7 +1339,7 @@
    "format_valid": true,
    "error_type": null,
    "output_tokens": 190,
-   "latency_s": 22.667
+   "latency_s": 22.3718
   },
   {
    "id": "ifb-hand-025",
@@ -1349,7 +1349,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 255,
-   "latency_s": 37.8339
+   "latency_s": 37.9432
   },
   {
    "id": "ifb-hand-026",
@@ -1359,7 +1359,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 257,
-   "latency_s": 28.288
+   "latency_s": 14.7967
   },
   {
    "id": "ifb-hand-027",
@@ -1369,7 +1369,7 @@
    "format_valid": true,
    "error_type": "arithmetic_slip",
    "output_tokens": 202,
-   "latency_s": 37.8339
+   "latency_s": 37.9432
   },
   {
    "id": "ifb-hand-028",
@@ -1379,7 +1379,7 @@
    "format_valid": true,
    "error_type": null,
    "output_tokens": 161,
-   "latency_s": 37.8339
+   "latency_s": 37.9432
   },
   {
    "id": "ifb-hand-029",
@@ -1389,7 +1389,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 398,
-   "latency_s": 25.5996
+   "latency_s": 93.3379
   },
   {
    "id": "ifb-hand-030",
@@ -1399,7 +1399,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 194,
-   "latency_s": 37.8339
+   "latency_s": 37.9432
   },
   {
    "id": "ifb-hand-031",
@@ -1409,7 +1409,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 332,
-   "latency_s": 28.288
+   "latency_s": 14.7967
   },
   {
    "id": "ifb-hand-032",
@@ -1419,7 +1419,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 191,
-   "latency_s": 27.2307
+   "latency_s": 28.1731
   },
   {
    "id": "ifb-hand-033",
@@ -1429,7 +1429,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 222,
-   "latency_s": 37.8339
+   "latency_s": 37.9432
   },
   {
    "id": "ifb-hand-034",
@@ -1439,7 +1439,7 @@
    "format_valid": false,
    "error_type": "format_failure",
    "output_tokens": 212,
-   "latency_s": 36.1276
+   "latency_s": 35.0308
   },
   {
    "id": "ifb-hand-035",
@@ -1449,7 +1449,7 @@
    "format_valid": true,
    "error_type": null,
    "output_tokens": 327,
-   "latency_s": 27.2307
+   "latency_s": 35.0308
   },
   {
    "id": "ifb-hand-036",
@@ -1459,7 +1459,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 270,
-   "latency_s": 36.1276
+   "latency_s": 35.0308
   },
   {
    "id": "ifb-hand-037",
@@ -1469,7 +1469,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 204,
-   "latency_s": 22.667
+   "latency_s": 22.3718
   },
   {
    "id": "ifb-hand-038",
@@ -1479,7 +1479,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 171,
-   "latency_s": 37.8339
+   "latency_s": 37.9432
   },
   {
    "id": "ifb-hand-039",
@@ -1489,7 +1489,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 183,
-   "latency_s": 28.288
+   "latency_s": 14.7967
   },
   {
    "id": "ifb-hand-040",
@@ -1499,7 +1499,7 @@
    "format_valid": true,
    "error_type": "wrong_formula_or_rule",
    "output_tokens": 219,
-   "latency_s": 27.2307
+   "latency_s": 28.1731
   }
  ]
 }
