@@ -4,7 +4,8 @@
 
 - IndiaFinBench: income-tax items now state the FY 2025-26 slab rules in the question (gold answers unchanged).
 - Agent: one reminder turn when a tool-using reply ends without the `ANSWER:` line; stronger agent system prompt.
-- All Kaggle notebooks re-run on the updated benchmark.
+- All Kaggle notebooks re-run on the updated benchmark, including serving (04): 4-bit fell back to transformers because vLLM dropped bitsandbytes.
+- Dashboard: "not significant" now comes from a paired bootstrap of the difference, not interval overlap.
 
 ## v0.1.0 (2026-12-14)
 

@@ -4,7 +4,7 @@ import { SmokeBadge } from "../components/common";
 import { Term } from "../components/Term";
 import { Card } from "../components/ui/card";
 import { pct, usd } from "../lib/format";
-import { ciOf, halfWidth, overlaps } from "../lib/stats";
+import { ciOf, halfWidth, significant } from "../lib/stats";
 import { SYSTEM_META } from "../lib/systems";
 import { SYSTEM_IDS, type DashboardData, type ResultsDoc } from "../lib/types";
 
@@ -32,7 +32,7 @@ export function KpiCards({ data }: { data: DashboardData }) {
   const base = isReal(data.systems.base_small) ? data.systems.base_small : undefined;
   const comparable = trained && base;
   const delta = comparable ? trained.metrics.accuracy - base.metrics.accuracy : null;
-  const ns = comparable ? overlaps(ciOf(trained), ciOf(base)) : false;
+  const ns = comparable ? !significant(trained, base) : false;
 
   const kpis: Kpi[] = [
     {

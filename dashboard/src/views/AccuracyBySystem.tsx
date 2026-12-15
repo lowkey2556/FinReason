@@ -1,7 +1,7 @@
 import { NotRunYet, SmokeBadge, SystemName } from "../components/common";
 import { Card, CardBody, CardHeader } from "../components/ui/card";
 import { pct } from "../lib/format";
-import { CI_METHOD_SHORT, ciOf, halfWidth, overlaps } from "../lib/stats";
+import { CI_METHOD_SHORT, ciOf, halfWidth, significant } from "../lib/stats";
 import { SYSTEM_META } from "../lib/systems";
 import { SYSTEM_IDS, type DashboardData, type SystemId } from "../lib/types";
 
@@ -11,6 +11,7 @@ interface Row {
   ci: [number, number];
   n: number;
   smoke: boolean;
+  ns: boolean;
 }
 
 const TICKS = [0, 0.25, 0.5, 0.75, 1];
@@ -19,7 +20,9 @@ const at = (x: number) => `${Math.max(0, Math.min(1, x)) * 100}%`;
 export function AccuracyBySystem({ data }: { data: DashboardData }) {
   const rows: Row[] = SYSTEM_IDS.flatMap((id) => {
     const d = data.systems[id];
-    return d ? [{ id, acc: d.metrics.accuracy, ci: ciOf(d), n: d.metrics.n, smoke: d.is_smoke }] : [];
+    const b = data.systems.base_small;
+    const ns = !!d && !!b && id !== "base_small" && !significant(d, b);
+    return d ? [{ id, acc: d.metrics.accuracy, ci: ciOf(d), n: d.metrics.n, smoke: d.is_smoke, ns }] : [];
   }).sort((a, b) => b.acc - a.acc);
   const missing = SYSTEM_IDS.filter((id) => !data.systems[id]);
   const base = rows.find((r) => r.id === "base_small");
@@ -51,7 +54,7 @@ export function AccuracyBySystem({ data }: { data: DashboardData }) {
             <ul className="space-y-3">
               {rows.map((r) => {
                 const meta = SYSTEM_META[r.id];
-                const ns = base && r.id !== "base_small" && overlaps(r.ci, base.ci);
+                const ns = r.ns;
                 return (
                   <li
                     key={r.id}
@@ -109,7 +112,7 @@ export function AccuracyBySystem({ data }: { data: DashboardData }) {
                         {ns && (
                           <span
                             className="block text-muted"
-                            title="The 95% intervals overlap with the untrained small model"
+                            title="The paired 95% bootstrap interval of the difference from the untrained small model includes zero"
                           >
                             not significant
                           </span>
@@ -145,7 +148,10 @@ export function AccuracyBySystem({ data }: { data: DashboardData }) {
                 />
                 Base model (not trained by us)
               </span>
-              <span>"Not significant": the 95% intervals overlap with the untrained small model.</span>
+              <span>
+                "Not significant": compared question by question with the untrained small model, the 95%
+                interval of the difference includes zero.
+              </span>
             </p>
           </>
         )}

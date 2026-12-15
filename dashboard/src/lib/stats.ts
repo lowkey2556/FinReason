@@ -32,8 +32,30 @@ export function ciOf(doc: ResultsDoc): [number, number] {
   return doc.metrics.accuracy_ci95 ?? bootstrapCi(doc.predictions.map((p) => p.correct));
 }
 
-/** Overlapping 95% intervals: we do not call the difference significant. */
-export const overlaps = (a: [number, number], b: [number, number]) => a[0] <= b[1] && b[0] <= a[1];
+/** Paired bootstrap 95% CI of accuracy(a) - accuracy(b) over the questions both answered (same seed as above). */
+export function pairedDiffCi(a: ResultsDoc, b: ResultsDoc, resamples = 1000, seed = 2025): [number, number] {
+  const bOk = new Map(b.predictions.map((p) => [p.id, p.correct]));
+  const diffs = a.predictions
+    .filter((p) => bOk.has(p.id))
+    .map((p) => Number(p.correct) - Number(bOk.get(p.id)));
+  const n = diffs.length;
+  if (n === 0) return [0, 0];
+  const rand = mulberry32(seed);
+  const means: number[] = [];
+  for (let r = 0; r < resamples; r++) {
+    let k = 0;
+    for (let i = 0; i < n; i++) k += diffs[Math.floor(rand() * n)] ?? 0;
+    means.push(k / n);
+  }
+  means.sort((x, y) => x - y);
+  return [means[Math.floor(0.025 * (resamples - 1))] ?? 0, means[Math.ceil(0.975 * (resamples - 1))] ?? 0];
+}
+
+/** Significant when the paired 95% CI of the difference excludes zero. */
+export const significant = (a: ResultsDoc, b: ResultsDoc) => {
+  const [lo, hi] = pairedDiffCi(a, b);
+  return lo > 0 || hi < 0;
+};
 
 /** Half-width for "x% ± y" display. */
 export const halfWidth = (ci: [number, number]) => (ci[1] - ci[0]) / 2;
@@ -48,12 +70,12 @@ export function takeaway(data: DashboardData): string | null {
   const p = (x: number) => `${(x * 100).toFixed(1)}%`;
   if (g && b && !g.is_smoke && !b.is_smoke) {
     const d = (g.metrics.accuracy - b.metrics.accuracy) * 100;
-    const sig = !overlaps(ciOf(g), ciOf(b));
+    const sig = significant(g, b);
     let s = `Training by trial and reward took the small model from ${p(b.metrics.accuracy)} to ${p(g.metrics.accuracy)} (${d >= 0 ? "+" : ""}${d.toFixed(1)} points${sig ? "" : ", not statistically significant"})`;
     if (L && !L.is_smoke) {
       const vs = g.metrics.accuracy >= L.metrics.accuracy ? "matching or beating" : "behind";
-      const sigL = !overlaps(ciOf(g), ciOf(L));
-      s += `, ${vs} the 5× larger model at ${p(L.metrics.accuracy)}${sigL ? "" : " (their 95% intervals overlap)"}`;
+      const sigL = significant(g, L);
+      s += `, ${vs} the 5× larger model at ${p(L.metrics.accuracy)}${sigL ? "" : " (the gap is not statistically significant)"}`;
     }
     return s + ".";
   }

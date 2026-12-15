@@ -24,6 +24,8 @@ LABELS = {
     "grpo_small_int4": "GRPO model, 4-bit serving",
     "grpo_small_fp16_serving": "GRPO model, fp16 serving",
 }
+# Serving runs can fall back from vLLM to transformers, so the table names the backend each run used.
+BACKEND = {"vllm": " (vLLM)", "hf": " (transformers)"}
 BULLETS = [
     "Built IndiaFinBench, a 440-question Indian tax and finance benchmark (GST, TDS, income tax, Ind AS) with "
     "programmatically verified gold answers and rules frozen to official CBIC and Income Tax Department sources.",
@@ -69,8 +71,9 @@ def table(res: dict) -> str:
         if s in res:
             m = res[s]["metrics"]
             lo, hi = m.get("accuracy_ci95") or (m["accuracy"], m["accuracy"])
+            label = LABELS[s] + (BACKEND.get(res[s].get("backend"), "") if s.startswith("grpo_small_") else "")
             rows.append(
-                f"| {FRIENDLY[s]}<br><sub>`{s}`</sub> | {LABELS[s]} | **{m['accuracy']:.1%}** ({lo:.1%}–{hi:.1%}) "
+                f"| {FRIENDLY[s]}<br><sub>`{s}`</sub> | {label} | **{m['accuracy']:.1%}** ({lo:.1%}–{hi:.1%}) "
                 f"| {m['format_valid_rate']:.1%} | {m['avg_output_tokens']:.0f} "
                 f"| {m['latency_p50_s']:.1f} s | ${m['cost_per_1k_usd']:.3f} |"
             )
