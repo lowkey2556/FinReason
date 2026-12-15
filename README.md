@@ -45,13 +45,13 @@ Big AI models are good at maths but expensive to run. We asked whether a **small
 <!-- RESULTS:START -->
 | Model | What it is | Accuracy (95% CI) | Format valid | Avg tokens | p50 latency | Cost / 1k Q |
 |---|---|---|---|---|---|---|
-| Small model, trained by trial and reward<br><sub>`grpo_small`</sub> | 1.5B + SFT + GRPO | **37.1%** (29.3%–45.7%) | 98.6% | 297 | 24.8 s | $0.150 |
-| Small model, taught with examples<br><sub>`sft_small`</sub> | 1.5B + LoRA SFT | **34.3%** (26.4%–42.1%) | 95.0% | 363 | 47.2 s | $0.312 |
-| Small model + calculator tool<br><sub>`agent_small_mcp`</sub> | 1.5B + MCP calculator tools | **6.4%** (2.9%–10.7%) | 50.7% | 194 | 31.6 s | $0.273 |
+| Small model, trained by trial and reward<br><sub>`grpo_small`</sub> | 1.5B + SFT + GRPO | **32.1%** (24.3%–40.0%) | 98.6% | 301 | 24.4 s | $0.160 |
+| Small model, taught with examples<br><sub>`sft_small`</sub> | 1.5B + LoRA SFT | **32.9%** (25.0%–40.7%) | 97.1% | 353 | 48.7 s | $0.323 |
+| Small model + calculator tool<br><sub>`agent_small_mcp`</sub> | 1.5B + MCP calculator tools | **10.0%** (5.7%–15.0%) | 96.4% | 240 | 37.4 s | $0.354 |
 | Trained model, compressed<br><sub>`grpo_small_int4`</sub> | GRPO model, 4-bit serving | Not run yet | | | | |
 | Trained model, full precision<br><sub>`grpo_small_fp16_serving`</sub> | GRPO model, fp16 serving | Not run yet | | | | |
-| Small model (untrained)<br><sub>`base_small`</sub> | Qwen2.5-1.5B-Instruct (no tuning) | **18.6%** (12.9%–25.0%) | 77.9% | 321 | 28.3 s | $0.191 |
-| Large model (5x bigger)<br><sub>`base_large`</sub> | Qwen2.5-7B-Instruct, 4-bit | **53.6%** (45.0%–61.4%) | 94.3% | 383 | 75.3 s | $0.904 |
+| Small model (untrained)<br><sub>`base_small`</sub> | Qwen2.5-1.5B-Instruct (no tuning) | **18.6%** (12.9%–25.0%) | 77.1% | 322 | 35.0 s | $0.237 |
+| Large model (5x bigger)<br><sub>`base_large`</sub> | Qwen2.5-7B-Instruct, 4-bit | **55.0%** (46.4%–62.9%) | 93.6% | 385 | 75.6 s | $0.994 |
 
 <sub>Eval set: 100 templated test questions + 40 handcrafted hard ones. Cost = assumed T4 price x measured wall time (see `pricing_assumption` in each results file). 95% CI: percentile bootstrap over questions, 1,000 resamples, fixed seed 2025.</sub>
 <!-- RESULTS:END -->
@@ -64,8 +64,8 @@ Big AI models are good at maths but expensive to run. We asked whether a **small
 
 <!-- BULLETS:START -->
 - Built IndiaFinBench, a 440-question Indian tax and finance benchmark (GST, TDS, income tax, Ind AS) with programmatically verified gold answers and rules frozen to official CBIC and Income Tax Department sources.
-- Post-trained Qwen2.5-1.5B with LoRA SFT + GRPO, lifting accuracy from 18.6% to 37.1% (+18.6 pts) versus 53.6% for a 7B model.
-- Compared post-training with tool use: the same 1.5B model calling an MCP calculator scored 6.4%.
+- Post-trained Qwen2.5-1.5B with LoRA SFT + GRPO, lifting accuracy from 18.6% to 32.1% (+13.6 pts) versus 55.0% for a 7B model.
+- Compared post-training with tool use: the same 1.5B model calling an MCP calculator scored 10.0%.
 - Served the tuned model with 4-bit weights at {int4_acc} accuracy, {int4_p50} p50 latency and an estimated {int4_cost} per 1k questions on a T4. *(pending real results)*
 <!-- BULLETS:END -->
 
@@ -212,9 +212,10 @@ FinReason/
 - Rules are frozen at 22 Sep 2025. Rules that could not be verified verbatim against an official source (for example the 2% TDS rate on technical services under 194J) were left out; see [DECISIONS.md](DECISIONS.md).
 - Cost per 1k questions is an estimate: an assumed T4 hourly price times measured wall time, not a cloud bill.
 - One run per system, no seeds sweep, so small differences between systems are within noise.
-- Every model, including the 7B, scores 0% on income tax. Their answers apply older slab rates instead of the frozen FY 2025-26 new-regime slabs; the gold answers are checked by `validate_dataset`. Training on FinQA traces and the reward alone did not teach the new slabs.
-- The calculator agent (6.4%) does worse than the plain small model. After tool calls it often never writes the final `ANSWER:` line (only 50.7% of replies are format-valid), so most misses are protocol failures, not wrong maths.
-- Kaggle runs pushed from the CLI sometimes sat queued for hours; notebook 02 was started from the Kaggle web UI instead. Notebook 04 (serving) was still queued on Kaggle at release, so the compressed vs full-precision serving comparison shows "Not run yet". The first 02 run failed on Kaggle's preinstalled torchao, which the notebooks now uninstall.
+- Income tax is still the hardest topic. In v0.1 every model scored 0% because the questions did not state the FY 2025-26 slabs and models used older ones from memory; v0.2 states the slabs, rebate and cess in every income-tax question (see [DECISIONS.md](DECISIONS.md)). The 7B model now gets 11.8%; the 1.5B models still get 0%; for example, one answer taxed the whole income in the nil band and then added 4% of the income as cess.
+- The calculator agent (10.0%) still does worse than the plain small model. After a one-time reminder, 96.4% of its replies end with a valid `ANSWER:` line (50.7% in v0.1), so the remaining misses are wrong rules or formulas (113 of 140), not format: the tool does exact arithmetic on whatever formula the small model picks.
+- GRPO after SFT (32.1%) is not distinguishable from SFT alone (32.9%) on this test set; its gain is mainly cost: shorter answers, about half the SFT model's cost per 1,000 questions.
+- Kaggle runs pushed from the CLI sometimes sat queued for hours; notebook 02 was started from the Kaggle web UI instead. Kernels pin the dataset version at push time, so a run pushed before a new dataset version finished processing used the old data; that run was discarded and re-pushed. The first 02 run failed on Kaggle's preinstalled torchao, which the notebooks now uninstall.
 - What failed or was skipped during the reference runs is recorded in [DECISIONS.md](DECISIONS.md) and [CHANGELOG.md](CHANGELOG.md).
 
 ## Citation
